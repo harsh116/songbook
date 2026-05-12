@@ -1,0 +1,19 @@
+{
+  "name": "lyricsbase",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "tsc && node dist/app.js",
+    "build-css": "tailwindcss build src/frontend/input.css -o dist/public/styles.css",
+    "watch-css": "tailwindcss build src/frontend/input.css -o dist/public/styles.css  --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
