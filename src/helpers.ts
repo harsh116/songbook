@@ -1,6 +1,21 @@
 import { HTMLElement, parse } from "node-html-parser";
 import fs from "fs";
-import type { SongData } from "./types/index.js";
+import type { MoreSongData, SongData } from "./types/index.js";
+import { lrcBaseUrl } from "./constants.js";
+
+export async function fetchMoreSongData(
+  keyword: string,
+): Promise<MoreSongData | null> {
+  const searchURLEncode = encodeURIComponent(keyword);
+  const res: Response = await fetch(
+    `${lrcBaseUrl}/api/search?q=${searchURLEncode}`,
+  );
+
+  const data = await res.json();
+  const moreSongData = data?.[0] ?? null;
+
+  return { album_name: moreSongData.albumName };
+}
 
 export async function fetchLyricsFromLink(url: string): Promise<string | null> {
   const lyricContainerSelector = 'div[data-lyrics-container="true"]';
@@ -73,6 +88,7 @@ export async function fetchURLFromKeywords(
     const release_date =
       data?.response?.sections?.[1]?.hits?.[0]?.result
         ?.release_date_for_display ?? "";
+
     console.log("url: ", url);
 
     return { lyricsUrl: url, songname, artist, release_date };

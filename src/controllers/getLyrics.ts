@@ -1,17 +1,63 @@
 import type { Request, Response } from "express";
-import { fetchLyricsFromLink, fetchURLFromKeywords } from "../helpers.js";
-import type { ReqQuery, SongData } from "../types/index.js";
+import fs from "fs";
 
-const handleURL = async (keyword: string): Promise<SongData | null> => {
-  const lyricurl_from_fetch = await fetchURLFromKeywords(keyword);
+import {
+  fetchLyricsFromLink,
+  fetchMoreSongData,
+  fetchURLFromKeywords,
+} from "../helpers.js";
+import type { MoreSongData, ReqQuery, SongData } from "../types/index.js";
+import {
+  getLyricsCache,
+  getSongDataCache,
+  setLyricsCache,
+  setSongDataCache,
+} from "../database/cache.js";
 
-  return lyricurl_from_fetch;
+const handleURL = async (
+  keyword: string,
+): Promise<(SongData & MoreSongData) | null> => {
+  const songData = getSongDataCache(keyword);
+
+  if (songData === null) {
+    const songData_from_fetch = await fetchURLFromKeywords(keyword);
+    const moreSongData = await fetchMoreSongData(keyword);
+
+    const finalSongData = {
+      ...songData_from_fetch,
+      ...moreSongData,
+    } as SongData & MoreSongData;
+    if (songData_from_fetch !== null) {
+      setSongDataCache(keyword, finalSongData);
+    }
+
+    return finalSongData;
+  }
+
+  return songData;
 };
 
-const handleLyrics = async (url: string): Promise<string | null> => {
-  const lyrics_from_fetch = await fetchLyricsFromLink(url);
+const handleLyrics = async (
+  url: string,
+  songData: SongData,
+): Promise<string | null> => {
+  const lyrics = getLyricsCache(url);
 
-  return lyrics_from_fetch;
+  if (lyrics === null) {
+    const lyrics_from_fetch = await fetchLyricsFromLink(url);
+
+    if (lyrics_from_fetch !== null) {
+      setLyricsCache(url, lyrics_from_fetch);
+      fs.writeFileSync(
+        `database/lyrics/${songData.songname} - ${songData.artist}.txt`,
+        lyrics_from_fetch,
+      );
+    }
+
+    return lyrics_from_fetch;
+  }
+
+  return lyrics;
 };
 
 export const getLyrics = async (req: Request, res: Response) => {
@@ -28,6 +74,8 @@ export const getLyrics = async (req: Request, res: Response) => {
 
     const songData = await handleURL(keyword);
 
+    // const album_name = moreSongData?.album_name ?? "";
+
     console.log("songData: ", songData);
 
     if (!songData) {
@@ -39,7 +87,7 @@ export const getLyrics = async (req: Request, res: Response) => {
     //   throw new Error("cant get lyrics url");
     // }
 
-    const lyrics = await handleLyrics(songData.lyricsUrl);
+    const lyrics = await handleLyrics(songData.lyricsUrl, songData);
 
     // if (lyrics === null) {
     //   throw new Error("cant get lyrics");
@@ -61,5 +109,6 @@ export const getLyrics = async (req: Request, res: Response) => {
   } catch (err) {
     console.log("err: ", err);
     res.status(500).json({ message: "something wrong" });
+  } finally {
   }
 };
