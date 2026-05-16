@@ -13,6 +13,7 @@ import {
   setLyricsCache,
   setSongDataCache,
 } from "../database/cache.js";
+import { lyricsDirectoryPath } from "../constants.js";
 
 const handleURL = async (
   keyword: string,
@@ -49,7 +50,7 @@ const handleLyrics = async (
     if (lyrics_from_fetch !== null) {
       setLyricsCache(url, lyrics_from_fetch);
       fs.writeFileSync(
-        `database/lyrics/${songData.songname} - ${songData.artist}.txt`,
+        `${lyricsDirectoryPath}/${songData.songname} - ${songData.artist}.txt`,
         lyrics_from_fetch,
       );
     }

@@ -1,6 +1,6 @@
 import { HTMLElement, parse } from "node-html-parser";
 import fs from "fs";
-import { lrcBaseUrl } from "./constants.js";
+import { consoleLogFilepath, lrcBaseUrl } from "./constants.js";
 export async function fetchMoreSongData(keyword) {
     const searchURLEncode = encodeURIComponent(keyword);
     const res = await fetch(`${lrcBaseUrl}/api/search?q=${searchURLEncode}`);
@@ -48,7 +48,7 @@ export async function fetchURLFromKeywords(keyword) {
         // console.log("data: ", data);
         //
         const date = new Date();
-        fs.appendFileSync("logs/console.txt", date.toLocaleString() + "\n" + JSON.stringify(data) + "\n\n");
+        fs.appendFileSync(consoleLogFilepath, date.toLocaleString() + "\n" + JSON.stringify(data) + "\n\n");
         // fs.writeFileSync('results.html',data)
         const url = data?.response?.sections?.[1]?.hits?.[0]?.result?.url ?? "";
         const songname = data?.response?.sections?.[1]?.hits?.[0]?.result?.title ?? "";

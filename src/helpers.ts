@@ -1,7 +1,7 @@
 import { HTMLElement, parse } from "node-html-parser";
 import fs from "fs";
 import type { MoreSongData, SongData } from "./types/index.js";
-import { lrcBaseUrl } from "./constants.js";
+import { consoleLogFilepath, lrcBaseUrl } from "./constants.js";
 
 export async function fetchMoreSongData(
   keyword: string,
@@ -74,7 +74,7 @@ export async function fetchURLFromKeywords(
     //
     const date = new Date();
     fs.appendFileSync(
-      "logs/console.txt",
+      consoleLogFilepath,
       date.toLocaleString() + "\n" + JSON.stringify(data) + "\n\n",
     );
 
