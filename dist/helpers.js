@@ -2,11 +2,17 @@ import { HTMLElement, parse } from "node-html-parser";
 import fs from "fs";
 import { consoleLogFilepath, lrcBaseUrl } from "./constants.js";
 export async function fetchMoreSongData(keyword) {
-    const searchURLEncode = encodeURIComponent(keyword);
-    const res = await fetch(`${lrcBaseUrl}/api/search?q=${searchURLEncode}`);
-    const data = await res.json();
-    const moreSongData = data?.[0] ?? null;
-    return { album_name: moreSongData.albumName };
+    try {
+        const searchURLEncode = encodeURIComponent(keyword);
+        const res = await fetch(`${lrcBaseUrl}/api/search?q=${searchURLEncode}`);
+        const data = await res.json();
+        const moreSongData = data?.[0] ?? null;
+        return { album_name: moreSongData?.albumName ?? "" };
+    }
+    catch (err) {
+        console.log("err: ", err);
+        return null;
+    }
 }
 export async function fetchLyricsFromLink(url) {
     const lyricContainerSelector = 'div[data-lyrics-container="true"]';
@@ -55,8 +61,10 @@ export async function fetchURLFromKeywords(keyword) {
         const artist = data?.response?.sections?.[1]?.hits?.[0]?.result?.artist_names ?? "";
         const release_date = data?.response?.sections?.[1]?.hits?.[0]?.result
             ?.release_date_for_display ?? "";
+        const album_art_image = data?.response?.sections?.[1]?.hits?.[0]?.result
+            ?.header_image_thumbnail_url ?? "";
         console.log("url: ", url);
-        return { lyricsUrl: url, songname, artist, release_date };
+        return { lyricsUrl: url, songname, artist, release_date, album_art_image };
     }
     catch (err) {
         console.log("err: ", err);

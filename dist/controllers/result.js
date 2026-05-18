@@ -1,0 +1,52 @@
+import { handleLyrics, handleURL } from "./helpers.js";
+import { error400PageOptions, error404PageOptions, error500PageOptions, } from "./constants.js";
+export const result = async (req, res) => {
+    const queryObj = req.query;
+    const { keyword } = queryObj;
+    try {
+        if (!keyword) {
+            // res.status(400).json({ message: "no keyword" });
+            res.status(400).render("pages/error", error400PageOptions);
+            return;
+        }
+        const songData = await handleURL(keyword);
+        // const album_name = moreSongData?.album_name ?? "";
+        console.log("songData: ", songData);
+        if (!songData) {
+            // res.status(404).json({ message: "cant get lyrics url" });
+            res.status(404).render("pages/error", error404PageOptions);
+            return;
+        }
+        // if (!songData) {
+        //   throw new Error("cant get lyrics url");
+        // }
+        const lyrics = await handleLyrics(songData.lyricsUrl, songData);
+        // if (lyrics === null) {
+        //   throw new Error("cant get lyrics");
+        // }
+        if (!lyrics) {
+            // res.status(404).json({ message: "cant get lyrics" });
+            res.status(404).render("pages/error", error404PageOptions);
+            return;
+        }
+        // const encoded_keyword= encodeURIC
+        // fs.writeFileSync(`parsedLyrics_${keyword}.txt`,lyrics)
+        // const responseData = { ...songData, lyrics };
+        const resTitle = `${songData?.songname ?? "Untitled"} - ${songData?.artist ?? "Untitled"} Lyrics`;
+        const resultPageOptions = {
+            title: resTitle,
+            songData,
+            lyrics,
+        };
+        res.render("pages/result", resultPageOptions);
+    }
+    catch (err) {
+        console.log("err: ", err);
+        // res.status(500).json({ message: "something wrong" });
+        res.status(500).render("pages/error", error500PageOptions);
+    }
+    finally {
+    }
+    // res.render("pages/result");
+};
+//# sourceMappingURL=result.js.map

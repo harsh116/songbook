@@ -1,0 +1,54 @@
+<div class="max-w-screen-xl mx-auto px-4 md:px-8">
+  <div class="items-start justify-between py-4 border-b md:flex">
+    <div>
+      <h3 class="text-gray-800 text-2xl font-bold">Details</h3>
+    </div>
+  </div>
+  <div class="flex">
+    <div class="song-album-art-and-title mr-12 max-w-[200px]">
+      <div class="album-art-container h-48 p-4">
+        <!-- <img
+          src="https://images.genius.com/8a9c47330a68e4e8e774ccfe58b15057.300x300x1.jpg"
+          alt="album_cover"
+          class="h-full"
+        /> -->
+        <img
+          src="<%= songData.album_art_image %>"
+          alt="album_cover"
+          class="h-full"
+        />
+      </div>
+      <div
+        class="song-title text-center text-xl text-wrap mt-[-1rem] font-bold"
+      >
+        <%= songData.songname %>
+      </div>
+    </div>
+    <ul class="list-none mt-4">
+      <!-- <li class="my-2">
+        <div class="flex items-center gap-3 text-base text-gray-700">
+          <span class="font-bold text-gray-500">Title:</span>
+          <span> <%= songData.songname %> </span>
+        </div>
+      </li> -->
+      <li class="my-2">
+        <div class="flex items-center gap-3 text-base text-gray-700">
+          <span class="font-bold text-gray-500">Artist:</span>
+          <span> <%= songData.artist %></span>
+        </div>
+      </li>
+      <li class="my-2">
+        <div class="flex items-center gap-3 text-base text-gray-700">
+          <span class="font-bold text-gray-500">Album:</span>
+          <span> <%= songData.album_name %> </span>
+        </div>
+      </li>
+      <li class="my-2">
+        <div class="flex items-center gap-3 text-base text-gray-700">
+          <span class="font-bold text-gray-500">Release Date:</span>
+          <span> <%= songData.release_date %></span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

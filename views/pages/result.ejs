@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../partials/head', {title: title}); %>
+  <body class="bg-gray-100">
+    <%- include('../partials/header'); %>
+    <!--details section-->
+    <%- include('../partials/result/details', {songData: songData}); %>
+
+    <div class="h-12"></div>
+
+    <!--lyrics section-->
+    <%- include('../partials/result/lyrics', {lyrics: lyrics}); %>
+  </body>
+</html>

@@ -3,15 +3,12 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Lyrics fetch tool</title>
+        <title>Lyrics fetch too</title>
         <link rel="stylesheet" href="styles.css" />
     </head>
     <body>
         <!--search bar-->
-        <form
-            onSubmit="event.preventDefault();"
-            class="max-w-md px-4 mx-auto my-12"
-        >
+        <form action="/result" class="max-w-md px-4 mx-auto my-12">
             <div class="relative">
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -31,7 +28,8 @@
                     type="text"
                     placeholder="Search Lyrics"
                     autofocus
-                    class="w-full py-3 pl-12 pr-4 text-gray-500 border rounded-md outline-none bg-gray-50 focus:bg-white focus:border-indigo-600"
+                    name="keyword"
+                    class="w-full py-3 pl-12 pr-4 text-gray-500 border outline-none bg-gray-50 focus:bg-white focus:border-gray-600"
                 />
             </div>
         </form>
@@ -43,26 +41,9 @@
                     <h3 class="text-gray-800 text-2xl font-bold">Details</h3>
                 </div>
             </div>
-            <ul class="list-none mt-4">
-                <li class="my-2">
-                    <div
-                        class="flex items-center gap-3 text-base text-gray-700"
-                    >
-                        <span class="font-bold text-gray-500"
-                            >Release Date:</span
-                        >
-                        <span>13-11-2007</span>
-                    </div>
-                </li>
-                <li class="my-2">
-                    <div
-                        class="flex items-center gap-3 text-base text-gray-700"
-                    >
-                        <span class="font-bold text-gray-500">Album:</span>
-                        <span>Hybrid Theory</span>
-                    </div>
-                </li>
-            </ul>
+            <p class="text-gray-400 mt-3">
+                Details of song will be displayed here
+            </p>
         </div>
 
         <div class="h-12"></div>
@@ -75,12 +56,10 @@
                 </div>
             </div>
 
-            <div
-                class="whitespace-pre-line text-lg leading-loose text-start font-mono"
-            >
-                <span class="font-bold text-gray-700">[Verse 1]</span>
-                 I'm styling with utility classes Making the lyrics look so fine
-                Tailwind makes it easy One class at a time...
+            <div class="text-lg leading-loose text-start font-mono">
+                <p class="text-gray-500 mt-3">
+                    Lyrics of song will be displayed here
+                </p>
             </div>
             <!--<div class="mt-3 w-full">
                 <pre>

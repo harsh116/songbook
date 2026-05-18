@@ -1,1 +1,1 @@
-{"version":3,"file":"getLyrics.d.ts","sourceRoot":"","sources":["../../src/controllers/getLyrics.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AA+DjD,eAAO,MAAM,SAAS,GAAU,KAAK,OAAO,EAAE,KAAK,QAAQ,kBAmD1D,CAAC"}
+{"version":3,"file":"getLyrics.d.ts","sourceRoot":"","sources":["../../src/controllers/getLyrics.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAKjD,eAAO,MAAM,SAAS,GAAU,KAAK,OAAO,EAAE,KAAK,QAAQ,kBAmD1D,CAAC"}

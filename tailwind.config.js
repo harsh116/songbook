@@ -1,8 +1,13 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./dist/public/**/*.{html,js}"],
+  content: ["./dist/public/**/*.{html,js}", "./views/**/*.ejs"],
   theme: {
-    extend: {},
+    extend: {
+      spacing: {
+        5: "1.5rem",
+        6: "2rem",
+      },
+    },
   },
   plugins: [],
 };

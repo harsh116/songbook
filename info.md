@@ -1,4 +1,13 @@
 ui inspiration
 https://www.smule.com/song/ado-show-karaoke-lyrics/19215336_19215336/arrangement
 
-so including lyrics and details tab
+so including lyrics and details tab : not to be done
+
+todo
+also song cover
+history
+editing
+
+download song cover and have that local link
+home page button and 3 dot button to right of search bar for refreshing cache and edit
+database changes like keyword table consist of keyword and songID. another table song which containns all columns of keyword except keyword ofc

@@ -2,6 +2,8 @@ import express from "express";
 
 import { __dirname } from "./constants.js";
 import { getLyrics } from "./controllers/getLyrics.js";
+import { result } from "./controllers/result.js";
+import { title } from "process";
 
 const PORT = process.env.PORT || 8089;
 // const express = require('express')
@@ -9,6 +11,17 @@ const PORT = process.env.PORT || 8089;
 const app = express();
 
 app.use(express.static(__dirname + "/public"));
+
+app.set("view engine", "ejs");
+
+app.get("/about", (req, res) => {
+  res.render("pages/about", { str: "string" });
+});
+
+app.get("/", (req, res) => {
+  res.render("pages/index");
+});
+app.get("/result", result);
 
 app.get("/getlyrics", getLyrics);
 

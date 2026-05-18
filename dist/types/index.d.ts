@@ -6,6 +6,7 @@ export interface SongData {
     lyricsUrl: string;
     artist: string;
     release_date: string;
+    album_art_image: string;
 }
 export interface MoreSongData {
     album_name: string;
@@ -17,9 +18,16 @@ export interface KeywordTableData {
     artist_name: string;
     release_date: string;
     album_name: string;
+    album_art_image: string;
 }
 export interface LyricsUrlTableData {
     lyrics_url: string;
     lyrics: string;
+}
+export interface ErrorPageObject {
+    title: string;
+    errorHttpCode: string;
+    errorHeading: string;
+    errorMessage: string;
 }
 //# sourceMappingURL=index.d.ts.map
