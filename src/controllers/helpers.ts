@@ -5,6 +5,7 @@ import type {
   MoreSongData,
   ReqQuery,
   SongData,
+  SongDataTableData,
 } from "../types/index.js";
 
 import {
@@ -47,12 +48,12 @@ export const handleURL = async (
         console.log("err: ", err);
         album_art_image_filelPath = "";
       }
-      const recordData: KeywordTableData = {
+      const recordData: SongDataTableData = {
         songname,
         album_art_image_link: album_art_image,
         artist_name: artist,
         album_name: moreSongData?.album_name ?? "",
-        keyword,
+        // keyword,
         lyrics_url: lyricsUrl,
         release_date,
         album_art_image: album_art_image_filelPath,
@@ -77,6 +78,8 @@ export const handleLyrics = async (
 
   if (lyrics === null) {
     const lyrics_from_fetch = await fetchLyricsFromLink(url);
+
+    console.log("lyrics fetched: ", lyrics_from_fetch?.substring(0, 10));
 
     if (lyrics_from_fetch !== null) {
       setLyricsCache(url, lyrics_from_fetch);

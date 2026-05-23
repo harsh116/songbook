@@ -10,7 +10,7 @@ import {
   lyricsDirectoryPath,
 } from "./constants.js";
 
-function generateRandomString(length: number) {
+export function generateRandomString(length: number) {
   const characters =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
   let result = "";
@@ -59,9 +59,53 @@ export async function fetchMoreSongData(
 }
 
 export async function fetchLyricsFromLink(url: string): Promise<string | null> {
-  const lyricContainerSelector = 'div[data-lyrics-conrequiretainer="true"]';
-  const res: Response = await fetch(url);
+  // await fetch("https://genius.com/Linkin-park-papercut-lyrics", {
+  //   credentials: "omit",
+  //   headers: {
+  //     "User-Agent":
+  //       "Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0",
+  //     Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  //     "Accept-Language": "en-US,en;q=0.9",
+  //     "Sec-GPC": "1",
+  //     "Upgrade-Insecure-Requests": "1",
+  //     "Sec-Fetch-Dest": "document",
+  //     "Sec-Fetch-Mode": "navigate",
+  //     "Sec-Fetch-Site": "none",
+  //     "Sec-Fetch-User": "?1",
+  //     Priority: "u=0, i",
+  //   },
+  //   method: "GET",
+  //   mode: "cors",
+  // });
+
+  const options = {
+    method: "GET",
+
+    headers: {
+      "User-Agent":
+        "Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0",
+      Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language": "en-US,en;q=0.9",
+      "Sec-GPC": "1",
+      "Upgrade-Insecure-Requests": "1",
+      "Sec-Fetch-Dest": "document",
+      "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Site": "none",
+      "Sec-Fetch-User": "?1",
+      Priority: "u=0, i",
+    },
+  };
+
+  const lyricContainerSelector = 'div[data-lyrics-container="true"]';
+  const res: Response = await fetch(url, options);
+
+  // console.log("res: ", res);
+
   const htmlString: string = await res.text();
+
+  // console.log("htmlstring: ", htmlString);
+
+  fs.writeFileSync("logs/output.html", htmlString, { encoding: "utf-8" });
 
   const root: HTMLElement = parse(htmlString);
 

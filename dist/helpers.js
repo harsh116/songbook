@@ -1,8 +1,8 @@
 import https from "https"; // Use 'http' for non-HTTPS links
 import { HTMLElement, parse } from "node-html-parser";
 import fs from "fs";
-import { consoleLogFilepath, lrcBaseUrl, lyricsDirectoryPath, } from "./constants.js";
-function generateRandomString(length) {
+import { albumArtDirectoryPath, consoleLogFilepath, lrcBaseUrl, lyricsDirectoryPath, } from "./constants.js";
+export function generateRandomString(length) {
     const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     let result = "";
     const charactersLength = characters.length;
@@ -12,6 +12,10 @@ function generateRandomString(length) {
     return result;
 }
 export function generateBase64OfImage(filePath, isImgSrcAttachable = true) {
+    if (!fs.existsSync(filePath)) {
+        console.log("download path dont exist");
+        return "";
+    }
     const base64 = fs.readFileSync(filePath, "base64");
     if (isImgSrcAttachable) {
         return `data:image/png;base64, ${base64}`;
@@ -32,9 +36,45 @@ export async function fetchMoreSongData(keyword) {
     }
 }
 export async function fetchLyricsFromLink(url) {
-    const lyricContainerSelector = 'div[data-lyrics-conrequiretainer="true"]';
-    const res = await fetch(url);
+    // await fetch("https://genius.com/Linkin-park-papercut-lyrics", {
+    //   credentials: "omit",
+    //   headers: {
+    //     "User-Agent":
+    //       "Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0",
+    //     Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    //     "Accept-Language": "en-US,en;q=0.9",
+    //     "Sec-GPC": "1",
+    //     "Upgrade-Insecure-Requests": "1",
+    //     "Sec-Fetch-Dest": "document",
+    //     "Sec-Fetch-Mode": "navigate",
+    //     "Sec-Fetch-Site": "none",
+    //     "Sec-Fetch-User": "?1",
+    //     Priority: "u=0, i",
+    //   },
+    //   method: "GET",
+    //   mode: "cors",
+    // });
+    const options = {
+        method: "GET",
+        headers: {
+            "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0",
+            Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Sec-GPC": "1",
+            "Upgrade-Insecure-Requests": "1",
+            "Sec-Fetch-Dest": "document",
+            "Sec-Fetch-Mode": "navigate",
+            "Sec-Fetch-Site": "none",
+            "Sec-Fetch-User": "?1",
+            Priority: "u=0, i",
+        },
+    };
+    const lyricContainerSelector = 'div[data-lyrics-container="true"]';
+    const res = await fetch(url, options);
+    console.log("res: ", res);
     const htmlString = await res.text();
+    console.log("htmlstring: ", htmlString);
+    fs.writeFileSync("logs/output.html", htmlString, { encoding: "utf-8" });
     const root = parse(htmlString);
     // let song: string = "";
     // let artist: string = "";
@@ -90,7 +130,7 @@ export async function fetchURLFromKeywords(keyword) {
 }
 export async function downloadAlbumArt(link) {
     // const destinationPath = "./downloaded-file.txt"; // Replace with desired local path and filename
-    const destinationPath = `${lyricsDirectoryPath}/${generateRandomString(10)}`;
+    const destinationPath = `${albumArtDirectoryPath}/${generateRandomString(10)}`;
     const file = fs.createWriteStream(destinationPath);
     return new Promise((res, rej) => {
         https

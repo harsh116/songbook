@@ -44,6 +44,8 @@ export const result = async (req: Request, res: Response) => {
 
     const lyrics = await handleLyrics(songData.lyricsUrl, songData);
 
+    // console.log("lyrics handled: ", lyrics?.substring(0, 10));
+
     // if (lyrics === null) {
     //   throw new Error("cant get lyrics");
     // }

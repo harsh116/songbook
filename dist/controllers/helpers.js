@@ -26,7 +26,7 @@ export const handleURL = async (keyword) => {
                 album_art_image_link: album_art_image,
                 artist_name: artist,
                 album_name: moreSongData?.album_name ?? "",
-                keyword,
+                // keyword,
                 lyrics_url: lyricsUrl,
                 release_date,
                 album_art_image: album_art_image_filelPath,
@@ -43,6 +43,7 @@ export const handleLyrics = async (url, songData) => {
     const lyrics = getLyricsCache(url);
     if (lyrics === null) {
         const lyrics_from_fetch = await fetchLyricsFromLink(url);
+        console.log("lyrics fetched: ", lyrics_from_fetch?.substring(0, 10));
         if (lyrics_from_fetch !== null) {
             setLyricsCache(url, lyrics_from_fetch);
             fs.writeFileSync(`${lyricsDirectoryPath}/${songData.songname} - ${songData.artist}.txt`, lyrics_from_fetch);

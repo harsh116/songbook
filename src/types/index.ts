@@ -16,6 +16,10 @@ export interface MoreSongData {
 
 export interface KeywordTableData {
   keyword: string;
+  song_id: string;
+}
+
+export interface SongDataTableData {
   songname: string;
   lyrics_url: string;
   artist_name: string;
@@ -36,3 +40,9 @@ export interface ErrorPageObject {
   errorHeading: string;
   errorMessage: string;
 }
+
+// database
+// export interface tableEnum {
+//   tablename: string;
+//   columns: Object;
+// }
