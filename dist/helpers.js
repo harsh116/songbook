@@ -71,9 +71,9 @@ export async function fetchLyricsFromLink(url) {
     };
     const lyricContainerSelector = 'div[data-lyrics-container="true"]';
     const res = await fetch(url, options);
-    console.log("res: ", res);
+    // console.log("res: ", res);
     const htmlString = await res.text();
-    console.log("htmlstring: ", htmlString);
+    // console.log("htmlstring: ", htmlString);
     fs.writeFileSync("logs/output.html", htmlString, { encoding: "utf-8" });
     const root = parse(htmlString);
     // let song: string = "";

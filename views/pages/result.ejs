@@ -2,7 +2,7 @@
 <html lang="en">
   <%- include('../partials/head', {title: title}); %>
   <body class="bg-gray-100">
-    <%- include('../partials/header'); %>
+    <%- include('../partials/header', {isResultPage: true}); %>
     <!--details section-->
     <%- include('../partials/result/details', {songData: songData}); %>
 
