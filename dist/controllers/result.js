@@ -1,5 +1,6 @@
 import { handleLyrics, handleURL } from "./helpers.js";
 import { error400PageOptions, error404PageOptions, error500PageOptions, } from "./constants.js";
+import { downloadAlbumArt, generateBase64OfImage } from "../helpers.js";
 export const result = async (req, res) => {
     const queryObj = req.query;
     const { keyword } = queryObj;
@@ -10,6 +11,7 @@ export const result = async (req, res) => {
             return;
         }
         const songData = await handleURL(keyword);
+        const resTitle = `${songData?.songname ?? "Untitled"} - ${songData?.artist ?? "Untitled"} Lyrics`;
         // const album_name = moreSongData?.album_name ?? "";
         console.log("songData: ", songData);
         if (!songData) {
@@ -17,6 +19,7 @@ export const result = async (req, res) => {
             res.status(404).render("pages/error", error404PageOptions);
             return;
         }
+        // songData.album_art_image = await downloadAlbumArt(songData.album_art_image);
         // if (!songData) {
         //   throw new Error("cant get lyrics url");
         // }
@@ -32,7 +35,7 @@ export const result = async (req, res) => {
         // const encoded_keyword= encodeURIC
         // fs.writeFileSync(`parsedLyrics_${keyword}.txt`,lyrics)
         // const responseData = { ...songData, lyrics };
-        const resTitle = `${songData?.songname ?? "Untitled"} - ${songData?.artist ?? "Untitled"} Lyrics`;
+        songData.album_art_image = generateBase64OfImage(songData.album_art_image);
         const resultPageOptions = {
             title: resTitle,
             songData,

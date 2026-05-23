@@ -5,7 +5,9 @@ const __filename = fileURLToPath(import.meta.url);
 // Get the directory name from that file path
 export const __dirname = dirname(__filename);
 export const lrcBaseUrl = "https://lrclib.net";
+export const databaseDirectoryPath = "database";
 export const consoleLogFilepath = "logs/console_logs.txt";
-export const databaseFilepath = "database/songs.db";
-export const lyricsDirectoryPath = "database/lyrics";
+export const databaseFilepath = `${databaseDirectoryPath}/songs.db`;
+export const lyricsDirectoryPath = `${databaseDirectoryPath}/lyrics`;
+export const albumArtDirectoryPath = `${databaseDirectoryPath}/album-art`;
 //# sourceMappingURL=constants.js.map

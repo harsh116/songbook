@@ -1,6 +1,23 @@
+import https from "https"; // Use 'http' for non-HTTPS links
 import { HTMLElement, parse } from "node-html-parser";
 import fs from "fs";
-import { consoleLogFilepath, lrcBaseUrl } from "./constants.js";
+import { consoleLogFilepath, lrcBaseUrl, lyricsDirectoryPath, } from "./constants.js";
+function generateRandomString(length) {
+    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    let result = "";
+    const charactersLength = characters.length;
+    for (let i = 0; i < length; i++) {
+        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+    }
+    return result;
+}
+export function generateBase64OfImage(filePath, isImgSrcAttachable = true) {
+    const base64 = fs.readFileSync(filePath, "base64");
+    if (isImgSrcAttachable) {
+        return `data:image/png;base64, ${base64}`;
+    }
+    return base64;
+}
 export async function fetchMoreSongData(keyword) {
     try {
         const searchURLEncode = encodeURIComponent(keyword);
@@ -15,7 +32,7 @@ export async function fetchMoreSongData(keyword) {
     }
 }
 export async function fetchLyricsFromLink(url) {
-    const lyricContainerSelector = 'div[data-lyrics-container="true"]';
+    const lyricContainerSelector = 'div[data-lyrics-conrequiretainer="true"]';
     const res = await fetch(url);
     const htmlString = await res.text();
     const root = parse(htmlString);
@@ -70,5 +87,36 @@ export async function fetchURLFromKeywords(keyword) {
         console.log("err: ", err);
         return null;
     }
+}
+export async function downloadAlbumArt(link) {
+    // const destinationPath = "./downloaded-file.txt"; // Replace with desired local path and filename
+    const destinationPath = `${lyricsDirectoryPath}/${generateRandomString(10)}`;
+    const file = fs.createWriteStream(destinationPath);
+    return new Promise((res, rej) => {
+        https
+            .get(link, (response) => {
+            // Check if the request was successful (status code 200)
+            if (response.statusCode !== 200) {
+                console.error(`Download failed, status code: ${response.statusCode}`);
+                file.close(); // Close the write stream
+                fs.unlink(destinationPath, () => { }); // Delete the partial file
+                rej("download failed");
+            }
+            // Pipe the response stream to the file stream
+            response.pipe(file);
+            // Event listener for when the download is complete
+            file.on("finish", () => {
+                file.close();
+                console.log("Download Completed!");
+                res(destinationPath);
+            });
+        })
+            .on("error", (err) => {
+            // Handle network errors
+            fs.unlink(destinationPath, () => { }); // Delete the partial file on error
+            console.error("Error during download:", err.message);
+            rej("some other error");
+        });
+    });
 }
 //# sourceMappingURL=helpers.js.map

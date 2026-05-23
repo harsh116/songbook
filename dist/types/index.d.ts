@@ -19,6 +19,7 @@ export interface KeywordTableData {
     release_date: string;
     album_name: string;
     album_art_image: string;
+    album_art_image_link: string;
 }
 export interface LyricsUrlTableData {
     lyrics_url: string;

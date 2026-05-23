@@ -7,6 +7,7 @@ import {
   error404PageOptions,
   error500PageOptions,
 } from "./constants.js";
+import { downloadAlbumArt, generateBase64OfImage } from "../helpers.js";
 
 export const result = async (req: Request, res: Response) => {
   const queryObj: ReqQuery = req.query as ReqQuery;
@@ -21,6 +22,10 @@ export const result = async (req: Request, res: Response) => {
 
     const songData = await handleURL(keyword);
 
+    const resTitle = `${songData?.songname ?? "Untitled"} - ${
+      songData?.artist ?? "Untitled"
+    } Lyrics`;
+
     // const album_name = moreSongData?.album_name ?? "";
 
     console.log("songData: ", songData);
@@ -30,6 +35,8 @@ export const result = async (req: Request, res: Response) => {
       res.status(404).render("pages/error", error404PageOptions);
       return;
     }
+
+    // songData.album_art_image = await downloadAlbumArt(songData.album_art_image);
 
     // if (!songData) {
     //   throw new Error("cant get lyrics url");
@@ -52,8 +59,7 @@ export const result = async (req: Request, res: Response) => {
 
     // const responseData = { ...songData, lyrics };
 
-    const resTitle = `${songData?.songname ?? "Untitled"} - ${songData?.artist ?? "Untitled"} Lyrics`;
-
+    songData.album_art_image = generateBase64OfImage(songData.album_art_image);
     const resultPageOptions = {
       title: resTitle,
       songData,

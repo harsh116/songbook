@@ -8,6 +8,6 @@ also song cover
 history
 editing
 
-download song cover and have that local link
+download song cover and have that local link : done
 home page button and 3 dot button to right of search bar for refreshing cache and edit
 database changes like keyword table consist of keyword and songID. another table song which containns all columns of keyword except keyword ofc
