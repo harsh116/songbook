@@ -3,14 +3,16 @@ import { error400PageOptions, error404PageOptions, error500PageOptions, } from "
 import { downloadAlbumArt, generateBase64OfImage } from "../helpers.js";
 export const result = async (req, res) => {
     const queryObj = req.query;
-    const { keyword } = queryObj;
+    const { keyword, refetch } = queryObj;
+    // console.log("refetch: ", refetch);
     try {
         if (!keyword) {
             // res.status(400).json({ message: "no keyword" });
             res.status(400).render("pages/error", error400PageOptions);
             return;
         }
-        const songData = await handleURL(keyword);
+        const refetchmode = refetch === "true" ? true : false;
+        const songData = await handleURL(keyword, refetchmode);
         const resTitle = `${songData?.songname ?? "Untitled"} - ${songData?.artist ?? "Untitled"} Lyrics`;
         // const album_name = moreSongData?.album_name ?? "";
         console.log("songData: ", songData);
@@ -23,7 +25,7 @@ export const result = async (req, res) => {
         // if (!songData) {
         //   throw new Error("cant get lyrics url");
         // }
-        const lyrics = await handleLyrics(songData.lyricsUrl, songData);
+        const lyrics = await handleLyrics(songData.lyricsUrl, songData, refetchmode);
         // console.log("lyrics handled: ", lyrics?.substring(0, 10));
         // if (lyrics === null) {
         //   throw new Error("cant get lyrics");
@@ -37,9 +39,11 @@ export const result = async (req, res) => {
         // fs.writeFileSync(`parsedLyrics_${keyword}.txt`,lyrics)
         // const responseData = { ...songData, lyrics };
         songData.album_art_image = generateBase64OfImage(songData.album_art_image);
+        const refetchURLPath = `/result?keyword=${encodeURIComponent(keyword)}&refetch=true`;
         const resultPageOptions = {
             title: resTitle,
             songData,
+            refetchURLPath,
             lyrics,
         };
         res.render("pages/result", resultPageOptions);

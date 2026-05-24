@@ -2,10 +2,10 @@ import fs from "fs";
 import { downloadAlbumArt, fetchLyricsFromLink, fetchMoreSongData, fetchURLFromKeywords, } from "../helpers.js";
 import { getLyricsCache, getSongDataCache, setLyricsCache, setSongDataCache, } from "../database/cache.js";
 import { lyricsDirectoryPath } from "../constants.js";
-export const handleURL = async (keyword) => {
+export const handleURL = async (keyword, refetchmode = false) => {
     const songData = getSongDataCache(keyword);
     let album_art_image_filelPath = "";
-    if (songData === null) {
+    if (songData === null || refetchmode) {
         const songData_from_fetch = await fetchURLFromKeywords(keyword);
         const moreSongData = await fetchMoreSongData(keyword);
         const finalSongData = {
@@ -31,7 +31,7 @@ export const handleURL = async (keyword) => {
                 release_date,
                 album_art_image: album_art_image_filelPath,
             };
-            setSongDataCache(keyword, recordData);
+            setSongDataCache(keyword, recordData, refetchmode);
         }
         // returned songdata need local file path link and not need remote one
         finalSongData.album_art_image = album_art_image_filelPath;
@@ -39,13 +39,13 @@ export const handleURL = async (keyword) => {
     }
     return songData;
 };
-export const handleLyrics = async (url, songData) => {
+export const handleLyrics = async (url, songData, refetchmode = false) => {
     const lyrics = getLyricsCache(url);
-    if (lyrics === null) {
+    if (lyrics === null || refetchmode) {
         const lyrics_from_fetch = await fetchLyricsFromLink(url);
         console.log("lyrics fetched: ", lyrics_from_fetch?.substring(0, 10));
         if (lyrics_from_fetch !== null) {
-            setLyricsCache(url, lyrics_from_fetch);
+            setLyricsCache(url, lyrics_from_fetch, refetchmode);
             fs.writeFileSync(`${lyricsDirectoryPath}/${songData.songname} - ${songData.artist}.txt`, lyrics_from_fetch);
         }
         return lyrics_from_fetch;

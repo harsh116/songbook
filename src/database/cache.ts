@@ -21,7 +21,13 @@ import {
   songDataTableEnums,
 } from "./constants.js";
 import { db } from "./db.js";
-import { createInsertQuery, getSongID } from "./helpers.js";
+import {
+  createInsertQuery,
+  createUpdateQuery,
+  getSongID,
+  updateLyricUrlRecord,
+  updateSongdataRecord,
+} from "./helpers.js";
 
 export const getSongDataCache = (
   keyword: string
@@ -56,7 +62,8 @@ export const getSongDataCache = (
 
 export const setSongDataCache = (
   keyword: string,
-  songData: SongDataTableData
+  songData: SongDataTableData,
+  replaceMode = false
 ) => {
   const {
     artist_name,
@@ -95,6 +102,22 @@ export const setSongDataCache = (
     );
   }
 
+  if (replaceMode) {
+    updateSongdataRecord({
+      songID,
+      songname,
+      artist_name,
+      release_date,
+      album_name,
+      lyrics_url,
+      album_art_image,
+      album_art_image_link,
+      currentUnixTimestamp,
+    });
+
+    return;
+  }
+
   // const insertQuery = `insert into keyword (keywords, songname, artist_name, release_date,album_name,lyrics_url,album_art_image,album_art_image_link, fetch_timestamp) values (?,?,?,?,?,?,?,?,?)`;
 
   const keywordInsertQuery = createInsertQuery(
@@ -122,10 +145,20 @@ export const getLyricsCache = (lyricsUrl: string): string | null => {
   return lyrics;
 };
 
-export const setLyricsCache = (lyricsUrl: string, lyrics: string) => {
+export const setLyricsCache = (
+  lyricsUrl: string,
+  lyrics: string,
+  replaceMode = false
+) => {
   // const { artist, lyricsUrl, release_date, songname } = songData;
 
   // const insertQuery = `insert into lyricsUrl (lyrics_url,lyrics) values (?,?)`;
+
+  if (replaceMode) {
+    updateLyricUrlRecord({ lyricsUrl, lyrics });
+    return;
+  }
+
   const insertQuery = createInsertQuery(
     lyricsurlTableEnums.tablename,
     lyricsurlTableEnums.columns

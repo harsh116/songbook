@@ -1,5 +1,6 @@
 export interface ReqQuery {
     keyword?: string;
+    refetch?: string;
 }
 export interface SongData {
     songname: string;
