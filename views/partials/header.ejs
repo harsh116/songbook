@@ -1,7 +1,7 @@
 <header>
   <div class="header w-full py-5 bg-gray-300">
     <div class="upper-section flex">
-      <div class="flex-1 flex items-center">
+      <div class="flex-1 hidden xxs:flex items-center">
         <% if (isResultPage) { %>
         <a href="/" class="ml-2" title="Home">
           <div class="bg-gray-200 border border-gray-400 w-10 p-1 rounded">
@@ -19,7 +19,7 @@
         <% } %>
       </div>
       <!--search bar-->
-      <form action="/result" class="max-w-md px-4 mx-auto w-96">
+      <form action="/result" class="max-w-md px-4 mx-auto w-full xxs:w-96">
         <div class="relative">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -78,7 +78,20 @@
     </div>
 
     <% if (isResultPage) { %>
-    <div class="w-full flex xxs:hidden items-center justify-end mt-2">
+    <div class="w-full flex xxs:hidden items-center justify-start mt-2">
+      <a href="/" class="ml-4" title="Home">
+        <div class="bg-gray-200 border border-gray-400 w-10 p-1 rounded">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 640 640"
+            class="fill-gray-700"
+          >
+            <path
+              d="M341.8 72.6C329.5 61.2 310.5 61.2 298.3 72.6L74.3 280.6C64.7 289.6 61.5 303.5 66.3 315.7C71.1 327.9 82.8 336 96 336L112 336L112 512C112 547.3 140.7 576 176 576L464 576C499.3 576 528 547.3 528 512L528 336L544 336C557.2 336 569 327.9 573.8 315.7C578.6 303.5 575.4 289.5 565.8 280.6L341.8 72.6zM304 384L336 384C362.5 384 384 405.5 384 432L384 528L256 528L256 432C256 405.5 277.5 384 304 384z"
+            />
+          </svg>
+        </div>
+      </a>
       <a href="#" class="ml-2" title="Edit">
         <div class="bg-gray-200 border border-gray-400 w-10 p-1 rounded">
           <svg
@@ -92,7 +105,7 @@
           </svg>
         </div>
       </a>
-      <a href="#" class="mx-2" title="Refetch">
+      <a href="<%=refetchURLPath%>" class="mx-2" title="Refetch">
         <div class="bg-gray-200 border border-gray-400 w-10 p-1 rounded">
           <svg
             xmlns="http://www.w3.org/2000/svg"

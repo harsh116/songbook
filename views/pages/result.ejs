@@ -4,12 +4,14 @@
   <body class="bg-gray-100">
     <%- include('../partials/header', {isResultPage: true, refetchURLPath:
     refetchURLPath}); %>
-    <!--details section-->
-    <%- include('../partials/result/details', {songData: songData}); %>
+    <div class="md:w-[80%] max-w-7xl mx-auto">
+      <!--details section-->
+      <%- include('../partials/result/details', {songData: songData}); %>
 
-    <div class="h-12"></div>
+      <div class="h-12"></div>
 
-    <!--lyrics section-->
-    <%- include('../partials/result/lyrics', {lyrics: lyrics}); %>
+      <!--lyrics section-->
+      <%- include('../partials/result/lyrics', {lyrics: lyrics}); %>
+    </div>
   </body>
 </html>

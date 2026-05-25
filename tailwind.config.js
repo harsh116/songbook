@@ -7,10 +7,10 @@ export default {
         5: "1.5rem",
         6: "2rem",
       },
-    },
-    screens: {
-      xxs: { min: "450px" },
-      xs: { min: "550px" },
+      screens: {
+        xxs: { min: "450px" },
+        xs: { min: "550px" },
+      },
     },
   },
   plugins: [],
