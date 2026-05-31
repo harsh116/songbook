@@ -89,3 +89,16 @@ export const updateLyricUrlRecord = (values: any) => {
 
   lyricUrlUpdate.run(lyricsUrl, lyrics, lyricsUrl);
 };
+
+export const getAllSongs=()=>{
+  const selectQuery = `select * from ${songDataTableEnums.tablename}`
+
+  const rows=db.prepare(selectQuery).all() as any[]
+
+    if (rows) {
+    return rows
+  } else {
+    return null;
+  }
+
+}

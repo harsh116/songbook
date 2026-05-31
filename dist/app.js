@@ -3,6 +3,7 @@ import { __dirname } from "./constants.js";
 import { getLyrics } from "./controllers/getLyrics.js";
 import { result } from "./controllers/result.js";
 import { title } from "process";
+import { history } from "./controllers/history.js";
 const PORT = process.env.PORT || 8089;
 // const express = require('express')
 const app = express();
@@ -15,7 +16,8 @@ app.get("/", (req, res) => {
     res.render("pages/index");
 });
 app.get("/result", result);
-app.get("/getlyrics", getLyrics);
+app.get("/history", history);
+// app.get("/getlyrics", getLyrics);
 app.listen(PORT, () => {
     console.log("listening in PORT", PORT);
 });
