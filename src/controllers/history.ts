@@ -1,17 +1,47 @@
-
 import type { Request, Response } from "express";
-import type { ReqQuery } from "../types/index.js";
+import type { ReqQuery, SongDataTableData } from "../types/index.js";
+import { getAllSongs } from "../database/helpers.js";
+import { generateBase64OfImage } from "../helpers.js";
 
+export const history = (req: Request, res: Response) => {
+  const queryObj: ReqQuery = req.query as ReqQuery;
 
+  const { keyword } = queryObj;
 
-export const history = async (req: Request, res: Response) => {
+  if (!keyword || keyword.length === 0) {
+    const songs = getAllSongs({
+      isSortByFetchedData: true,
+    }) as (SongDataTableData & { id: string; fetch_timestamp: number })[];
 
-     const queryObj: ReqQuery = req.query as ReqQuery;
-   
-     const { keyword} = queryObj;
+    if (songs === null) {
+      res.render("pages/error");
+      return;
+    }
 
-     if(!keyword || keyword.length===0){
-           res.render("pages/history");
-     }
-   
-}
+    const historyPageData = songs.map((songData) => {
+      const songPageTitle = `${songData?.songname ?? "Untitled"} - ${
+        songData?.artist_name ?? "Untitled"
+      } Lyrics`;
+
+      const artist_image_base64 = generateBase64OfImage(
+        songData.album_art_image
+      );
+
+      const fetchTimeStamp = songData.fetch_timestamp;
+      const date = new Date(fetchTimeStamp);
+      const timestampDisplayString = date.toLocaleString("en-GB");
+
+      const description = `Fetched on  ${timestampDisplayString}`;
+
+      return {
+        ...songData,
+        songPageTitle,
+        artist_image_base64,
+        description,
+        songDataViewLink: `/view/${songData.id}`,
+      };
+    });
+
+    res.render("pages/history", { historyPageData });
+  }
+};

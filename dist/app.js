@@ -4,6 +4,7 @@ import { getLyrics } from "./controllers/getLyrics.js";
 import { result } from "./controllers/result.js";
 import { title } from "process";
 import { history } from "./controllers/history.js";
+import { view } from "./controllers/view.js";
 const PORT = process.env.PORT || 8089;
 // const express = require('express')
 const app = express();
@@ -17,6 +18,7 @@ app.get("/", (req, res) => {
 });
 app.get("/result", result);
 app.get("/history", history);
+app.get("/view/:songID", view);
 // app.get("/getlyrics", getLyrics);
 app.listen(PORT, () => {
     console.log("listening in PORT", PORT);

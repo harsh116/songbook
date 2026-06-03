@@ -1,0 +1,47 @@
+import { getSongDataByID } from "../database/helpers.js";
+import { error400PageOptions, error404PageOptions, error500PageOptions, } from "./constants.js";
+import { handleLyrics } from "./helpers.js";
+import { generateBase64OfImage } from "../helpers.js";
+export const view = async (req, res) => {
+    const { songID } = req.params;
+    const queryObj = req.query;
+    const { keyword, refetch } = queryObj;
+    try {
+        if (!songID) {
+            res.status(400).render("pages/error", error400PageOptions);
+            return;
+        }
+        const songData = getSongDataByID(songID);
+        const resTitle = `${songData?.songname ?? "Untitled"} - ${songData?.artist ?? "Untitled"} Lyrics`;
+        if (!songData) {
+            // res.status(404).json({ message: "cant get lyrics url" });
+            res.status(404).render("pages/error", error404PageOptions);
+            return;
+        }
+        const refetchmode = refetch === "true" ? true : false;
+        const lyrics = await handleLyrics(songData.lyricsUrl, songData, refetchmode);
+        if (!lyrics) {
+            // res.status(404).json({ message: "cant get lyrics" });
+            res.status(404).render("pages/error", error404PageOptions);
+            return;
+        }
+        // const encoded_keyword= encodeURIC
+        // fs.writeFileSync(`parsedLyrics_${keyword}.txt`,lyrics)
+        // const responseData = { ...songData, lyrics };
+        songData.album_art_image = generateBase64OfImage(songData.album_art_image);
+        const refetchURLPath = `/view/${songID}?refetch=true`;
+        const resultPageOptions = {
+            title: resTitle,
+            songData,
+            refetchURLPath,
+            lyrics,
+        };
+        res.render("pages/result", resultPageOptions);
+    }
+    catch (err) {
+        console.log("err: ", err);
+        // res.status(500).json({ message: "something wrong" });
+        res.status(500).render("pages/error", error500PageOptions);
+    }
+};
+//# sourceMappingURL=view.js.map

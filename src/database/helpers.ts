@@ -1,4 +1,8 @@
-import type { SongData, SongDataTableData } from "../types/index.js";
+import type {
+  MoreSongData,
+  SongData,
+  SongDataTableData,
+} from "../types/index.js";
 import { lyricsurlTableEnums, songDataTableEnums } from "./constants.js";
 import { db } from "./db.js";
 
@@ -37,6 +41,36 @@ export const getSongID = (songData: SongDataTableData): string | null => {
   } else {
     return null;
   }
+};
+
+export const getSongDataByID = (
+  songID: string
+): (SongData & MoreSongData) | null => {
+  const selectQuery = `select * from ${songDataTableEnums.tablename} where ${songDataTableEnums.columns.id}=?`;
+  const row: SongDataTableData | undefined = db
+    .prepare(selectQuery)
+    .get(songID) as SongDataTableData | undefined;
+
+  if (!row) {
+    return null;
+  }
+
+  const {
+    artist_name,
+    lyrics_url,
+    release_date,
+    songname,
+    album_name,
+    album_art_image,
+  } = row;
+  return {
+    artist: artist_name,
+    lyricsUrl: lyrics_url,
+    release_date,
+    songname,
+    album_art_image,
+    album_name,
+  };
 };
 
 export const updateSongdataRecord = (values: any) => {
@@ -90,15 +124,18 @@ export const updateLyricUrlRecord = (values: any) => {
   lyricUrlUpdate.run(lyricsUrl, lyrics, lyricsUrl);
 };
 
-export const getAllSongs=()=>{
-  const selectQuery = `select * from ${songDataTableEnums.tablename}`
+export const getAllSongs = (options?: { isSortByFetchedData: boolean }) => {
+  let selectQuery: string;
+  selectQuery = `select * from ${songDataTableEnums.tablename}`;
+  if (options?.isSortByFetchedData === true) {
+    selectQuery = `select * from ${songDataTableEnums.tablename} order by ${songDataTableEnums.columns.fetch_timestamp} desc`;
+  }
 
-  const rows=db.prepare(selectQuery).all() as any[]
+  const rows = db.prepare(selectQuery).all() as any[];
 
-    if (rows) {
-    return rows
+  if (rows) {
+    return rows;
   } else {
     return null;
   }
-
-}
+};
