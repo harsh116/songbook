@@ -1,5 +1,4 @@
 import type { ErrorPageObject } from "../types/index.js";
-export declare const error500PageOptions: ErrorPageObject;
-export declare const error404PageOptions: ErrorPageObject;
-export declare const error400PageOptions: ErrorPageObject;
+export declare const resultPage: Record<string, ErrorPageObject>;
+export declare const viewPage: Record<string, ErrorPageObject>;
 //# sourceMappingURL=constants.d.ts.map

@@ -1,5 +1,5 @@
 import { getSongDataByID } from "../database/helpers.js";
-import { error400PageOptions, error404PageOptions, error500PageOptions, } from "./constants.js";
+import { viewPage } from "./constants.js";
 import { handleLyrics } from "./helpers.js";
 import { generateBase64OfImage } from "../helpers.js";
 export const view = async (req, res) => {
@@ -8,21 +8,23 @@ export const view = async (req, res) => {
     const { keyword, refetch } = queryObj;
     try {
         if (!songID) {
-            res.status(400).render("pages/error", error400PageOptions);
+            res.status(400).render("pages/error", viewPage.error400PageOptions);
             return;
         }
         const songData = getSongDataByID(songID);
         const resTitle = `${songData?.songname ?? "Untitled"} - ${songData?.artist ?? "Untitled"} Lyrics`;
         if (!songData) {
             // res.status(404).json({ message: "cant get lyrics url" });
-            res.status(404).render("pages/error", error404PageOptions);
+            res
+                .status(404)
+                .render("pages/error", viewPage.errorSongData404PageOptions);
             return;
         }
         const refetchmode = refetch === "true" ? true : false;
         const lyrics = await handleLyrics(songData.lyricsUrl, songData, refetchmode);
         if (!lyrics) {
             // res.status(404).json({ message: "cant get lyrics" });
-            res.status(404).render("pages/error", error404PageOptions);
+            res.status(404).render("pages/error", viewPage.errorLyrics404PageOptions);
             return;
         }
         // const encoded_keyword= encodeURIC
@@ -41,7 +43,7 @@ export const view = async (req, res) => {
     catch (err) {
         console.log("err: ", err);
         // res.status(500).json({ message: "something wrong" });
-        res.status(500).render("pages/error", error500PageOptions);
+        res.status(500).render("pages/error", viewPage.error500PageOptions);
     }
 };
 //# sourceMappingURL=view.js.map

@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+
+import colors from "tailwindcss/colors";
 export default {
   content: ["./dist/public/**/*.{html,js}", "./views/**/*.ejs"],
   theme: {
@@ -11,7 +13,11 @@ export default {
         xxs: { min: "450px" },
         xs: { min: "550px" },
       },
+      colors: {
+        gray: colors.neutral,
+      },
     },
   },
   plugins: [],
+  darkMode: ["selector", '[data-mode="dark"]'],
 };

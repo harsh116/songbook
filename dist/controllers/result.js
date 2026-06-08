@@ -1,14 +1,13 @@
 import { handleLyrics, handleURL } from "./helpers.js";
-import { error400PageOptions, error404PageOptions, error500PageOptions, } from "./constants.js";
+import { resultPage } from "./constants.js";
 import { downloadAlbumArt, generateBase64OfImage } from "../helpers.js";
 export const result = async (req, res) => {
     const queryObj = req.query;
     const { keyword, refetch } = queryObj;
-    // console.log("refetch: ", refetch);
     try {
         if (!keyword) {
             // res.status(400).json({ message: "no keyword" });
-            res.status(400).render("pages/error", error400PageOptions);
+            res.status(400).render("pages/error", resultPage.error400PageOptions);
             return;
         }
         const refetchmode = refetch === "true" ? true : false;
@@ -18,7 +17,7 @@ export const result = async (req, res) => {
         console.log("songData: ", songData);
         if (!songData) {
             // res.status(404).json({ message: "cant get lyrics url" });
-            res.status(404).render("pages/error", error404PageOptions);
+            res.status(404).render("pages/error", resultPage.error404PageOptions);
             return;
         }
         // songData.album_art_image = await downloadAlbumArt(songData.album_art_image);
@@ -32,7 +31,7 @@ export const result = async (req, res) => {
         // }
         if (!lyrics) {
             // res.status(404).json({ message: "cant get lyrics" });
-            res.status(404).render("pages/error", error404PageOptions);
+            res.status(404).render("pages/error", resultPage.error404PageOptions);
             return;
         }
         // const encoded_keyword= encodeURIC
@@ -51,7 +50,7 @@ export const result = async (req, res) => {
     catch (err) {
         console.log("err: ", err);
         // res.status(500).json({ message: "something wrong" });
-        res.status(500).render("pages/error", error500PageOptions);
+        res.status(500).render("pages/error", resultPage.error500PageOptions);
     }
     finally {
     }

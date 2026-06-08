@@ -1,82 +1,82 @@
 <!-- Component: Leading Icon Three Line List -->
 
-<div class="max-w-screen-md mx-6 md:mx-auto bg-white">
-<ul class="divide-y divide-slate-200">
+<% var optionList = [
+    {
+        title: "History",
+        description: "List of all songs fetched previously.",
+        link: "/history",
+        icon: {
+            viewBox: "0 0 576 512",
+            d: "M288 64c106 0 192 86 192 192S394 448 288 448c-65.2 0-122.9-32.5-157.6-82.3-10.1-14.5-30.1-18-44.6-7.9s-18 30.1-7.9 44.6C124.1 468.6 201 512 288 512 429.4 512 544 397.4 544 256S429.4 0 288 0C202.3 0 126.5 42.1 80 106.7L80 80c0-17.7-14.3-32-32-32S16 62.3 16 80l0 112c0 17.7 14.3 32 32 32l24.6 0c.5 0 1 0 1.5 0l86 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-38.3 0C154.9 102.6 217 64 288 64zm24 88c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 104c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65 0-94.1z"
+        }
+    },
+    {
+        title: "Bookmarks",
+        description: "List of saved songs.",
+        link: "#",
+        icon: {
+            viewBox: "0 0 384 512",
+            d: "M0 64C0 28.7 28.7 0 64 0L320 0c35.3 0 64 28.7 64 64l0 417.1c0 25.6-28.5 40.8-49.8 26.6L192 412.8 49.8 507.7C28.5 521.9 0 506.6 0 481.1L0 64zM64 48c-8.8 0-16 7.2-16 16l0 387.2 117.4-78.2c16.1-10.7 37.1-10.7 53.2 0L336 451.2 336 64c0-8.8-7.2-16-16-16L64 48z"
+        }
+    },
+    {
+        title: "Create new",
+        description: "Add your own song data and lyrics.",
+        link: "#",
+        icon: {
+            viewBox: "0 0 640 640",
+            d: "M160 144C151.2 144 144 151.2 144 160L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 160C496 151.2 488.8 144 480 144L160 144zM96 160C96 124.7 124.7 96 160 96L480 96C515.3 96 544 124.7 544 160L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 160zM296 408L296 344L232 344C218.7 344 208 333.3 208 320C208 306.7 218.7 296 232 296L296 296L296 232C296 218.7 306.7 208 320 208C333.3 208 344 218.7 344 232L344 296L408 296C421.3 296 432 306.7 432 320C432 333.3 421.3 344 408 344L344 344L344 408C344 421.3 333.3 432 320 432C306.7 432 296 421.3 296 408z"
+        }
+    }
+] %>
 
-  
-    
-  
+<div class="max-w-screen-md mx-6 md:mx-auto bg-white dark:bg-black">
+  <ul class="divide-y divide-slate-200 dark:divide-slate-800">
 
-    <li class="">
-        <a href="/history" class="flex items-start gap-4 px-4 py-3 hover:cursor-pointer group">
 
-            <div class="flex items-center text-gray-500 group-hover:text-gray-400">
-                <!-- <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 512 512" stroke-width="1" stroke="currentColor" class="w-12 p-1" aria-label="Dashboard icon" role="graphics-symbol">
+<% for (let option of optionList) {%>
+     <li class="">
+      <a
+        href="<%= option.link %>"
+        class="flex items-start gap-4 px-4 py-3 hover:cursor-pointer group"
+      >
+        <div
+          class="flex items-center text-gray-500 group-hover:text-gray-400 dark:group-hover:text-gray-600"
+        >
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 512 512" stroke-width="1" stroke="currentColor" class="w-12 p-1" aria-label="Dashboard icon" role="graphics-symbol">
                     <path stroke-linecap="round" stroke-linejoin="round" fill="currentColor" d="M288 64c106 0 192 86 192 192S394 448 288 448c-65.2 0-122.9-32.5-157.6-82.3-10.1-14.5-30.1-18-44.6-7.9s-18 30.1-7.9 44.6C124.1 468.6 201 512 288 512 429.4 512 544 397.4 544 256S429.4 0 288 0C202.3 0 126.5 42.1 80 106.7L80 80c0-17.7-14.3-32-32-32S16 62.3 16 80l0 112c0 17.7 14.3 32 32 32l24.6 0c.5 0 1 0 1.5 0l86 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-38.3 0C154.9 102.6 217 64 288 64zm24 88c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 104c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65 0-94.1z" />
                 </svg> -->
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="w-6 h-6"> <path fill="currentColor" d="M288 64c106 0 192 86 192 192S394 448 288 448c-65.2 0-122.9-32.5-157.6-82.3-10.1-14.5-30.1-18-44.6-7.9s-18 30.1-7.9 44.6C124.1 468.6 201 512 288 512 429.4 512 544 397.4 544 256S429.4 0 288 0C202.3 0 126.5 42.1 80 106.7L80 80c0-17.7-14.3-32-32-32S16 62.3 16 80l0 112c0 17.7 14.3 32 32 32l24.6 0c.5 0 1 0 1.5 0l86 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-38.3 0C154.9 102.6 217 64 288 64zm24 88c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 104c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65 0-94.1z"/></svg>
-                 <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-6 h-6"><path fill="currentColor" d="M48 106.7V56c0-13.3-10.7-24-24-24S0 42.7 0 56V168c0 13.3 10.7 24 24 24H136c13.3 0 24-10.7 24-24s-10.7-24-24-24H80.7c37-57.8 101.7-96 175.3-96c114.9 0 208 93.1 208 208s-93.1 208-208 208c-42.5 0-81.9-12.7-114.7-34.5c-11-7.3-25.9-4.3-33.3 6.7s-4.3 25.9 6.7 33.3C155.2 496.4 203.8 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C170.3 0 94.4 42.1 48 106.7zM256 128c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg> -->
-            </div>
-            <div class="flex flex-col gap-0 min-h-[2rem] items-start justify-center w-full min-w-0">
-                <h4 class="text-base text-slate-700 group-hover:text-gray-400">History</h4>
-                <p class="w-full text-sm text-slate-500 group-hover:text-gray-400"> List of all songs fetched previously.</p>
-            </div>
-        </a>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="<%= option.icon.viewBox %>"
+            class="w-6 h-6"
+          >
+            <path
+              fill="currentColor"
+              d="<%= option.icon.d %>"
+            />
+          </svg>
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-6 h-6"><path fill="currentColor" d="M48 106.7V56c0-13.3-10.7-24-24-24S0 42.7 0 56V168c0 13.3 10.7 24 24 24H136c13.3 0 24-10.7 24-24s-10.7-24-24-24H80.7c37-57.8 101.7-96 175.3-96c114.9 0 208 93.1 208 208s-93.1 208-208 208c-42.5 0-81.9-12.7-114.7-34.5c-11-7.3-25.9-4.3-33.3 6.7s-4.3 25.9 6.7 33.3C155.2 496.4 203.8 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C170.3 0 94.4 42.1 48 106.7zM256 128c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg> -->
+        </div>
+        <div
+          class="flex flex-col gap-0 min-h-[2rem] items-start justify-center w-full min-w-0"
+        >
+          <h4
+            class="text-base text-slate-700 group-hover:text-gray-400 dark:text-gray-300 dark:group-hover:text-gray-600"
+          >
+            <%= option.title %>
+          </h4>
+          <p
+            class="w-full text-sm text-slate-500 group-hover:text-gray-400 dark:text-gray-500 dark:group-hover:text-gray-600"
+          >
+            <%= option.description %>
+          </p>
+        </div>
+      </a>
     </li>
+<%}%>
 
-   
 
-    <li class="flex items-start gap-4 px-4 py-3 hover:cursor-pointer group">
-        <div class="flex items-center text-gray-500 group-hover:text-gray-400">
-            <!-- <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6" aria-label="User icon" role="graphics-symbol">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg> -->
-
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" class="w-6 h-6" ><path fill="currentColor" d="M0 64C0 28.7 28.7 0 64 0L320 0c35.3 0 64 28.7 64 64l0 417.1c0 25.6-28.5 40.8-49.8 26.6L192 412.8 49.8 507.7C28.5 521.9 0 506.6 0 481.1L0 64zM64 48c-8.8 0-16 7.2-16 16l0 387.2 117.4-78.2c16.1-10.7 37.1-10.7 53.2 0L336 451.2 336 64c0-8.8-7.2-16-16-16L64 48z"/></svg>
-
-        </div>
-        <div class="flex flex-col gap-0 min-h-[2rem] items-start justify-center w-full min-w-0">
-            <h4 class="text-base text-slate-700 group-hover:text-gray-400">Bookmarks</h4>
-            <p class="w-full text-sm text-slate-500 group-hover:text-gray-400"> List of saved songs </p>
-        </div>
-    </li>
-
-    <li class="flex items-start gap-4 px-4 py-3 hover:cursor-pointer group">
-        <div class="flex items-center text-gray-500 group-hover:text-gray-400">
-            <!-- <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6" aria-label="Analytics icon" role="graphics-symbol">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
-            </svg> -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 640 640"><path fill="currentColor" d="M160 144C151.2 144 144 151.2 144 160L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 160C496 151.2 488.8 144 480 144L160 144zM96 160C96 124.7 124.7 96 160 96L480 96C515.3 96 544 124.7 544 160L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 160zM296 408L296 344L232 344C218.7 344 208 333.3 208 320C208 306.7 218.7 296 232 296L296 296L296 232C296 218.7 306.7 208 320 208C333.3 208 344 218.7 344 232L344 296L408 296C421.3 296 432 306.7 432 320C432 333.3 421.3 344 408 344L344 344L344 408C344 421.3 333.3 432 320 432C306.7 432 296 421.3 296 408z"/></svg>
-        </div>
-        <div class="flex flex-col gap-0 min-h-[2rem] items-start justify-center w-full min-w-0">
-            <h4 class="text-base text-slate-700 group-hover:text-gray-400">Create new</h4>
-            <p class="w-full text-sm text-slate-500 group-hover:text-gray-400">Add your own song data and lyrics</p>
-        </div>
-    </li>
-    <!-- <li class="flex items-start gap-4 px-4 py-3">
-        <div class="flex items-center text-emerald-500">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6" aria-label="Cloud icon" role="graphics-symbol">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
-            </svg>
-        </div>
-        <div class="flex flex-col gap-0 min-h-[2rem] items-start justify-center w-full min-w-0">
-            <h4 class="text-base text-slate-700">Cloud storage</h4>
-            <p class="w-full text-sm text-slate-500">Cloud-based storage, security settings, and access permissions.</p>
-        </div>
-    </li>
-    <li class="flex items-start gap-4 px-4 py-3">
-        <div class="flex items-center text-emerald-500">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6" aria-label="Dashboard icon" role="graphics-symbol">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-        </div>
-        <div class="flex flex-col gap-0 min-h-[2rem] items-start justify-center w-full min-w-0">
-            <h4 class="text-base text-slate-700">Settings</h4>
-            <p class="w-full text-sm text-slate-500">Settings and configurations for notifications and privacy.</p>
-        </div>
-    </li> -->
-</ul>
-<!-- End Leading Icon Three Line List -->
- </div>
+ 
+  <!-- End Leading Icon Three Line List -->
+</div>

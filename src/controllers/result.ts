@@ -2,11 +2,7 @@ import type { Request, Response } from "express";
 
 import type { ErrorPageObject, ReqQuery } from "../types/index.js";
 import { handleLyrics, handleURL } from "./helpers.js";
-import {
-  error400PageOptions,
-  error404PageOptions,
-  error500PageOptions,
-} from "./constants.js";
+import { resultPage } from "./constants.js";
 import { downloadAlbumArt, generateBase64OfImage } from "../helpers.js";
 
 export const result = async (req: Request, res: Response) => {
@@ -14,12 +10,10 @@ export const result = async (req: Request, res: Response) => {
 
   const { keyword, refetch } = queryObj;
 
-  // console.log("refetch: ", refetch);
-
   try {
     if (!keyword) {
       // res.status(400).json({ message: "no keyword" });
-      res.status(400).render("pages/error", error400PageOptions);
+      res.status(400).render("pages/error", resultPage.error400PageOptions);
       return;
     }
 
@@ -36,7 +30,7 @@ export const result = async (req: Request, res: Response) => {
 
     if (!songData) {
       // res.status(404).json({ message: "cant get lyrics url" });
-      res.status(404).render("pages/error", error404PageOptions);
+      res.status(404).render("pages/error", resultPage.error404PageOptions);
       return;
     }
 
@@ -60,7 +54,7 @@ export const result = async (req: Request, res: Response) => {
 
     if (!lyrics) {
       // res.status(404).json({ message: "cant get lyrics" });
-      res.status(404).render("pages/error", error404PageOptions);
+      res.status(404).render("pages/error", resultPage.error404PageOptions);
       return;
     }
 
@@ -86,7 +80,7 @@ export const result = async (req: Request, res: Response) => {
     console.log("err: ", err);
     // res.status(500).json({ message: "something wrong" });
 
-    res.status(500).render("pages/error", error500PageOptions);
+    res.status(500).render("pages/error", resultPage.error500PageOptions);
   } finally {
   }
 

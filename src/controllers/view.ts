@@ -1,10 +1,6 @@
 import type { Request, Response } from "express";
 import { getSongDataByID } from "../database/helpers.js";
-import {
-  error400PageOptions,
-  error404PageOptions,
-  error500PageOptions,
-} from "./constants.js";
+import { viewPage } from "./constants.js";
 import { handleLyrics } from "./helpers.js";
 import type { ReqQuery } from "../types/index.js";
 import { generateBase64OfImage } from "../helpers.js";
@@ -17,7 +13,7 @@ export const view = async (req: Request, res: Response) => {
 
   try {
     if (!songID) {
-      res.status(400).render("pages/error", error400PageOptions);
+      res.status(400).render("pages/error", viewPage.error400PageOptions);
       return;
     }
 
@@ -29,7 +25,9 @@ export const view = async (req: Request, res: Response) => {
 
     if (!songData) {
       // res.status(404).json({ message: "cant get lyrics url" });
-      res.status(404).render("pages/error", error404PageOptions);
+      res
+        .status(404)
+        .render("pages/error", viewPage.errorSongData404PageOptions);
       return;
     }
     const refetchmode = refetch === "true" ? true : false;
@@ -42,7 +40,7 @@ export const view = async (req: Request, res: Response) => {
 
     if (!lyrics) {
       // res.status(404).json({ message: "cant get lyrics" });
-      res.status(404).render("pages/error", error404PageOptions);
+      res.status(404).render("pages/error", viewPage.errorLyrics404PageOptions);
       return;
     }
 
@@ -66,6 +64,6 @@ export const view = async (req: Request, res: Response) => {
     console.log("err: ", err);
     // res.status(500).json({ message: "something wrong" });
 
-    res.status(500).render("pages/error", error500PageOptions);
+    res.status(500).render("pages/error", viewPage.error500PageOptions);
   }
 };
