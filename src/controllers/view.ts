@@ -9,7 +9,7 @@ export const view = async (req: Request, res: Response) => {
   const { songID } = req.params as { songID: string };
 
   const queryObj: ReqQuery = req.query as ReqQuery;
-  const { keyword, refetch } = queryObj;
+  const { keyword, refetch,theme } = queryObj;
 
   try {
     if (!songID) {
@@ -51,13 +51,17 @@ export const view = async (req: Request, res: Response) => {
 
     songData.album_art_image = generateBase64OfImage(songData.album_art_image);
 
-    const refetchURLPath = `/view/${songID}?refetch=true`;
+    const baseURLPath = `/view/${songID}`
+
+    const refetchURLPath = `${baseURLPath}?refetch=true&theme=${theme?? 'dark'}`;
 
     const resultPageOptions = {
       title: resTitle,
       songData,
       refetchURLPath,
+      baseURLPath,
       lyrics,
+      isLightTheme: theme==='light'
     };
     res.render("pages/result", resultPageOptions);
   } catch (err) {

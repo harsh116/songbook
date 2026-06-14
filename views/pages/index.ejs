@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="dark">
+<% theme = isLightTheme?'light':'dark' %>
+<html lang="en" data-mode="<%=theme %>">
   <%- include('../partials/head', {title: "Lyrics fetch tool"}); %>
   <body class="bg-gray-100 dark:bg-gray-900">
-    <%- include('../partials/header', {isResultPage: false, searchPlaceHolder:
-    "Search Lyrics"}); %>
+    <%- include('../partials/header', {pagename: 'home', searchPlaceHolder:
+    "Search Lyrics" ,     isLightTheme: isLightTheme}); %>
 
     <div class="h-12"></div>
     <%- include('../partials/home/main'); %>

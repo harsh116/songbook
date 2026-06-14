@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<% theme = isLightTheme?'light':'dark' %>
+<html lang="en" data-mode="<%=theme %>">
   <%- include('../partials/head', {title: title}); %>
   <body class="bg-gray-100">
-    <%- include('../partials/header', {isResultPage: true, refetchURLPath:
-    refetchURLPath, searchPlaceHolder: "Search Lyrics"}); %>
+    <%- include('../partials/header', {pagename: 'result', refetchURLPath:
+    refetchURLPath,baseURLPath: baseURLPath, isLightTheme: isLightTheme, searchPlaceHolder: "Search Lyrics"}); %>
     <div class="md:w-[80%] max-w-7xl mx-auto">
       <!--details section-->
       <%- include('../partials/result/details', {songData: songData}); %>

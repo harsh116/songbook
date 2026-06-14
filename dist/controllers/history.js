@@ -2,7 +2,7 @@ import { getAllSongs } from "../database/helpers.js";
 import { generateBase64OfImage } from "../helpers.js";
 export const history = (req, res) => {
     const queryObj = req.query;
-    const { keyword } = queryObj;
+    const { keyword, theme } = queryObj;
     if (!keyword || keyword.length === 0) {
         const songs = getAllSongs({
             isSortByFetchedData: true,
@@ -26,7 +26,7 @@ export const history = (req, res) => {
                 songDataViewLink: `/view/${songData.id}`,
             };
         });
-        res.render("pages/history", { historyPageData });
+        res.render("pages/history", { historyPageData, isLightTheme: theme === 'light' });
     }
 };
 //# sourceMappingURL=history.js.map

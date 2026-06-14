@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<% theme = isLightTheme?'light':'dark' %>
+<html lang="en" data-mode="<%=theme %>">
   <%- include('../partials/head', {title: "Songs History"}); %>
   <body class="bg-gray-100">
-    <%- include('../partials/header', {isResultPage: false, searchPlaceHolder: "Search History"}); %>
+    <%- include('../partials/header', {pagename: 'history', searchPlaceHolder: "Search History"}); %>
 
     <div class="h-12"></div>
    

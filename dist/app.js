@@ -14,7 +14,9 @@ app.get("/about", (req, res) => {
     res.render("pages/about", { str: "string" });
 });
 app.get("/", (req, res) => {
-    res.render("pages/index");
+    const queryObj = req.query;
+    const { theme } = queryObj;
+    res.render("pages/index", { isLightTheme: theme === 'light' });
 });
 app.get("/result", result);
 app.get("/history", history);

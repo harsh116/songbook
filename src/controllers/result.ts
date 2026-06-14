@@ -8,7 +8,7 @@ import { downloadAlbumArt, generateBase64OfImage } from "../helpers.js";
 export const result = async (req: Request, res: Response) => {
   const queryObj: ReqQuery = req.query as ReqQuery;
 
-  const { keyword, refetch } = queryObj;
+  const { keyword, refetch,theme } = queryObj;
 
   try {
     if (!keyword) {
@@ -65,15 +65,21 @@ export const result = async (req: Request, res: Response) => {
 
     songData.album_art_image = generateBase64OfImage(songData.album_art_image);
 
-    const refetchURLPath = `/result?keyword=${encodeURIComponent(
+
+    const baseURLPath = `/result?keyword=${encodeURIComponent(
       keyword
-    )}&refetch=true`;
+    )}`
+
+
+    const refetchURLPath = `${baseURLPath}&refetch=true&theme=${theme?? 'dark'}`;
 
     const resultPageOptions = {
       title: resTitle,
       songData,
       refetchURLPath,
+      baseURLPath,
       lyrics,
+      isLightTheme: theme==='light'
     };
     res.render("pages/result", resultPageOptions);
   } catch (err) {

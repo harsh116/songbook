@@ -6,7 +6,7 @@ import { generateBase64OfImage } from "../helpers.js";
 export const history = (req: Request, res: Response) => {
   const queryObj: ReqQuery = req.query as ReqQuery;
 
-  const { keyword } = queryObj;
+  const { keyword,theme } = queryObj;
 
   if (!keyword || keyword.length === 0) {
     const songs = getAllSongs({
@@ -19,6 +19,7 @@ export const history = (req: Request, res: Response) => {
     }
 
     const historyPageData = songs.map((songData) => {
+      
       const songPageTitle = `${songData?.songname ?? "Untitled"} - ${
         songData?.artist_name ?? "Untitled"
       } Lyrics`;
@@ -42,6 +43,6 @@ export const history = (req: Request, res: Response) => {
       };
     });
 
-    res.render("pages/history", { historyPageData });
+    res.render("pages/history", { historyPageData ,     isLightTheme: theme==='light'});
   }
 };

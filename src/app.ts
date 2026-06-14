@@ -6,6 +6,7 @@ import { result } from "./controllers/result.js";
 import { title } from "process";
 import { history } from "./controllers/history.js";
 import { view } from "./controllers/view.js";
+import type { ReqQuery } from "./types/index.js";
 
 const PORT = process.env.PORT || 8089;
 // const express = require('express')
@@ -21,7 +22,10 @@ app.get("/about", (req, res) => {
 });
 
 app.get("/", (req, res) => {
-  res.render("pages/index");
+  const queryObj: ReqQuery = req.query as ReqQuery;
+  
+    const {theme } = queryObj;
+  res.render("pages/index", {isLightTheme: theme==='light'});
 });
 app.get("/result", result);
 
