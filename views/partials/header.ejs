@@ -4,11 +4,13 @@
      var isRefetchButtonValid = ['result'].includes(pagename) 
      var isEditButtonValid = ['result'].includes(pagename) 
 
+     var theme=isLightTheme?'light':'dark'
+
    
     // constructing url for theme button
     var themeButtonURL = '/?theme='
 
-    if(pagename ==='result'){
+    if(pagename !='home'){
        if(baseURLPath.includes('?')){
          themeButtonURL = `${baseURLPath}&theme=`
        }
@@ -16,17 +18,14 @@
          themeButtonURL = `${baseURLPath}?theme=`
        }
     }
-    else if(pagename==='history'){
-      themeButtonURL = '/history?theme='
-
-    }
+  
 
    %>
-  <div class="header w-full py-5 bg-gray-300 dark:bg-gray-800">
+  <div class="header w-full py-5 bg-gray-300 dark:bg-gray-900">
     <div class="upper-section flex">
       <div class="flex-1 hidden xxs:flex items-center">
         <% if (isHomeButtonValid ) { %>
-        <a href="/" class="ml-2" title="Home">
+        <a href="/?theme=<%=theme%>" class="ml-2" title="Home">
           <div class="bg-gray-200 dark:bg-gray-700 border border-gray-400 dark:border-gray-600  w-10 p-1 rounded">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -63,7 +62,7 @@
             placeholder="<%= searchPlaceHolder %>"
             autofocus
             name="keyword"
-            class="w-full py-3 pl-12 pr-4 text-gray-500 dark:text-gray-300 border border-gray-800 outline-none bg-gray-50 dark:bg-gray-900 focus:bg-white dark:focus:bg-black dark:focus:border-gray-600"
+            class="w-full py-3 pl-12 pr-4 text-gray-500 dark:text-gray-300 border border-gray-800 outline-none bg-gray-50 dark:bg-gray-800 focus:bg-white dark:focus:bg-black dark:focus:border-gray-600"
           />
         </div>
       </form>

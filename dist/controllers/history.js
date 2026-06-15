@@ -26,7 +26,8 @@ export const history = (req, res) => {
                 songDataViewLink: `/view/${songData.id}`,
             };
         });
-        res.render("pages/history", { historyPageData, isLightTheme: theme === 'light' });
+        const baseURLPath = `/history`;
+        res.render("pages/history", { historyPageData, isLightTheme: theme === 'light', baseURLPath });
     }
 };
 //# sourceMappingURL=history.js.map

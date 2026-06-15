@@ -1,1 +1,1 @@
-{"version":3,"file":"history.d.ts","sourceRoot":"","sources":["../../src/controllers/history.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAKjD,eAAO,MAAM,OAAO,GAAI,KAAK,OAAO,EAAE,KAAK,QAAQ,SA0ClD,CAAC"}
+{"version":3,"file":"history.d.ts","sourceRoot":"","sources":["../../src/controllers/history.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAKjD,eAAO,MAAM,OAAO,GAAI,KAAK,OAAO,EAAE,KAAK,QAAQ,SA+ClD,CAAC"}

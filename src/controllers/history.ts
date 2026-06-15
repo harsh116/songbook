@@ -34,15 +34,20 @@ export const history = (req: Request, res: Response) => {
 
       const description = `Fetched on  ${timestampDisplayString}`;
 
+     
+
       return {
         ...songData,
         songPageTitle,
         artist_image_base64,
         description,
         songDataViewLink: `/view/${songData.id}`,
+       
       };
     });
 
-    res.render("pages/history", { historyPageData ,     isLightTheme: theme==='light'});
+     const baseURLPath = `/history`
+
+    res.render("pages/history", { historyPageData ,     isLightTheme: theme==='light',  baseURLPath});
   }
 };

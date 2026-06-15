@@ -1,7 +1,7 @@
 <div class="max-w-screen-xl mx-auto px-4 md:px-8">
-  <div class="items-start justify-between py-4 border-b md:flex">
+  <div class="items-start justify-between py-4 border-b dark:border-gray-500 md:flex">
     <div>
-      <h3 class="text-gray-800 text-2xl text-start font-bold">Details</h3>
+      <h3 class="text-gray-800 dark:text-gray-400 text-2xl text-start font-bold">Details</h3>
     </div>
   </div>
   <div class="flex flex-col items-center xs:flex-row">
@@ -19,7 +19,7 @@
         />
       </div>
       <div
-        class="song-title text-center text-xl text-wrap mt-[-1rem] font-bold"
+        class="song-title text-center text-xl text-wrap mt-[-1rem] font-bold dark:text-gray-200"
       >
         <%= songData.songname %>
       </div>
@@ -32,19 +32,19 @@
         </div>
       </li> -->
       <li class="my-2">
-        <div class="flex items-center gap-3 text-base text-gray-700">
+        <div class="flex items-center gap-3 text-base text-gray-700 dark:text-gray-300">
           <span class="font-bold text-gray-500">Artist:</span>
           <span> <%= songData.artist %></span>
         </div>
       </li>
       <li class="my-2">
-        <div class="flex items-center gap-3 text-base text-gray-700">
+        <div class="flex items-center gap-3 text-base text-gray-700 dark:text-gray-300">
           <span class="font-bold text-gray-500">Album:</span>
           <span> <%= songData.album_name %> </span>
         </div>
       </li>
       <li class="my-2">
-        <div class="flex items-center gap-3 text-base text-gray-700">
+        <div class="flex items-center gap-3 text-base text-gray-700 dark:text-gray-300">
           <span class="font-bold text-gray-500">Release Date:</span>
           <span> <%= songData.release_date %></span>
         </div>
