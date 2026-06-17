@@ -55,3 +55,28 @@ export const viewPage: Record<string, ErrorPageObject> = {
     errorMessage: "Make sure to pass the song id in the url",
   },
 };
+
+export const historyPage: Record<string, ErrorPageObject> = {
+  error500PageOptions: {
+    title: "Error",
+    errorHttpCode: "500 Error",
+    errorHeading: "Something wrong",
+    errorMessage: "",
+  },
+
+  error404PageOptions: {
+    title: "Not Found",
+    errorHttpCode: "404 Error",
+    errorHeading: "Lyrics not found",
+    errorMessage:
+      "Sorry, the song lyrics you are looking for could not be found",
+  },
+
+  error400PageOptions: {
+    title: "Bad Request",
+    errorHttpCode: "400 Error",
+    errorHeading: "Bad Keyword",
+    errorMessage:
+      "Make sure to have a valid keyword or it is atleast non empty",
+  },
+};

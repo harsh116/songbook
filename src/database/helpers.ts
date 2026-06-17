@@ -139,3 +139,24 @@ export const getAllSongs = (options?: { isSortByFetchedData: boolean }) => {
     return null;
   }
 };
+
+export const getSongsByKeyword = ( keyword: string ,options?: { isSortByFetchedData: boolean })=>{
+   let selectQuery: string;
+
+  selectQuery = `select * from ${songDataTableEnums.tablename}
+     where ${songDataTableEnums.columns.songname} like  '${keyword}%' or ${songDataTableEnums.columns.songname} like  '% ${keyword}%'
+    or ${songDataTableEnums.columns.artist_name} like  '${keyword}%' or ${songDataTableEnums.columns.artist_name} like  '% ${keyword}%'`;
+  if (options?.isSortByFetchedData === true) {
+    selectQuery+= `
+     order by ${songDataTableEnums.columns.fetch_timestamp} desc`;
+  }
+
+
+  const rows = db.prepare(selectQuery).all() as any[];
+
+  if (rows) {
+    return rows;
+  } else {
+    return null;
+  }
+}

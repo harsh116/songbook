@@ -1,20 +1,29 @@
 import type { Request, Response } from "express";
 import type { ReqQuery, SongDataTableData } from "../types/index.js";
-import { getAllSongs } from "../database/helpers.js";
+import { getAllSongs, getSongsByKeyword } from "../database/helpers.js";
 import { generateBase64OfImage } from "../helpers.js";
+import { historyPage } from "./constants.js";
 
 export const history = (req: Request, res: Response) => {
   const queryObj: ReqQuery = req.query as ReqQuery;
 
   const { keyword,theme } = queryObj;
 
+  let songs : any[] | null = []
   if (!keyword || keyword.length === 0) {
-    const songs = getAllSongs({
+    songs = getAllSongs({
       isSortByFetchedData: true,
     }) as (SongDataTableData & { id: string; fetch_timestamp: number })[];
+  }
+  else{
+   songs = getSongsByKeyword(keyword, {
+      isSortByFetchedData: true,
+    }) as (SongDataTableData & { id: string; fetch_timestamp: number })[];
+  }
 
     if (songs === null) {
-      res.render("pages/error");
+      // res.render("pages/error");
+      res.status(500).render("pages/error", historyPage.error500PageOptions);
       return;
     }
 
@@ -49,5 +58,5 @@ export const history = (req: Request, res: Response) => {
      const baseURLPath = `/history`
 
     res.render("pages/history", { historyPageData ,     isLightTheme: theme==='light',  baseURLPath});
-  }
+  
 };
