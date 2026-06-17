@@ -144,15 +144,16 @@ export const getSongsByKeyword = ( keyword: string ,options?: { isSortByFetchedD
    let selectQuery: string;
 
   selectQuery = `select * from ${songDataTableEnums.tablename}
-     where ${songDataTableEnums.columns.songname} like  '${keyword}%' or ${songDataTableEnums.columns.songname} like  '% ${keyword}%'
-    or ${songDataTableEnums.columns.artist_name} like  '${keyword}%' or ${songDataTableEnums.columns.artist_name} like  '% ${keyword}%'`;
+     where ${songDataTableEnums.columns.songname} like  ? || '%' or ${songDataTableEnums.columns.songname} like  '% '|| ? || '%'
+    or ${songDataTableEnums.columns.artist_name} like  ? || '%' or ${songDataTableEnums.columns.artist_name} like  '% '|| ? || '%'`;
   if (options?.isSortByFetchedData === true) {
     selectQuery+= `
      order by ${songDataTableEnums.columns.fetch_timestamp} desc`;
   }
 
 
-  const rows = db.prepare(selectQuery).all() as any[];
+  const rows = db.prepare(selectQuery).all(keyword,keyword,keyword,keyword) as any[];
+  // console.log('rows: ',rows)
 
   if (rows) {
     return rows;
