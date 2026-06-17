@@ -39,6 +39,7 @@ export const view = async (req, res) => {
             refetchURLPath,
             baseURLPath,
             lyrics,
+            isBookmark: false,
             isLightTheme: theme === 'light'
         };
         res.render("pages/result", resultPageOptions);

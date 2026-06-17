@@ -3,8 +3,7 @@
 <html lang="en" data-mode="<%=theme %>">
   <%- include('../partials/head', {title: title}); %>
   <body class="bg-gray-100 dark:bg-gray-800">
-    <%- include('../partials/header', {actionLink: '/result',pagename: 'result', refetchURLPath:
-    refetchURLPath,baseURLPath: baseURLPath, isLightTheme: isLightTheme, searchPlaceHolder: "Search Lyrics"}); %>
+    <%- include('../partials/header', {actionLink: '/result',pagename: 'result', isBookmark: isBookmark, baseURLPath: baseURLPath, isLightTheme: isLightTheme, searchPlaceHolder: "Search Lyrics"}); %>
     <div class="md:w-[80%] max-w-7xl mx-auto">
       <!--details section-->
       <%- include('../partials/result/details', {songData: songData}); %>
@@ -13,6 +12,9 @@
 
       <!--lyrics section-->
       <%- include('../partials/result/lyrics', {lyrics: lyrics}); %>
+
+
+       <%- include('../partials/result/fetch_options', {refetchURLPath: refetchURLPath}); %>
     </div>
   </body>
 </html>

@@ -45,6 +45,7 @@ export const result = async (req, res) => {
             songData,
             refetchURLPath,
             baseURLPath,
+            isBookmark: false,
             lyrics,
             isLightTheme: theme === 'light'
         };
