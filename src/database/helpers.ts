@@ -126,11 +126,17 @@ export const updateLyricUrlRecord = (values: any) => {
   lyricUrlUpdate.run(lyricsUrl, lyrics, lyricsUrl);
 };
 
-export const getAllSongs = (options?: { isSortByFetchedData: boolean }) => {
+export const getAllSongs = (options?: { isSortByFetchedData: boolean, onlyBookmarks?: boolean }) => {
+  // if(!options?.onlyBookmarks){
+  //   options.onlyBookmarks=false
+  // }
   let selectQuery: string;
   selectQuery = `select * from ${songDataTableEnums.tablename}`;
+  if(options?.onlyBookmarks === true){
+    selectQuery+=` where ${songDataTableEnums.columns.is_bookmarked}=1`
+  }
   if (options?.isSortByFetchedData === true) {
-    selectQuery = `select * from ${songDataTableEnums.tablename} order by ${songDataTableEnums.columns.fetch_timestamp} desc`;
+    selectQuery+= ` order by ${songDataTableEnums.columns.fetch_timestamp} desc`;
   }
 
   const rows = db.prepare(selectQuery).all() as any[];
@@ -143,12 +149,16 @@ export const getAllSongs = (options?: { isSortByFetchedData: boolean }) => {
 };
 
 // this keyword is not for searching the one from genius but from already the song list so using artist and songname
-export const getSongsByKeyword = ( keyword: string ,options?: { isSortByFetchedData: boolean })=>{
+export const getSongsByKeyword = ( keyword: string ,options?: { isSortByFetchedData: boolean,  onlyBookmarks?: boolean  })=>{
    let selectQuery: string;
 
   selectQuery = `select * from ${songDataTableEnums.tablename}
-     where ${songDataTableEnums.columns.songname} like  ? || '%' or ${songDataTableEnums.columns.songname} like  '% '|| ? || '%'
-    or ${songDataTableEnums.columns.artist_name} like  ? || '%' or ${songDataTableEnums.columns.artist_name} like  '% '|| ? || '%'`;
+     where (${songDataTableEnums.columns.songname} like  ? || '%' or ${songDataTableEnums.columns.songname} like  '% '|| ? || '%'
+    or ${songDataTableEnums.columns.artist_name} like  ? || '%' or ${songDataTableEnums.columns.artist_name} like  '% '|| ? || '%' 
+    )`;
+  if(options?.onlyBookmarks === true){
+    selectQuery+=` and ${songDataTableEnums.columns.is_bookmarked}=1`
+  }
   if (options?.isSortByFetchedData === true) {
     selectQuery+= `
      order by ${songDataTableEnums.columns.fetch_timestamp} desc`;

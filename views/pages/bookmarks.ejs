@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<% theme = isLightTheme?'light':'dark' %>
+<html lang="en" data-mode="<%=theme %>">
+  <%- include('../partials/head', {title: "Bookmarked Songs"}); %>
+  <body class="bg-gray-100 dark:bg-gray-800">
+    <%- include('../partials/header', {actionLink: '/bookmarks',pagename: 'history', baseURLPath: baseURLPath, searchPlaceHolder: "Search Bookmarks"}); %>
+
+    <div class="h-12"></div>
+   
+    <%- include('../partials/songList', {pageDatas: bookmarkPageData}); %>
+
+
+  </body>
+</html>

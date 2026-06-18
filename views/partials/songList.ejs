@@ -1,7 +1,7 @@
 <% var theme = isLightTheme?'light':'dark' %>
 
 <div class="max-w-screen-xl mx-4 xl:mx-auto flex flex-wrap">
-  <% for (let pageData of historyPageData) { %>
+  <% for (let pageData of pageDatas) { %>
   <div class="w-full lg:w-[50%] mt-5 px-2">
     <a href="<%= pageData.songDataViewLink%>/?theme=<%=theme%>" target="_blank">
       <div
