@@ -1,12 +1,16 @@
-import { getSongDataByID } from "../database/helpers.js";
+import { getSongDataByID, updateBookmarkStatusofSong } from "../database/helpers.js";
 import { viewPage } from "./constants.js";
 import { handleLyrics } from "./helpers.js";
 import { generateBase64OfImage } from "../helpers.js";
 export const view = async (req, res) => {
     const { songID } = req.params;
     const queryObj = req.query;
-    const { keyword, refetch, theme } = queryObj;
+    const { keyword, refetch, theme, bookmark } = queryObj;
     try {
+        if (bookmark && songID) {
+            const newBookmarkStatus = bookmark === 'true';
+            updateBookmarkStatusofSong(newBookmarkStatus, { songID });
+        }
         if (!songID) {
             res.status(400).render("pages/error", viewPage.error400PageOptions);
             return;
@@ -39,7 +43,7 @@ export const view = async (req, res) => {
             refetchURLPath,
             baseURLPath,
             lyrics,
-            isBookmark: false,
+            isBookmark: songData.is_bookmarked,
             isLightTheme: theme === 'light'
         };
         res.render("pages/result", resultPageOptions);

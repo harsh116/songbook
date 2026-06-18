@@ -49,6 +49,7 @@ export const getSongDataCache = (
     songname,
     album_name,
     album_art_image,
+    is_bookmarked,
   } = row;
   return {
     artist: artist_name,
@@ -57,9 +58,11 @@ export const getSongDataCache = (
     songname,
     album_art_image,
     album_name,
+    is_bookmarked: is_bookmarked===0?false:true
   };
 };
 
+// insert new keyword and songData if songData already dont exist
 export const setSongDataCache = (
   keyword: string,
   songData: SongDataTableData,
@@ -76,6 +79,7 @@ export const setSongDataCache = (
   } = songData;
 
   const currentUnixTimestamp = Date.now();
+  const defaultBookmarkStatus= 0
 
   // const songID = generateRandomString(10);
   const songID = getSongID(songData);
@@ -98,7 +102,9 @@ export const setSongDataCache = (
       lyrics_url,
       album_art_image,
       album_art_image_link,
-      currentUnixTimestamp
+      currentUnixTimestamp,
+      defaultBookmarkStatus
+
     );
   }
 
@@ -113,6 +119,7 @@ export const setSongDataCache = (
       album_art_image,
       album_art_image_link,
       currentUnixTimestamp,
+      defaultBookmarkStatus
     });
 
     return;

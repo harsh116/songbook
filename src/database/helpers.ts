@@ -3,7 +3,7 @@ import type {
   SongData,
   SongDataTableData,
 } from "../types/index.js";
-import { lyricsurlTableEnums, songDataTableEnums } from "./constants.js";
+import { keywordTableEnums, lyricsurlTableEnums, songDataTableEnums } from "./constants.js";
 import { db } from "./db.js";
 
 export const createInsertQuery = (
@@ -62,6 +62,7 @@ export const getSongDataByID = (
     songname,
     album_name,
     album_art_image,
+    is_bookmarked
   } = row;
   return {
     artist: artist_name,
@@ -70,6 +71,7 @@ export const getSongDataByID = (
     songname,
     album_art_image,
     album_name,
+    is_bookmarked: is_bookmarked===1
   };
 };
 
@@ -140,6 +142,7 @@ export const getAllSongs = (options?: { isSortByFetchedData: boolean }) => {
   }
 };
 
+// this keyword is not for searching the one from genius but from already the song list so using artist and songname
 export const getSongsByKeyword = ( keyword: string ,options?: { isSortByFetchedData: boolean })=>{
    let selectQuery: string;
 
@@ -159,5 +162,47 @@ export const getSongsByKeyword = ( keyword: string ,options?: { isSortByFetchedD
     return rows;
   } else {
     return null;
+  }
+}
+
+export const updateBookmarkStatusofSong= (bookmarkStatus: boolean, options: {keyword?: string, songID?: string})=>{
+  const bookmark_value = bookmarkStatus?1:0
+
+  
+  if(options.songID){
+
+    const updateQuery = `update ${songDataTableEnums.tablename} set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} where ${songDataTableEnums.columns.id}=?`
+    const bookmarkStatusUpdate = db.prepare(updateQuery)
+
+    bookmarkStatusUpdate.run(options.songID)
+
+
+  }
+
+  if(options.keyword){
+    // const updateQuery = `update sd  
+    //  set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} 
+    //  from ${songDataTableEnums.tablename} sd join ${keywordTableEnums.tablename} k
+    //  on sd.${songDataTableEnums.columns.id} = k.${keywordTableEnums.columns.song_id}
+    //  where k.${keywordTableEnums.columns.keywords}=?`
+
+    //  const updateQuery = `update ${songDataTableEnums.tablename} as sd 
+    //  set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} 
+    //  from ${songDataTableEnums.tablename} as sd join  ${keywordTableEnums.tablename} as k
+    //  on sd.${songDataTableEnums.columns.id} = k.${keywordTableEnums.columns.song_id}
+    //  where k.${keywordTableEnums.columns.keywords}=?`
+
+       const updateQuery = `update ${songDataTableEnums.tablename} as sd 
+     set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} 
+     where exists (
+     select 1 
+      from  ${keywordTableEnums.tablename} as k
+      where sd.${songDataTableEnums.columns.id} = k.${keywordTableEnums.columns.song_id}
+      and k.${keywordTableEnums.columns.keywords}=?
+     )`
+
+    const bookmarkStatusUpdate = db.prepare(updateQuery)
+
+    bookmarkStatusUpdate.run(options.keyword)
   }
 }

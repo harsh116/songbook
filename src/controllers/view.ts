@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { getSongDataByID } from "../database/helpers.js";
+import { getSongDataByID, updateBookmarkStatusofSong } from "../database/helpers.js";
 import { viewPage } from "./constants.js";
 import { handleLyrics } from "./helpers.js";
 import type { ReqQuery } from "../types/index.js";
@@ -9,9 +9,16 @@ export const view = async (req: Request, res: Response) => {
   const { songID } = req.params as { songID: string };
 
   const queryObj: ReqQuery = req.query as ReqQuery;
-  const { keyword, refetch,theme } = queryObj;
+  const { keyword, refetch,theme,bookmark } = queryObj;
 
   try {
+
+      if(bookmark && songID){
+          const newBookmarkStatus = bookmark==='true'
+          updateBookmarkStatusofSong(newBookmarkStatus,{songID})
+    
+        }
+
     if (!songID) {
       res.status(400).render("pages/error", viewPage.error400PageOptions);
       return;
@@ -61,7 +68,7 @@ export const view = async (req: Request, res: Response) => {
       refetchURLPath,
       baseURLPath,
       lyrics,
-      isBookmark: false,
+      isBookmark: songData.is_bookmarked,
       isLightTheme: theme==='light'
     };
     res.render("pages/result", resultPageOptions);

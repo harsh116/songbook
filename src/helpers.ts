@@ -179,7 +179,7 @@ export async function fetchURLFromKeywords(
 
     console.log("url: ", url);
 
-    return { lyricsUrl: url, songname, artist, release_date, album_art_image };
+    return { lyricsUrl: url, songname, artist, release_date, album_art_image, is_bookmarked: false };
   } catch (err) {
     console.log("err: ", err);
     return null;

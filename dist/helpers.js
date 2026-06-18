@@ -121,7 +121,7 @@ export async function fetchURLFromKeywords(keyword) {
         const album_art_image = data?.response?.sections?.[1]?.hits?.[0]?.result
             ?.header_image_thumbnail_url ?? "";
         console.log("url: ", url);
-        return { lyricsUrl: url, songname, artist, release_date, album_art_image };
+        return { lyricsUrl: url, songname, artist, release_date, album_art_image, is_bookmarked: false };
     }
     catch (err) {
         console.log("err: ", err);

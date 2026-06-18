@@ -1,10 +1,15 @@
 import { handleLyrics, handleURL } from "./helpers.js";
 import { resultPage } from "./constants.js";
 import { downloadAlbumArt, generateBase64OfImage } from "../helpers.js";
+import { updateBookmarkStatusofSong } from "../database/helpers.js";
 export const result = async (req, res) => {
     const queryObj = req.query;
-    const { keyword, refetch, theme } = queryObj;
+    const { keyword, refetch, theme, bookmark } = queryObj;
     try {
+        if (bookmark && keyword) {
+            const newBookmarkStatus = bookmark === 'true';
+            updateBookmarkStatusofSong(newBookmarkStatus, { keyword });
+        }
         if (!keyword) {
             // res.status(400).json({ message: "no keyword" });
             res.status(400).render("pages/error", resultPage.error400PageOptions);
@@ -45,7 +50,7 @@ export const result = async (req, res) => {
             songData,
             refetchURLPath,
             baseURLPath,
-            isBookmark: false,
+            isBookmark: songData.is_bookmarked,
             lyrics,
             isLightTheme: theme === 'light'
         };
