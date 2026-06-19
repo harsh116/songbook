@@ -92,6 +92,7 @@ export const updateSongdataRecord = (values: any) => {
     album_art_image,
     album_art_image_link,
     currentUnixTimestamp,
+    defaultBookmarkStatus
   } = values;
 
   // console.log("songDataupdate query: ", songdataUpdateQuery);
@@ -108,6 +109,7 @@ export const updateSongdataRecord = (values: any) => {
     album_art_image,
     album_art_image_link,
     currentUnixTimestamp,
+    defaultBookmarkStatus,
     songID
   );
 };
