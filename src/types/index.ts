@@ -19,7 +19,7 @@ export interface MoreSongData {
 }
 
 export interface KeywordTableData {
-  keyword: string;
+  keywords: string;
   song_id: string;
 }
 

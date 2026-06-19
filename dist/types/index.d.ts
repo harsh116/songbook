@@ -16,7 +16,7 @@ export interface MoreSongData {
     album_name: string;
 }
 export interface KeywordTableData {
-    keyword: string;
+    keywords: string;
     song_id: string;
 }
 export interface SongDataTableData {

@@ -4,7 +4,7 @@ import type { ErrorPageObject, ReqQuery } from "../types/index.js";
 import { handleLyrics, handleURL } from "./helpers.js";
 import { resultPage } from "./constants.js";
 import { downloadAlbumArt, generateBase64OfImage } from "../helpers.js";
-import { updateBookmarkStatusofSong } from "../database/helpers.js";
+import { getAllKeywords, updateBookmarkStatusofSong } from "../database/helpers.js";
 
 export const result = async (req: Request, res: Response) => {
   const queryObj: ReqQuery = req.query as ReqQuery;
@@ -81,6 +81,12 @@ export const result = async (req: Request, res: Response) => {
 
     const refetchURLPath = `${baseURLPath}&refetch=true&theme=${theme?? 'dark'}`;
 
+    const keywords_historyData=getAllKeywords() ?? []
+    const keywords_history = keywords_historyData.map(keywordData=>keywordData.keywords)
+
+    // console.log(keywords_history)
+
+
     const resultPageOptions = {
       title: resTitle,
       songData,
@@ -88,7 +94,9 @@ export const result = async (req: Request, res: Response) => {
       baseURLPath,
       isBookmark: songData.is_bookmarked,
       lyrics,
-      isLightTheme: theme==='light'
+      keywords_history,
+      isLightTheme: theme==='light',
+
     };
     res.render("pages/result", resultPageOptions);
   } catch (err) {

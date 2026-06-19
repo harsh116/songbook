@@ -1,4 +1,5 @@
 import type {
+  KeywordTableData,
   MoreSongData,
   SongData,
   SongDataTableData,
@@ -127,6 +128,23 @@ export const updateLyricUrlRecord = (values: any) => {
 
   lyricUrlUpdate.run(lyricsUrl, lyrics, lyricsUrl);
 };
+
+
+export const getAllKeywords = ()=>{
+  const selectQuery = `select * from ${keywordTableEnums.tablename}`
+  const rows = db.prepare(selectQuery).all() as KeywordTableData[];
+
+  // console.log('rows: ',rows)
+
+
+    if (rows) {
+    return rows;
+  } else {
+    return null;
+  }
+    
+
+}
 
 export const getAllSongs = (options?: { isSortByFetchedData: boolean, onlyBookmarks?: boolean }) => {
   // if(!options?.onlyBookmarks){

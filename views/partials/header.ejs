@@ -3,6 +3,7 @@
   <% var isHomeButtonValid = ['result','history'].includes(pagename) 
      var isRefetchButtonValid = ['result'].includes(pagename) 
      var isEditButtonValid = ['result'].includes(pagename) 
+     
 
     var theme=isLightTheme?'light':'dark'
 
@@ -70,12 +71,23 @@
             />
           </svg>
           <input
+            <% if (isRefetchButtonValid) { %>
+              list="keyword_history"
+            <% } %>
             type="text"
             placeholder="<%= searchPlaceHolder %>"
             autofocus
             name="keyword"
             class="w-full py-3 pl-12 pr-4 text-gray-500 dark:text-gray-300 border border-gray-800 outline-none bg-gray-50 dark:bg-gray-800 focus:bg-white dark:focus:bg-black dark:focus:border-gray-600"
           />
+           <% if (isRefetchButtonValid) { %>
+          <datalist id="keyword_history">
+            <% for (let keyword of keywords_history) { %>
+            <option value="<%=keyword%>"></option>
+            <% } %>
+            <!-- <option value="poi"></option> -->
+          </datalist>
+           <% } %>
           <input type="hidden" name="theme" value="<%=theme%>">
         </div>
       </form>
