@@ -1,4 +1,4 @@
-import { getSongDataByID, updateBookmarkStatusofSong } from "../database/helpers.js";
+import { getAllKeywords, getSongDataByID, updateBookmarkStatusofSong, } from "../database/helpers.js";
 import { viewPage } from "./constants.js";
 import { handleLyrics } from "./helpers.js";
 import { generateBase64OfImage } from "../helpers.js";
@@ -8,7 +8,7 @@ export const view = async (req, res) => {
     const { keyword, refetch, theme, bookmark } = queryObj;
     try {
         if (bookmark && songID) {
-            const newBookmarkStatus = bookmark === 'true';
+            const newBookmarkStatus = bookmark === "true";
             updateBookmarkStatusofSong(newBookmarkStatus, { songID });
         }
         if (!songID) {
@@ -36,15 +36,18 @@ export const view = async (req, res) => {
         // const responseData = { ...songData, lyrics };
         songData.album_art_image = generateBase64OfImage(songData.album_art_image);
         const baseURLPath = `/view/${songID}`;
-        const refetchURLPath = `${baseURLPath}?refetch=true&theme=${theme ?? 'dark'}`;
+        const refetchURLPath = `${baseURLPath}?refetch=true&theme=${theme ?? "dark"}`;
+        const keywords_historyData = getAllKeywords() ?? [];
+        const keywords_history = keywords_historyData.map((keywordData) => keywordData.keywords);
         const resultPageOptions = {
             title: resTitle,
             songData,
             refetchURLPath,
             baseURLPath,
             lyrics,
+            keywords_history,
             isBookmark: songData.is_bookmarked,
-            isLightTheme: theme === 'light'
+            isLightTheme: theme === "light",
         };
         res.render("pages/result", resultPageOptions);
     }

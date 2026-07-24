@@ -6,6 +6,7 @@ import { title } from "process";
 import { history } from "./controllers/history.js";
 import { view } from "./controllers/view.js";
 import { bookmarks } from "./controllers/bookmarks.js";
+import { getAllKeywords } from "./database/helpers.js";
 const PORT = process.env.PORT || 8089;
 // const express = require('express')
 const app = express();
@@ -17,7 +18,12 @@ app.get("/about", (req, res) => {
 app.get("/", (req, res) => {
     const queryObj = req.query;
     const { theme } = queryObj;
-    res.render("pages/index", { isLightTheme: theme === 'light' });
+    const keywords_historyData = getAllKeywords() ?? [];
+    const keywords_history = keywords_historyData.map((keywordData) => keywordData.keywords);
+    res.render("pages/index", {
+        isLightTheme: theme === "light",
+        keywords_history,
+    });
 });
 app.get("/result", result);
 app.get("/history", history);

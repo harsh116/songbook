@@ -57,7 +57,11 @@ export const bookmarks = (req: Request, res: Response) => {
       };
     });
 
-     const baseURLPath = `/history`
+     let baseURLPath = `/bookmarks`
+     if(keyword){
+      baseURLPath+=`?keyword=${keyword}`
+     }
+
 
     res.render("pages/bookmarks", { bookmarkPageData ,     isLightTheme: theme==='light',  baseURLPath});
   

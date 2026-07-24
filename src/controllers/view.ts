@@ -1,5 +1,9 @@
 import type { Request, Response } from "express";
-import { getSongDataByID, updateBookmarkStatusofSong } from "../database/helpers.js";
+import {
+  getAllKeywords,
+  getSongDataByID,
+  updateBookmarkStatusofSong,
+} from "../database/helpers.js";
 import { viewPage } from "./constants.js";
 import { handleLyrics } from "./helpers.js";
 import type { ReqQuery } from "../types/index.js";
@@ -9,15 +13,13 @@ export const view = async (req: Request, res: Response) => {
   const { songID } = req.params as { songID: string };
 
   const queryObj: ReqQuery = req.query as ReqQuery;
-  const { keyword, refetch,theme,bookmark } = queryObj;
+  const { keyword, refetch, theme, bookmark } = queryObj;
 
   try {
-
-      if(bookmark && songID){
-          const newBookmarkStatus = bookmark==='true'
-          updateBookmarkStatusofSong(newBookmarkStatus,{songID})
-    
-        }
+    if (bookmark && songID) {
+      const newBookmarkStatus = bookmark === "true";
+      updateBookmarkStatusofSong(newBookmarkStatus, { songID });
+    }
 
     if (!songID) {
       res.status(400).render("pages/error", viewPage.error400PageOptions);
@@ -58,9 +60,16 @@ export const view = async (req: Request, res: Response) => {
 
     songData.album_art_image = generateBase64OfImage(songData.album_art_image);
 
-    const baseURLPath = `/view/${songID}`
+    const baseURLPath = `/view/${songID}`;
 
-    const refetchURLPath = `${baseURLPath}?refetch=true&theme=${theme?? 'dark'}`;
+    const refetchURLPath = `${baseURLPath}?refetch=true&theme=${
+      theme ?? "dark"
+    }`;
+
+    const keywords_historyData = getAllKeywords() ?? [];
+    const keywords_history = keywords_historyData.map(
+      (keywordData) => keywordData.keywords
+    );
 
     const resultPageOptions = {
       title: resTitle,
@@ -68,8 +77,9 @@ export const view = async (req: Request, res: Response) => {
       refetchURLPath,
       baseURLPath,
       lyrics,
+      keywords_history,
       isBookmark: songData.is_bookmarked,
-      isLightTheme: theme==='light'
+      isLightTheme: theme === "light",
     };
     res.render("pages/result", resultPageOptions);
   } catch (err) {

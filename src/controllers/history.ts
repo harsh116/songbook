@@ -55,7 +55,10 @@ export const history = (req: Request, res: Response) => {
       };
     });
 
-     const baseURLPath = `/history`
+     let baseURLPath = `/history`
+     if(keyword){
+      baseURLPath+=`?keyword=${keyword}`
+     }
 
     res.render("pages/history", { historyPageData ,     isLightTheme: theme==='light',  baseURLPath});
   

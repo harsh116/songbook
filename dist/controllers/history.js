@@ -35,7 +35,10 @@ export const history = (req, res) => {
             songDataViewLink: `/view/${songData.id}`,
         };
     });
-    const baseURLPath = `/history`;
+    let baseURLPath = `/history`;
+    if (keyword) {
+        baseURLPath += `?keyword=${keyword}`;
+    }
     res.render("pages/history", { historyPageData, isLightTheme: theme === 'light', baseURLPath });
 };
 //# sourceMappingURL=history.js.map

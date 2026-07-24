@@ -37,7 +37,10 @@ export const bookmarks = (req, res) => {
             songDataViewLink: `/view/${songData.id}`,
         };
     });
-    const baseURLPath = `/history`;
+    let baseURLPath = `/bookmarks`;
+    if (keyword) {
+        baseURLPath += `?keyword=${keyword}`;
+    }
     res.render("pages/bookmarks", { bookmarkPageData, isLightTheme: theme === 'light', baseURLPath });
 };
 //# sourceMappingURL=bookmarks.js.map

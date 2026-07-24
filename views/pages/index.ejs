@@ -4,7 +4,7 @@
   <%- include('../partials/head', {title: "Lyrics fetch tool"}); %>
   <body class="bg-gray-100 dark:bg-gray-800">
     <%- include('../partials/header', {actionLink: '/result', pagename: 'home', searchPlaceHolder:
-    "Search Lyrics" ,     isLightTheme: isLightTheme}); %>
+    "Search Lyrics" , keywords_history: keywords_history,     isLightTheme: isLightTheme}); %>
 
     <div class="h-12"></div>
     <%- include('../partials/home/main', { isLightTheme: isLightTheme }); %>
