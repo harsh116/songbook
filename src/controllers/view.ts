@@ -89,3 +89,16 @@ export const view = async (req: Request, res: Response) => {
     res.status(500).render("pages/error", viewPage.error500PageOptions);
   }
 };
+
+export const editForm = async (req: Request, res: Response) => {
+  const baseURLPath = `/edit`;
+
+  const queryObj: ReqQuery = req.query as ReqQuery;
+  const { theme } = queryObj;
+  const resultPageOptions = {
+    baseURLPath,
+
+    isLightTheme: theme === "light",
+  };
+  res.render("pages/edit", resultPageOptions);
+};

@@ -1,8 +1,9 @@
 <header>
 <!-- <p><%= isLightTheme %></p> -->
-  <% var isHomeButtonValid = ['result','history'].includes(pagename) 
+  <% var isHomeButtonValid = ['result','history','edit'].includes(pagename) 
      var isRefetchButtonValid = ['result'].includes(pagename) 
      var isEditButtonValid = ['result'].includes(pagename) 
+     var isNoFocusInput = ['edit'].includes(pagename)
 
      var isDatalistButtonValid = ['result','home'].includes(pagename) 
      
@@ -78,7 +79,10 @@
             <% } %>
             type="text"
             placeholder="<%= searchPlaceHolder %>"
-            autofocus
+            <% if (!isNoFocusInput) { %>
+              autofocus
+            <% } %>
+            
             name="keyword"
             class="w-full py-3 pl-12 pr-4 text-gray-500 dark:text-gray-300 border border-gray-800 outline-none bg-gray-50 dark:bg-gray-800 focus:bg-white dark:focus:bg-black dark:focus:border-gray-600"
           />

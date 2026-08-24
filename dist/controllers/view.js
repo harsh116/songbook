@@ -57,4 +57,14 @@ export const view = async (req, res) => {
         res.status(500).render("pages/error", viewPage.error500PageOptions);
     }
 };
+export const editForm = async (req, res) => {
+    const baseURLPath = `/edit`;
+    const queryObj = req.query;
+    const { theme } = queryObj;
+    const resultPageOptions = {
+        baseURLPath,
+        isLightTheme: theme === "light",
+    };
+    res.render("pages/edit", resultPageOptions);
+};
 //# sourceMappingURL=view.js.map

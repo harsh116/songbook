@@ -4,7 +4,7 @@ import { getLyrics } from "./controllers/getLyrics.js";
 import { result } from "./controllers/result.js";
 import { title } from "process";
 import { history } from "./controllers/history.js";
-import { view } from "./controllers/view.js";
+import { editForm, view } from "./controllers/view.js";
 import { bookmarks } from "./controllers/bookmarks.js";
 import { getAllKeywords } from "./database/helpers.js";
 const PORT = process.env.PORT || 8089;
@@ -29,6 +29,7 @@ app.get("/result", result);
 app.get("/history", history);
 app.get("/bookmarks", bookmarks);
 app.get("/view/:songID", view);
+app.get("/edit", editForm);
 // app.get("/getlyrics", getLyrics);
 app.listen(PORT, () => {
     console.log("listening in PORT", PORT);

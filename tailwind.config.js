@@ -5,6 +5,9 @@ export default {
   content: ["./dist/public/**/*.{html,js}", "./views/**/*.ejs"],
   theme: {
     extend: {
+      invert: {
+        50: ".5",
+      },
       spacing: {
         5: "1.5rem",
         6: "2rem",
