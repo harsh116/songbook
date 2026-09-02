@@ -1,5 +1,6 @@
 import express from "express";
-import { __dirname } from "./constants.js";
+import multer from "multer";
+import { __dirname, customAlbumArtDirectoryPath } from "./constants.js";
 import { getLyrics } from "./controllers/getLyrics.js";
 import { result } from "./controllers/result.js";
 import { title } from "process";
@@ -7,10 +8,13 @@ import { history } from "./controllers/history.js";
 import { editForm, view } from "./controllers/view.js";
 import { bookmarks } from "./controllers/bookmarks.js";
 import { getAllKeywords } from "./database/helpers.js";
+import { editSongData } from "./controllers/edit.js";
 const PORT = process.env.PORT || 8089;
 // const express = require('express')
 const app = express();
+const upload = multer({ dest: customAlbumArtDirectoryPath });
 app.use(express.static(__dirname + "/public"));
+// app.use(express.json());
 app.set("view engine", "ejs");
 app.get("/about", (req, res) => {
     res.render("pages/about", { str: "string" });
@@ -30,6 +34,7 @@ app.get("/history", history);
 app.get("/bookmarks", bookmarks);
 app.get("/view/:songID", view);
 app.get("/edit/:songID", editForm);
+app.post("/edit/:songID", upload.any(), editSongData);
 // app.get("/getlyrics", getLyrics);
 app.listen(PORT, () => {
     console.log("listening in PORT", PORT);

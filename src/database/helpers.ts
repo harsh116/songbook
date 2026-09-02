@@ -82,6 +82,31 @@ export const getSongDataByID = (
   };
 };
 
+export const getSongTableDataByID = (
+  songID: string
+): SongDataTableData | null => {
+  const selectQuery = `select * from ${songDataTableEnums.tablename} where ${songDataTableEnums.columns.id}=?`;
+  const row: SongDataTableData | undefined = db
+    .prepare(selectQuery)
+    .get(songID) as SongDataTableData | undefined;
+
+  if (!row) {
+    return null;
+  }
+
+  const {
+    artist_name,
+    lyrics_url,
+    release_date,
+    songname,
+    album_name,
+    album_art_image,
+    is_bookmarked,
+    fetch_timestamp,
+  } = row;
+  return row;
+};
+
 // export const getSongIDbyLyricsUrl = (lyrics_url: string) => {
 //   const selectQuery = `select id from ${songDataTableEnums.tablename} where ${songDataTableEnums.columns.lyrics_url}=?`;
 //   const songIDRow = db.prepare(selectQuery).get(lyrics_url) as { id: string };

@@ -75,6 +75,8 @@ export const editForm = async (req, res) => {
         baseURLPath,
         songData,
         lyrics,
+        songID,
+        theme,
         isLightTheme: theme === "light",
     };
     res.render("pages/edit", resultPageOptions);

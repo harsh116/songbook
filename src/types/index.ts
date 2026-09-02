@@ -31,6 +31,7 @@ export interface SongDataTableData {
   album_name: string;
   album_art_image: string;
   album_art_image_link: string;
+  fetch_timestamp?: number;
   is_bookmarked?: number;
 }
 

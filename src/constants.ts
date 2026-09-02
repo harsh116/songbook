@@ -12,3 +12,4 @@ export const consoleLogFilepath = "logs/console_logs.txt";
 export const databaseFilepath = `${databaseDirectoryPath}/songs.db`;
 export const lyricsDirectoryPath = `${databaseDirectoryPath}/lyrics`;
 export const albumArtDirectoryPath = `${databaseDirectoryPath}/album-art`;
+export const customAlbumArtDirectoryPath = `${databaseDirectoryPath}/custom-album-art`;
