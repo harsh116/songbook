@@ -4,7 +4,11 @@ import type {
   SongData,
   SongDataTableData,
 } from "../types/index.js";
-import { keywordTableEnums, lyricsurlTableEnums, songDataTableEnums } from "./constants.js";
+import {
+  keywordTableEnums,
+  lyricsurlTableEnums,
+  songDataTableEnums,
+} from "./constants.js";
 import { db } from "./db.js";
 
 export const createInsertQuery = (
@@ -32,7 +36,9 @@ export const createUpdateQuery = (
   return updateQuery;
 };
 
-export const getSongID = (songData: SongDataTableData): string | null => {
+export const getSongID = (
+  songData: SongDataTableData | { lyrics_url: string }
+): string | null => {
   const songDataSelectQuery = `select ${songDataTableEnums.columns.id} from ${songDataTableEnums.tablename} where ${songDataTableEnums.columns.lyrics_url}=?`;
 
   const row = db.prepare(songDataSelectQuery).get(songData.lyrics_url) as any;
@@ -63,7 +69,7 @@ export const getSongDataByID = (
     songname,
     album_name,
     album_art_image,
-    is_bookmarked
+    is_bookmarked,
   } = row;
   return {
     artist: artist_name,
@@ -72,9 +78,21 @@ export const getSongDataByID = (
     songname,
     album_art_image,
     album_name,
-    is_bookmarked: is_bookmarked===1
+    is_bookmarked: is_bookmarked === 1,
   };
 };
+
+// export const getSongIDbyLyricsUrl = (lyrics_url: string) => {
+//   const selectQuery = `select id from ${songDataTableEnums.tablename} where ${songDataTableEnums.columns.lyrics_url}=?`;
+//   const songIDRow = db.prepare(selectQuery).get(lyrics_url) as { id: string };
+//   if (!songIDRow) {
+//     return null;
+//   }
+
+//   return songIDRow.id;
+
+//   // console.log("songid: ", songID);
+// };
 
 export const updateSongdataRecord = (values: any) => {
   const songdataUpdateQuery = createUpdateQuery(
@@ -93,7 +111,7 @@ export const updateSongdataRecord = (values: any) => {
     album_art_image,
     album_art_image_link,
     currentUnixTimestamp,
-    defaultBookmarkStatus
+    defaultBookmarkStatus,
   } = values;
 
   // console.log("songDataupdate query: ", songdataUpdateQuery);
@@ -129,34 +147,33 @@ export const updateLyricUrlRecord = (values: any) => {
   lyricUrlUpdate.run(lyricsUrl, lyrics, lyricsUrl);
 };
 
-
-export const getAllKeywords = ()=>{
-  const selectQuery = `select * from ${keywordTableEnums.tablename}`
+export const getAllKeywords = () => {
+  const selectQuery = `select * from ${keywordTableEnums.tablename}`;
   const rows = db.prepare(selectQuery).all() as KeywordTableData[];
 
   // console.log('rows: ',rows)
 
-
-    if (rows) {
+  if (rows) {
     return rows;
   } else {
     return null;
   }
-    
+};
 
-}
-
-export const getAllSongs = (options?: { isSortByFetchedData: boolean, onlyBookmarks?: boolean }) => {
+export const getAllSongs = (options?: {
+  isSortByFetchedData: boolean;
+  onlyBookmarks?: boolean;
+}) => {
   // if(!options?.onlyBookmarks){
   //   options.onlyBookmarks=false
   // }
   let selectQuery: string;
   selectQuery = `select * from ${songDataTableEnums.tablename}`;
-  if(options?.onlyBookmarks === true){
-    selectQuery+=` where ${songDataTableEnums.columns.is_bookmarked}=1`
+  if (options?.onlyBookmarks === true) {
+    selectQuery += ` where ${songDataTableEnums.columns.is_bookmarked}=1`;
   }
   if (options?.isSortByFetchedData === true) {
-    selectQuery+= ` order by ${songDataTableEnums.columns.fetch_timestamp} desc`;
+    selectQuery += ` order by ${songDataTableEnums.columns.fetch_timestamp} desc`;
   }
 
   const rows = db.prepare(selectQuery).all() as any[];
@@ -169,23 +186,27 @@ export const getAllSongs = (options?: { isSortByFetchedData: boolean, onlyBookma
 };
 
 // this keyword is not for searching the one from genius but from already the song list so using artist and songname
-export const getSongsByKeyword = ( keyword: string ,options?: { isSortByFetchedData: boolean,  onlyBookmarks?: boolean  })=>{
-   let selectQuery: string;
+export const getSongsByKeyword = (
+  keyword: string,
+  options?: { isSortByFetchedData: boolean; onlyBookmarks?: boolean }
+) => {
+  let selectQuery: string;
 
   selectQuery = `select * from ${songDataTableEnums.tablename}
      where (${songDataTableEnums.columns.songname} like  ? || '%' or ${songDataTableEnums.columns.songname} like  '% '|| ? || '%'
     or ${songDataTableEnums.columns.artist_name} like  ? || '%' or ${songDataTableEnums.columns.artist_name} like  '% '|| ? || '%' 
     )`;
-  if(options?.onlyBookmarks === true){
-    selectQuery+=` and ${songDataTableEnums.columns.is_bookmarked}=1`
+  if (options?.onlyBookmarks === true) {
+    selectQuery += ` and ${songDataTableEnums.columns.is_bookmarked}=1`;
   }
   if (options?.isSortByFetchedData === true) {
-    selectQuery+= `
+    selectQuery += `
      order by ${songDataTableEnums.columns.fetch_timestamp} desc`;
   }
 
-
-  const rows = db.prepare(selectQuery).all(keyword,keyword,keyword,keyword) as any[];
+  const rows = db
+    .prepare(selectQuery)
+    .all(keyword, keyword, keyword, keyword) as any[];
   // console.log('rows: ',rows)
 
   if (rows) {
@@ -193,46 +214,45 @@ export const getSongsByKeyword = ( keyword: string ,options?: { isSortByFetchedD
   } else {
     return null;
   }
-}
+};
 
-export const updateBookmarkStatusofSong= (bookmarkStatus: boolean, options: {keyword?: string, songID?: string})=>{
-  const bookmark_value = bookmarkStatus?1:0
+export const updateBookmarkStatusofSong = (
+  bookmarkStatus: boolean,
+  options: { keyword?: string; songID?: string }
+) => {
+  const bookmark_value = bookmarkStatus ? 1 : 0;
 
-  
-  if(options.songID){
+  if (options.songID) {
+    const updateQuery = `update ${songDataTableEnums.tablename} set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} where ${songDataTableEnums.columns.id}=?`;
+    const bookmarkStatusUpdate = db.prepare(updateQuery);
 
-    const updateQuery = `update ${songDataTableEnums.tablename} set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} where ${songDataTableEnums.columns.id}=?`
-    const bookmarkStatusUpdate = db.prepare(updateQuery)
-
-    bookmarkStatusUpdate.run(options.songID)
-
-
+    bookmarkStatusUpdate.run(options.songID);
   }
 
-  if(options.keyword){
-    // const updateQuery = `update sd  
-    //  set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} 
+  if (options.keyword) {
+    // const updateQuery = `update sd
+    //  set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value}
     //  from ${songDataTableEnums.tablename} sd join ${keywordTableEnums.tablename} k
     //  on sd.${songDataTableEnums.columns.id} = k.${keywordTableEnums.columns.song_id}
     //  where k.${keywordTableEnums.columns.keywords}=?`
 
-    //  const updateQuery = `update ${songDataTableEnums.tablename} as sd 
-    //  set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} 
+    //  const updateQuery = `update ${songDataTableEnums.tablename} as sd
+    //  set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value}
     //  from ${songDataTableEnums.tablename} as sd join  ${keywordTableEnums.tablename} as k
     //  on sd.${songDataTableEnums.columns.id} = k.${keywordTableEnums.columns.song_id}
     //  where k.${keywordTableEnums.columns.keywords}=?`
 
-       const updateQuery = `update ${songDataTableEnums.tablename} as sd 
+    const updateQuery = `update ${songDataTableEnums.tablename} as sd 
      set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} 
      where exists (
      select 1 
       from  ${keywordTableEnums.tablename} as k
       where sd.${songDataTableEnums.columns.id} = k.${keywordTableEnums.columns.song_id}
       and k.${keywordTableEnums.columns.keywords}=?
-     )`
+     )`;
 
-    const bookmarkStatusUpdate = db.prepare(updateQuery)
+    const bookmarkStatusUpdate = db.prepare(updateQuery);
 
-    bookmarkStatusUpdate.run(options.keyword)
+    bookmarkStatusUpdate.run(options.keyword);
   }
-}
+};

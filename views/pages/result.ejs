@@ -5,7 +5,7 @@
   <body class="bg-gray-100 dark:bg-gray-800">
     <%- include('../partials/header', {actionLink: '/result',pagename: 'result',
      isBookmark: isBookmark, baseURLPath: baseURLPath, isLightTheme: isLightTheme, keywords_history: keywords_history,
-      searchPlaceHolder: "Search Lyrics"}); %>
+      searchPlaceHolder: "Search Lyrics", editURLPath : editURLPath}); %>
     <div class="md:w-[80%] max-w-7xl mx-auto">
       <!--details section-->
       <%- include('../partials/result/details', {songData: songData}); %>

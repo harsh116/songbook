@@ -2,7 +2,7 @@ export interface ReqQuery {
   keyword?: string;
   refetch?: string;
   theme?: string;
-  bookmark? : string;
+  bookmark?: string;
 }
 
 export interface SongData {
@@ -11,7 +11,7 @@ export interface SongData {
   artist: string;
   release_date: string;
   album_art_image: string;
-   is_bookmarked: boolean;
+  is_bookmarked: boolean;
 }
 
 export interface MoreSongData {

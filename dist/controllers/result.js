@@ -1,13 +1,13 @@
 import { handleLyrics, handleURL } from "./helpers.js";
 import { resultPage } from "./constants.js";
 import { downloadAlbumArt, generateBase64OfImage } from "../helpers.js";
-import { getAllKeywords, updateBookmarkStatusofSong } from "../database/helpers.js";
+import { getAllKeywords, getSongID, updateBookmarkStatusofSong, } from "../database/helpers.js";
 export const result = async (req, res) => {
     const queryObj = req.query;
     const { keyword, refetch, theme, bookmark } = queryObj;
     try {
         if (bookmark && keyword) {
-            const newBookmarkStatus = bookmark === 'true';
+            const newBookmarkStatus = bookmark === "true";
             updateBookmarkStatusofSong(newBookmarkStatus, { keyword });
         }
         if (!keyword) {
@@ -44,9 +44,15 @@ export const result = async (req, res) => {
         // const responseData = { ...songData, lyrics };
         songData.album_art_image = generateBase64OfImage(songData.album_art_image);
         const baseURLPath = `/result?keyword=${encodeURIComponent(keyword)}`;
-        const refetchURLPath = `${baseURLPath}&refetch=true&theme=${theme ?? 'dark'}`;
+        const refetchURLPath = `${baseURLPath}&refetch=true&theme=${theme ?? "dark"}`;
+        const songID = getSongID({ lyrics_url: songData.lyricsUrl });
+        if (!songID) {
+            throw new Error("songid couldnt be extracted");
+        }
+        const editURLPath = `/edit/${songID}?theme=${theme ?? "dark"}`;
+        // const editURLPath = `/edit/${"songID"}?theme=${theme ?? "dark"}`;
         const keywords_historyData = getAllKeywords() ?? [];
-        const keywords_history = keywords_historyData.map(keywordData => keywordData.keywords);
+        const keywords_history = keywords_historyData.map((keywordData) => keywordData.keywords);
         // console.log(keywords_history)
         const resultPageOptions = {
             title: resTitle,
@@ -56,7 +62,8 @@ export const result = async (req, res) => {
             isBookmark: songData.is_bookmarked,
             lyrics,
             keywords_history,
-            isLightTheme: theme === 'light',
+            editURLPath,
+            isLightTheme: theme === "light",
         };
         res.render("pages/result", resultPageOptions);
     }

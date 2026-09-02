@@ -4,10 +4,10 @@
   <%- include('../partials/head', {title: "Edit Song"}); %>
   <body class="bg-gray-100 dark:bg-gray-800">
     <%- include('../partials/header', {actionLink: '/result',pagename:
-'edit', baseURLPath: baseURLPath, searchPlaceHolder: "Search Lyrics"}); %>
+'edit', baseURLPath: baseURLPath,  searchPlaceHolder: "Search Lyrics"}); %>
 
     <div class="h-12"></div>
 
-    <%- include('../partials/edit' ); %>
+    <%- include('../partials/edit', {songData: songData, lyrics: lyrics} ); %>
   </body>
 </html>

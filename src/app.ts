@@ -45,7 +45,7 @@ app.get("/bookmarks", bookmarks);
 
 app.get("/view/:songID", view);
 
-app.get("/edit", editForm);
+app.get("/edit/:songID", editForm);
 
 // app.get("/getlyrics", getLyrics);
 

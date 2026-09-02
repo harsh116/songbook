@@ -8,6 +8,7 @@ import { viewPage } from "./constants.js";
 import { handleLyrics } from "./helpers.js";
 import type { ReqQuery } from "../types/index.js";
 import { generateBase64OfImage } from "../helpers.js";
+import { getLyricsCache } from "../database/cache.js";
 
 export const view = async (req: Request, res: Response) => {
   const { songID } = req.params as { songID: string };
@@ -66,6 +67,8 @@ export const view = async (req: Request, res: Response) => {
       theme ?? "dark"
     }`;
 
+    const editURLPath = `/edit/${songID}?theme=${theme ?? "dark"}`;
+
     const keywords_historyData = getAllKeywords() ?? [];
     const keywords_history = keywords_historyData.map(
       (keywordData) => keywordData.keywords
@@ -76,6 +79,7 @@ export const view = async (req: Request, res: Response) => {
       songData,
       refetchURLPath,
       baseURLPath,
+      editURLPath,
       lyrics,
       keywords_history,
       isBookmark: songData.is_bookmarked,
@@ -91,12 +95,24 @@ export const view = async (req: Request, res: Response) => {
 };
 
 export const editForm = async (req: Request, res: Response) => {
-  const baseURLPath = `/edit`;
+  const { songID } = req.params as { songID: string };
+
+  // getSongIDbyLyricsUrl("https://genius.com/Green-day-sassafras-roots-lyrics");
+
+  const baseURLPath = `/edit/${songID}`;
+
+  const songData = getSongDataByID(songID);
+  let lyrics = "";
+  if (songData != null) {
+    lyrics = getLyricsCache(songData.lyricsUrl) ?? "";
+  }
 
   const queryObj: ReqQuery = req.query as ReqQuery;
   const { theme } = queryObj;
   const resultPageOptions = {
     baseURLPath,
+    songData,
+    lyrics,
 
     isLightTheme: theme === "light",
   };

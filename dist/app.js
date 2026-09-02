@@ -29,7 +29,7 @@ app.get("/result", result);
 app.get("/history", history);
 app.get("/bookmarks", bookmarks);
 app.get("/view/:songID", view);
-app.get("/edit", editForm);
+app.get("/edit/:songID", editForm);
 // app.get("/getlyrics", getLyrics);
 app.listen(PORT, () => {
     console.log("listening in PORT", PORT);

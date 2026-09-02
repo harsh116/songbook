@@ -2,6 +2,7 @@ import { getAllKeywords, getSongDataByID, updateBookmarkStatusofSong, } from "..
 import { viewPage } from "./constants.js";
 import { handleLyrics } from "./helpers.js";
 import { generateBase64OfImage } from "../helpers.js";
+import { getLyricsCache } from "../database/cache.js";
 export const view = async (req, res) => {
     const { songID } = req.params;
     const queryObj = req.query;
@@ -37,6 +38,7 @@ export const view = async (req, res) => {
         songData.album_art_image = generateBase64OfImage(songData.album_art_image);
         const baseURLPath = `/view/${songID}`;
         const refetchURLPath = `${baseURLPath}?refetch=true&theme=${theme ?? "dark"}`;
+        const editURLPath = `/edit/${songID}?theme=${theme ?? "dark"}`;
         const keywords_historyData = getAllKeywords() ?? [];
         const keywords_history = keywords_historyData.map((keywordData) => keywordData.keywords);
         const resultPageOptions = {
@@ -44,6 +46,7 @@ export const view = async (req, res) => {
             songData,
             refetchURLPath,
             baseURLPath,
+            editURLPath,
             lyrics,
             keywords_history,
             isBookmark: songData.is_bookmarked,
@@ -58,11 +61,20 @@ export const view = async (req, res) => {
     }
 };
 export const editForm = async (req, res) => {
-    const baseURLPath = `/edit`;
+    const { songID } = req.params;
+    // getSongIDbyLyricsUrl("https://genius.com/Green-day-sassafras-roots-lyrics");
+    const baseURLPath = `/edit/${songID}`;
+    const songData = getSongDataByID(songID);
+    let lyrics = "";
+    if (songData != null) {
+        lyrics = getLyricsCache(songData.lyricsUrl) ?? "";
+    }
     const queryObj = req.query;
     const { theme } = queryObj;
     const resultPageOptions = {
         baseURLPath,
+        songData,
+        lyrics,
         isLightTheme: theme === "light",
     };
     res.render("pages/edit", resultPageOptions);
