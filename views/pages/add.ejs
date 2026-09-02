@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<% theme = isLightTheme?'light':'dark' %>
+<html lang="en" data-mode="<%=theme %>">
+  <%- include('../partials/head', {title: "Add new Song"}); %>
+  <body class="bg-gray-100 dark:bg-gray-800">
+    <%- include('../partials/header', {actionLink: '/result',pagename: 'add',
+    baseURLPath: baseURLPath, searchPlaceHolder: "Search Lyrics"}); %>
+
+    <div class="h-12"></div>
+
+    <%- include('../partials/edit', {songData: songData, lyrics: lyrics, songID:
+    songID,theme: theme, pagename: 'add'} ); %>
+  </body>
+</html>

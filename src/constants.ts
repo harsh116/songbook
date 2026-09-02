@@ -13,3 +13,4 @@ export const databaseFilepath = `${databaseDirectoryPath}/songs.db`;
 export const lyricsDirectoryPath = `${databaseDirectoryPath}/lyrics`;
 export const albumArtDirectoryPath = `${databaseDirectoryPath}/album-art`;
 export const customAlbumArtDirectoryPath = `${databaseDirectoryPath}/custom-album-art`;
+export const defaultAlbumCoverPath = `${customAlbumArtDirectoryPath}/image icon.png`;

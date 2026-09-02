@@ -60,10 +60,17 @@ export const view = async (req, res) => {
         res.status(500).render("pages/error", viewPage.error500PageOptions);
     }
 };
-export const editForm = async (req, res) => {
+// type is 'edit' or 'add'
+export const editForm = async (req, res, type) => {
     const { songID } = req.params;
     // getSongIDbyLyricsUrl("https://genius.com/Green-day-sassafras-roots-lyrics");
-    const baseURLPath = `/edit/${songID}`;
+    let baseURLPath;
+    if (type === "add") {
+        baseURLPath = "/add";
+    }
+    else {
+        baseURLPath = `/edit/${songID}`;
+    }
     const songData = getSongDataByID(songID);
     let lyrics = "";
     if (songData != null) {
@@ -79,6 +86,11 @@ export const editForm = async (req, res) => {
         theme,
         isLightTheme: theme === "light",
     };
-    res.render("pages/edit", resultPageOptions);
+    if (type === "add") {
+        res.render("pages/add", resultPageOptions);
+    }
+    else {
+        res.render("pages/edit", resultPageOptions);
+    }
 };
 //# sourceMappingURL=view.js.map

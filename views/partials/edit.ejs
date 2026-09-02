@@ -12,15 +12,6 @@
   </div>
 
   <div class="relative z-10 mx-auto px-4 w-full max-w-7xl">
-    <!-- Header -->
-    <div class="text-center mb-8">
-      <h1
-        class="text-3xl font-bold text-gray-900 leading-tight sm:text-4xl dark:text-white"
-      >
-        Edit Details
-      </h1>
-    </div>
-
     <!-- Profile Setup Form Container -->
     <div
       class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-xl p-8 border border-gray-200/50 dark:border-gray-700/50"
@@ -28,7 +19,12 @@
       <!-- Profile Setup Form -->
       <form
         method="post"
-        action="/edit/<%=songID%>?theme=<%=theme%>"
+        <% if (pagename==='edit') { %>
+          action="/edit/<%=songID%>?theme=<%=theme%>"
+        <% } else { %>
+           action="/add?theme=<%=theme%>"
+        <% } %>
+        
         enctype="multipart/form-data"
       >
         <div class="space-y-8">
@@ -70,17 +66,19 @@
                 </div>
 
                 <!-- Hidden File Input -->
-                <input
-                  type="file"
-                  name="file"
-                  accept="image/*"
-                  @change="handleAvatarUpload"
-                  class="absolute inset-0 w-full h-full opacity-0 cursor-pointer rounded-full"
-                />
+                <input type="file" name="file" accept="image/*" 
+              
+                class="absolute inset-0
+                w-full h-full opacity-0 cursor-pointer rounded-full" />
               </div>
             </div>
             <p class="text-sm text-gray-600 dark:text-gray-400">
-              Click on the image to upload and replace cover art
+              <% if(pagename==="edit") {%>
+                Click on the image to upload and replace cover art
+              <%} else { %>
+                Click on the image to upload cover art
+              <% } %>
+
             </p>
           </div>
 
@@ -102,7 +100,9 @@
                   type="text"
                   id="title"
                   name="title"
+                  <% if(pagename==="edit") { %>
                   value="<%=songData.songname %>"
+                  <% } %> 
                   autofocus
                   required
                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none transition-all duration-200"
@@ -124,7 +124,10 @@
                   type="text"
                   id="Artist"
                   name="artist"
+                    <% if(pagename==="edit") { %>
                   value="<%=songData.artist %>"
+                  <% } %> 
+                  
                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none transition-all duration-200"
                   placeholder="Artist"
                 />
@@ -137,11 +140,14 @@
                   class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
                   >Album</label
                 >
-                <input
+                <input                 
                   type="text"
                   id="Album"
                   name="album"
+                    <% if(pagename==="edit") { %>
                   value="<%=songData.album_name %>"
+                  <% } %> 
+                  
                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none transition-all duration-200"
                   placeholder="Album"
                 />
@@ -158,7 +164,10 @@
                   type="text"
                   id="ReleaseDate"
                   name="releaseDate"
+                   <% if(pagename==="edit") { %>
                   value="<%=songData.release_date %>"
+                  <% } %> 
+                  
                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none transition-all duration-200"
                   placeholder="Release Date"
                 />
@@ -183,8 +192,7 @@
                   required
                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none transition-all duration-200"
                   placeholder="Paste the lyrics here"
-                >
-<%=lyrics %></textarea
+                ><% if(pagename==="edit") { %><%=lyrics %><% } %></textarea
                 >
               </div>
             </div>
@@ -210,8 +218,8 @@
                   name="description"
                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none transition-all duration-200"
                   placeholder="Type the description here"
-                >
-<%=songData.description %></textarea
+                ><% if(pagename==="edit") { %><%=songData.description %>
+<% } %></textarea
                 >
               </div>
             </div>
@@ -223,7 +231,14 @@
               type="submit"
               class="w-52 mx-auto px-6 py-3 bg-gray-600 hover:bg-gray-700 dark:bg-gray-600 text-white dark:text-white rounded-lg hover:dark:bg-gray-500 disabled:opacity-70 disabled:cursor-not-allowed transition-colors duration-200 font-medium flex items-center justify-center"
             >
-              <span>Update Song Info</span>
+              <span>
+              <% if(pagename==="edit") { %>
+              Update Song Info 
+              <%} else {%>
+               Add Song
+              <% } %>
+              
+              </span>
             </button>
           </div>
         </div>

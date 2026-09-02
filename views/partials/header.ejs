@@ -1,9 +1,9 @@
 <header>
 <!-- <p><%= isLightTheme %></p> -->
-  <% var isHomeButtonValid = ['result','history','edit'].includes(pagename) 
+  <% var isHomeButtonValid = ['result','history','edit','add'].includes(pagename) 
      var isRefetchButtonValid = ['result'].includes(pagename) 
      var isEditButtonValid = ['result'].includes(pagename) 
-     var isNoFocusInput = ['edit'].includes(pagename)
+     var isNoFocusInput = ['edit','add'].includes(pagename)
 
      var isDatalistButtonValid = ['result','home'].includes(pagename) 
      
@@ -60,6 +60,31 @@
       <!--search bar-->
       <form action="<%=actionLink%>" class="max-w-md px-4 mx-auto w-full xxs:w-96">
         <div class="relative">
+
+        <% if(pagename==="edit") {%>
+             <!-- Header -->
+            <div class="text-center ">
+              <h1
+                class="text-3xl font-bold text-gray-900 leading-tight sm:text-4xl dark:text-white"
+              >
+                Edit Details
+              </h1>
+            </div>
+          <% } %>
+
+
+           <% if(pagename==="add") {%>
+             <!-- Header -->
+            <div class="text-center ">
+              <h1
+                class="text-3xl font-bold text-gray-900 leading-tight sm:text-4xl dark:text-white"
+              >
+                Add New Song
+              </h1>
+            </div>
+          <% } %>
+
+          <% if (!isNoFocusInput) { %>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             class="absolute top-0 bottom-0 w-6 h-6 my-auto text-gray-400 left-3"
@@ -74,19 +99,21 @@
               d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
             />
           </svg>
+          
           <input
             <% if (isDatalistButtonValid) { %>
               list="keyword_history"
             <% } %>
             type="text"
             placeholder="<%= searchPlaceHolder %>"
-            <% if (!isNoFocusInput) { %>
+            
               autofocus
-            <% } %>
+            
             
             name="keyword"
             class="w-full py-3 pl-12 pr-4 text-gray-500 dark:text-gray-300 border border-gray-800 outline-none bg-gray-50 dark:bg-gray-800 focus:bg-white dark:focus:bg-black dark:focus:border-gray-600"
           />
+          <% } %>
            <% if (isDatalistButtonValid) { %>
           <datalist id="keyword_history">
             <% for (let keyword of keywords_history) { %>

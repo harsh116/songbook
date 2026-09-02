@@ -11,6 +11,7 @@ import type { ReqQuery } from "./types/index.js";
 import { bookmarks } from "./controllers/bookmarks.js";
 import { getAllKeywords } from "./database/helpers.js";
 import { editSongData } from "./controllers/edit.js";
+import { addNewSong } from "./controllers/add.js";
 
 const PORT = process.env.PORT || 8089;
 // const express = require('express')
@@ -49,8 +50,16 @@ app.get("/bookmarks", bookmarks);
 
 app.get("/view/:songID", view);
 
-app.get("/edit/:songID", editForm);
+app.get("/edit/:songID", (req, res) => {
+  editForm(req, res, "edit");
+});
+
+app.get("/add", (req, res) => {
+  editForm(req, res, "add");
+});
+
 app.post("/edit/:songID", upload.any(), editSongData);
+app.post("/add", upload.any(), addNewSong);
 
 // app.get("/getlyrics", getLyrics);
 

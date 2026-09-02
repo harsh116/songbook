@@ -69,7 +69,7 @@ export const setSongDataCache = (
   keyword: string,
   songData: SongDataTableData,
   replaceMode = false
-) => {
+): string => {
   const {
     artist_name,
     lyrics_url,
@@ -81,79 +81,91 @@ export const setSongDataCache = (
     description,
   } = songData;
 
-  const currentUnixTimestamp = Date.now();
-  const defaultBookmarkStatus = 0;
+  try {
+    const currentUnixTimestamp = Date.now();
+    const defaultBookmarkStatus = 0;
 
-  // const songID = generateRandomString(10);
-  const songID = getSongID(songData);
-  let finalSongID = songID ?? "";
+    // const songID = generateRandomString(10);
+    const songID = getSongID(songData);
+    let finalSongID = songID ?? "";
 
-  if (!songID) {
-    finalSongID = generateRandomString(10);
-    const songdataInsertQuery = createInsertQuery(
-      songDataTableEnums.tablename,
-      songDataTableEnums.columns
+    if (!songID) {
+      finalSongID = generateRandomString(10);
+      const songdataInsertQuery = createInsertQuery(
+        songDataTableEnums.tablename,
+        songDataTableEnums.columns
+      );
+      const songdataInsert = db.prepare(songdataInsertQuery);
+
+      songdataInsert.run(
+        finalSongID,
+        songname,
+        artist_name,
+        release_date,
+        album_name,
+        lyrics_url,
+        album_art_image,
+        album_art_image_link,
+        currentUnixTimestamp,
+        defaultBookmarkStatus,
+        description
+      );
+    }
+
+    if (replaceMode) {
+      updateSongdataRecord({
+        songID,
+        songname,
+        artist_name,
+        release_date,
+        album_name,
+        lyrics_url,
+        album_art_image,
+        album_art_image_link,
+        currentUnixTimestamp,
+        defaultBookmarkStatus,
+        description,
+      });
+
+      return songID || "";
+    }
+
+    // const insertQuery = `insert into keyword (keywords, songname, artist_name, release_date,album_name,lyrics_url,album_art_image,album_art_image_link, fetch_timestamp) values (?,?,?,?,?,?,?,?,?)`;
+
+    const keywordInsertQuery = createInsertQuery(
+      keywordTableEnums.tablename,
+      keywordTableEnums.columns
     );
-    const songdataInsert = db.prepare(songdataInsertQuery);
 
-    songdataInsert.run(
-      finalSongID,
-      songname,
-      artist_name,
-      release_date,
-      album_name,
-      lyrics_url,
-      album_art_image,
-      album_art_image_link,
-      currentUnixTimestamp,
-      defaultBookmarkStatus,
-      description
-    );
+    const keywordInsert = db.prepare(keywordInsertQuery);
+
+    keywordInsert.run(keyword, finalSongID);
+
+    return finalSongID;
+  } catch (err) {
+    console.log("err: ", err);
+    return "";
   }
-
-  if (replaceMode) {
-    updateSongdataRecord({
-      songID,
-      songname,
-      artist_name,
-      release_date,
-      album_name,
-      lyrics_url,
-      album_art_image,
-      album_art_image_link,
-      currentUnixTimestamp,
-      defaultBookmarkStatus,
-      description,
-    });
-
-    return;
-  }
-
-  // const insertQuery = `insert into keyword (keywords, songname, artist_name, release_date,album_name,lyrics_url,album_art_image,album_art_image_link, fetch_timestamp) values (?,?,?,?,?,?,?,?,?)`;
-
-  const keywordInsertQuery = createInsertQuery(
-    keywordTableEnums.tablename,
-    keywordTableEnums.columns
-  );
-
-  const keywordInsert = db.prepare(keywordInsertQuery);
-
-  keywordInsert.run(keyword, finalSongID);
 };
 
 export const getLyricsCache = (lyricsUrl: string): string | null => {
-  const selectQuery = `select * from ${lyricsurlTableEnums.tablename} where ${lyricsurlTableEnums.columns.lyrics_url}=?`;
+  try {
+    const selectQuery = `select * from ${lyricsurlTableEnums.tablename} where ${lyricsurlTableEnums.columns.lyrics_url}=?`;
 
-  const row: LyricsUrlTableData | undefined = db
-    .prepare(selectQuery)
-    .get(lyricsUrl) as LyricsUrlTableData | undefined;
+    const row: LyricsUrlTableData | undefined = db
+      .prepare(selectQuery)
+      .get(lyricsUrl) as LyricsUrlTableData | undefined;
 
-  if (!row) {
+    if (!row) {
+      return null;
+    }
+
+    const { lyrics } = row;
+    return lyrics;
+  } catch (err) {
+    console.log("err: ", err);
     return null;
   }
-
-  const { lyrics } = row;
-  return lyrics;
 };
 
 export const setLyricsCache = (
