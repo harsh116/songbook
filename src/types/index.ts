@@ -16,6 +16,7 @@ export interface SongData {
 
 export interface MoreSongData {
   album_name: string;
+  description: string;
 }
 
 export interface KeywordTableData {
@@ -31,6 +32,7 @@ export interface SongDataTableData {
   album_name: string;
   album_art_image: string;
   album_art_image_link: string;
+  description: string;
   fetch_timestamp?: number;
   is_bookmarked?: number;
 }

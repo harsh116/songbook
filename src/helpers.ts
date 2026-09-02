@@ -51,7 +51,7 @@ export async function fetchMoreSongData(
     const data = await res.json();
     const moreSongData = data?.[0] ?? null;
 
-    return { album_name: moreSongData?.albumName ?? "" };
+    return { album_name: moreSongData?.albumName ?? "", description: "" };
   } catch (err) {
     console.log("err: ", err);
     return null;
@@ -179,7 +179,14 @@ export async function fetchURLFromKeywords(
 
     console.log("url: ", url);
 
-    return { lyricsUrl: url, songname, artist, release_date, album_art_image, is_bookmarked: false };
+    return {
+      lyricsUrl: url,
+      songname,
+      artist,
+      release_date,
+      album_art_image,
+      is_bookmarked: false,
+    };
   } catch (err) {
     console.log("err: ", err);
     return null;

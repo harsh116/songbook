@@ -36,6 +36,7 @@ export const editSongData = async (req, res) => {
         album_art_image_link: songTableData.album_art_image_link,
         currentUnixTimestamp: songTableData.fetch_timestamp,
         defaultBookmarkStatus: songTableData.is_bookmarked,
+        description: formData.description,
     });
     updateLyricUrlRecord({
         lyricsUrl: songTableData.lyrics_url,

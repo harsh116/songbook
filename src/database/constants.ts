@@ -21,6 +21,7 @@ export const songDataTableEnums = {
     album_art_image_link: "album_art_image_link",
     fetch_timestamp: "fetch_timestamp",
     is_bookmarked: "is_bookmarked",
+    description: "description",
   },
 };
 

@@ -42,6 +42,8 @@ const createTablesIfNotExist = () => {
     ${songDataTableEnums.columns.album_art_image} text,
     ${songDataTableEnums.columns.album_art_image_link} text,
     ${songDataTableEnums.columns.fetch_timestamp} integer
+    ${songDataTableEnums.columns.is_bookmarked} integer
+    ${songDataTableEnums.columns.description} text
 
     )`;
 

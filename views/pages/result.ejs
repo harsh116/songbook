@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <% theme = isLightTheme?'light':'dark' %>
+<% description = songData.description %>
 <html lang="en" data-mode="<%=theme %>">
   <%- include('../partials/head', {title: title}); %>
   <body class="bg-gray-100 dark:bg-gray-800">
@@ -14,6 +15,16 @@
 
       <!--lyrics section-->
       <%- include('../partials/result/lyrics', {lyrics: lyrics}); %>
+
+      <% if (description.length>0){ %>
+        <div class="h-12"></div>
+
+        <!--description section-->
+        <%- include('../partials/result/description', {description: description}); %>
+
+         <div class="h-12"></div>
+      <% } %>
+      
 
 
        <%- include('../partials/result/fetch_options', {refetchURLPath: refetchURLPath}); %>

@@ -104,6 +104,7 @@
                   name="title"
                   value="<%=songData.songname %>"
                   autofocus
+                  required
                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none transition-all duration-200"
                   placeholder="Song Title"
                 />
@@ -179,11 +180,11 @@
                   id="lyrics"
                   name="lyrics"
                   rows="5"
+                  required
                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none transition-all duration-200"
                   placeholder="Paste the lyrics here"
                 >
-<%=lyrics %>
-              </textarea
+<%=lyrics %></textarea
                 >
               </div>
             </div>
@@ -209,7 +210,9 @@
                   name="description"
                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none transition-all duration-200"
                   placeholder="Type the description here"
-                ></textarea>
+                >
+<%=songData.description %></textarea
+                >
               </div>
             </div>
           </div>

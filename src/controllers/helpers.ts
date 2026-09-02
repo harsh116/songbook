@@ -57,8 +57,8 @@ export const handleURL = async (
         // keyword,
         lyrics_url: lyricsUrl,
         release_date,
+        description: "",
         album_art_image: album_art_image_filelPath,
-        
       };
       setSongDataCache(keyword, recordData, refetchmode);
     }

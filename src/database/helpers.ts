@@ -70,6 +70,7 @@ export const getSongDataByID = (
     album_name,
     album_art_image,
     is_bookmarked,
+    description,
   } = row;
   return {
     artist: artist_name,
@@ -78,6 +79,7 @@ export const getSongDataByID = (
     songname,
     album_art_image,
     album_name,
+    description,
     is_bookmarked: is_bookmarked === 1,
   };
 };
@@ -137,6 +139,7 @@ export const updateSongdataRecord = (values: any) => {
     album_art_image_link,
     currentUnixTimestamp,
     defaultBookmarkStatus,
+    description,
   } = values;
 
   // console.log("songDataupdate query: ", songdataUpdateQuery);
@@ -154,6 +157,7 @@ export const updateSongdataRecord = (values: any) => {
     album_art_image_link,
     currentUnixTimestamp,
     defaultBookmarkStatus,
+    description,
     songID
   );
 };
