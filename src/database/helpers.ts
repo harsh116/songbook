@@ -285,3 +285,21 @@ export const updateBookmarkStatusofSong = (
     bookmarkStatusUpdate.run(options.keyword);
   }
 };
+
+export const deleteKeywordsTableRecordBySongID = (songID: string) => {
+  const deleteQuery = `delete from ${keywordTableEnums.tablename} where ${keywordTableEnums.columns.song_id}=?`;
+  const keywordsDelete = db.prepare(deleteQuery);
+  keywordsDelete.run(songID);
+};
+
+export const deleteSongDataTableRecordBySongID = (songID: string) => {
+  const deleteQuery = `delete from ${songDataTableEnums.tablename} where ${songDataTableEnums.columns.id}=?`;
+  const songDataDelete = db.prepare(deleteQuery);
+  songDataDelete.run(songID);
+};
+
+export const deleteLyricsTableRecordByLyricsUrl = (lyricsUrl: string) => {
+  const deleteQuery = `delete from ${lyricsurlTableEnums.tablename} where ${lyricsurlTableEnums.columns.lyrics_url}=?`;
+  const lyricsDelete = db.prepare(deleteQuery);
+  lyricsDelete.run(lyricsUrl);
+};

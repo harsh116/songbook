@@ -12,6 +12,7 @@ import { bookmarks } from "./controllers/bookmarks.js";
 import { getAllKeywords } from "./database/helpers.js";
 import { editSongData } from "./controllers/edit.js";
 import { addNewSong } from "./controllers/add.js";
+import { deleteSongData } from "./controllers/delete.js";
 
 const PORT = process.env.PORT || 8089;
 // const express = require('express')
@@ -60,6 +61,8 @@ app.get("/add", (req, res) => {
 
 app.post("/edit/:songID", upload.any(), editSongData);
 app.post("/add", upload.any(), addNewSong);
+
+app.get("/delete/:songID", deleteSongData);
 
 // app.get("/getlyrics", getLyrics);
 

@@ -78,12 +78,14 @@ export const editForm = async (req, res, type) => {
     }
     const queryObj = req.query;
     const { theme } = queryObj;
+    const deleteURLPath = `/delete/${songID}?theme=${theme}`;
     const resultPageOptions = {
         baseURLPath,
         songData,
         lyrics,
         songID,
         theme,
+        deleteURLPath,
         isLightTheme: theme === "light",
     };
     if (type === "add") {

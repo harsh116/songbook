@@ -7,6 +7,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "tsc && node dist/app.js",
+    "start-build": "node dist/app.js",
     "build-css": "tailwindcss build src/frontend/input.css -o dist/public/styles.css",
     "watch-css": "tailwindcss build src/frontend/input.css -o dist/public/styles.css  --watch"
   },
