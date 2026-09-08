@@ -3,8 +3,11 @@
 This tool let users create collection of songs through keywords without using any javascript in client side. Song details, lyrics will be fetched and can be later edited to add more details or changed the fetched content too. User can add their own too if song is too niche to be found.
 Technologies mentioned here seems outdated but this is not some flashy modern edge tool. This is for people who want their own minimalist song book without having to maintain their servers,  It is not a replacement of  user contributed platforms like genius.
 
-Demo
-<video src="http://res.cloudinary.com/dpc5bh5vi/video/upload/v1788896462/ngoxqkusiz3dbccwmxgg.mp4" controls>
+**Demo**
+
+[](https://github.com/user-attachments/assets/dae27d73-d74e-4c0d-a006-75e9740110a4)
+
+
 
 
 
