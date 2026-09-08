@@ -5,6 +5,7 @@ const deleteSongDataByID = (songID, lyricsUrl) => {
         deleteKeywordsTableRecordBySongID(songID);
         deleteSongDataTableRecordBySongID(songID);
         deleteLyricsTableRecordByLyricsUrl(lyricsUrl);
+        console.log("done\n");
     }
     catch (err) {
         console.log("err: ", err);
