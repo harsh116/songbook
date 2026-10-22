@@ -39,6 +39,15 @@ export function generateBase64OfImage(
   return base64;
 }
 
+export const toArray = (element: string | string[]) => {
+  let elementCopy = element;
+  if (typeof element === "string") {
+    elementCopy = [element];
+  }
+
+  return elementCopy as string[];
+};
+
 export async function fetchMoreSongData(
   keyword: string
 ): Promise<MoreSongData | null> {

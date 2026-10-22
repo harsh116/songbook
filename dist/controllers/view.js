@@ -1,4 +1,4 @@
-import { getAllKeywords, getSongDataByID, updateBookmarkStatusofSong, } from "../database/helpers.js";
+import { getAllKeywords, getAllPlaylistNames, getPlaylistsBySongID, getSongDataByID, getSongRecordsByPlaylistname, updateBookmarkStatusofSong, } from "../database/helpers.js";
 import { viewPage } from "./constants.js";
 import { handleLyrics } from "./helpers.js";
 import { generateBase64OfImage } from "../helpers.js";
@@ -79,6 +79,15 @@ export const editForm = async (req, res, type) => {
     const queryObj = req.query;
     const { theme } = queryObj;
     const deleteURLPath = `/delete/${songID}?theme=${theme}`;
+    const playListRecords = getPlaylistsBySongID(songID);
+    const playlistNames = playListRecords.map((ele) => ele.name);
+    const totalPlaylistRecords = getAllPlaylistNames();
+    const totalPlaylistRecordNames = totalPlaylistRecords.map((ele) => ele.name);
+    // const songRecords = getSongRecordsByPlaylistname("mane");
+    // const currentPlaylists = ["barren songs", "rock"];
+    // const remainingPlaylists = ["pop", "weeknd"];
+    const currentPlaylists = playlistNames;
+    const remainingPlaylists = totalPlaylistRecordNames.filter((ele) => !currentPlaylists.includes(ele));
     const resultPageOptions = {
         baseURLPath,
         songData,
@@ -86,6 +95,8 @@ export const editForm = async (req, res, type) => {
         songID,
         theme,
         deleteURLPath,
+        currentPlaylists,
+        remainingPlaylists,
         isLightTheme: theme === "light",
     };
     if (type === "add") {

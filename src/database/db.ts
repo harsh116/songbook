@@ -9,6 +9,7 @@ import fs from "fs";
 import {
   keywordTableEnums,
   lyricsurlTableEnums,
+  playlists_songsTableEnums,
   songDataTableEnums,
 } from "./constants.js";
 // import type {Database} from "better-sqlite3";
@@ -41,8 +42,8 @@ const createTablesIfNotExist = () => {
     ${songDataTableEnums.columns.lyrics_url} text,
     ${songDataTableEnums.columns.album_art_image} text,
     ${songDataTableEnums.columns.album_art_image_link} text,
-    ${songDataTableEnums.columns.fetch_timestamp} integer
-    ${songDataTableEnums.columns.is_bookmarked} integer
+    ${songDataTableEnums.columns.fetch_timestamp} integer,
+    ${songDataTableEnums.columns.is_bookmarked} integer DEFAULT 0,
     ${songDataTableEnums.columns.description} text
 
     )`;
@@ -54,9 +55,17 @@ const createTablesIfNotExist = () => {
       ${lyricsurlTableEnums.columns.lyrics} text
     )`;
 
+  const createPlaylists_songsTableQuery = `create table if not exists ${playlists_songsTableEnums.tablename} (
+    ${playlists_songsTableEnums.columns.name} text not null,
+    ${playlists_songsTableEnums.columns.song_id} text not null,
+    primary key (${playlists_songsTableEnums.columns.name},${playlists_songsTableEnums.columns.song_id}),
+    FOREIGN KEY (${playlists_songsTableEnums.columns.song_id}) REFERENCES ${songDataTableEnums.tablename} (${songDataTableEnums.columns.id})
+  )`;
+
   db.exec(createKeyWordTableQuery);
   db.exec(createSongDataTableQuery);
   db.exec(createLyricsUrlTableQuery);
+  db.exec(createPlaylists_songsTableQuery);
 
   // db.close();
 };

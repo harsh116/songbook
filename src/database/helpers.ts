@@ -1,12 +1,14 @@
 import type {
   KeywordTableData,
   MoreSongData,
+  Playlists_songsTableData,
   SongData,
   SongDataTableData,
 } from "../types/index.js";
 import {
   keywordTableEnums,
   lyricsurlTableEnums,
+  playlists_songsTableEnums,
   songDataTableEnums,
 } from "./constants.js";
 import { db } from "./db.js";
@@ -302,4 +304,57 @@ export const deleteLyricsTableRecordByLyricsUrl = (lyricsUrl: string) => {
   const deleteQuery = `delete from ${lyricsurlTableEnums.tablename} where ${lyricsurlTableEnums.columns.lyrics_url}=?`;
   const lyricsDelete = db.prepare(deleteQuery);
   lyricsDelete.run(lyricsUrl);
+};
+
+export const addPlaylistSongs = (playlistName: string, song_id: string) => {
+  try {
+    const insertQuery = createInsertQuery(
+      playlists_songsTableEnums.tablename,
+      playlists_songsTableEnums.columns
+    );
+    const res = db.prepare(insertQuery).run(playlistName, song_id);
+  } catch (err) {
+    console.log("err: ", err);
+  }
+};
+
+export const getPlaylistsBySongID = (songID: string) => {
+  const selectQuery = `select ${playlists_songsTableEnums.columns.name} from ${playlists_songsTableEnums.tablename} where ${playlists_songsTableEnums.columns.song_id}=?`;
+  const row: { name: string }[] = db.prepare(selectQuery).all(songID) as {
+    name: string;
+  }[];
+  console.log("playliusts: ", row);
+
+  return row;
+};
+
+export const getAllPlaylistNames = () => {
+  const selectQuery = `select ${playlists_songsTableEnums.columns.name} from ${playlists_songsTableEnums.tablename} group by  ${playlists_songsTableEnums.columns.name}`;
+  const row: { name: string }[] = db.prepare(selectQuery).all() as {
+    name: string;
+  }[];
+  console.log("playliusts total: ", row);
+
+  return row;
+};
+
+export const getSongRecordsByPlaylistname = (playlistName: string) => {
+  // having all column names of songdata table with alaias s and all seperated by comma
+  const columnNames = Object.values(songDataTableEnums.columns)
+    .map((ele) => `s.${ele}`)
+    .join(",");
+
+  const selectQuery = `select ${columnNames} from ${playlists_songsTableEnums.tablename}
+   as p join ${songDataTableEnums.tablename} as s on p.${playlists_songsTableEnums.columns.song_id}=s.${songDataTableEnums.columns.id}
+  where p.${playlists_songsTableEnums.columns.name}=?`;
+
+  // console.log("selectQuery: ", selectQuery);
+
+  const row = db.prepare(selectQuery).all(playlistName) as ({
+    id: string;
+  } & SongDataTableData)[];
+
+  // console.log("songs from playliust: ", row);
+
+  return row;
 };

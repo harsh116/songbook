@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import {
+  addPlaylistSongs,
   getSongDataByID,
   getSongTableDataByID,
   updateLyricUrlRecord,
@@ -7,6 +8,7 @@ import {
 } from "../database/helpers.js";
 import type { ReqQuery } from "../types/index.js";
 import { viewPage } from "./constants.js";
+import { toArray } from "../helpers.js";
 
 interface ReqBody {
   title: string;
@@ -15,12 +17,18 @@ interface ReqBody {
   releaseDate: string;
   lyrics: string;
   description: string;
+  playlists: string[];
+  playlistAdd: string;
+  currentPlaylistBuffer: string[];
 }
 
 export const editSongData = async (req: Request, res: Response) => {
   const { songID } = req.params as { songID: string };
 
   const formData = req.body as ReqBody;
+
+  console.log("formData: ", formData);
+
   const uploadedFiles = req.files as Express.Multer.File[];
   const uploadedFile = uploadedFiles[0];
 
@@ -70,6 +78,26 @@ export const editSongData = async (req: Request, res: Response) => {
     lyricsUrl: songTableData.lyrics_url,
     lyrics: formData.lyrics,
   });
+
+  const playlistName = formData.playlistAdd.trim();
+
+  if (playlistName.length > 0) {
+    addPlaylistSongs(playlistName, songID);
+  }
+
+  // if there is one element in playlists and currentPlaylistBuffer then instead of string array only string will be returned so convertint those single striung to its array too
+  const playlists: string[] = toArray(formData.playlists);
+
+  //   currentPlaylistBuffer can be undefined if there are no current playlists
+  const currentPlaylistBuffer = formData.currentPlaylistBuffer
+    ? toArray(formData.currentPlaylistBuffer)
+    : [];
+
+  const playlistsToBeDeleted = currentPlaylistBuffer.filter(
+    (ele) => !playlists.includes(ele)
+  );
+
+  console.log("playlistsToBeDeleted: ", playlistsToBeDeleted);
 
   //   if (songData != null) {
   //     lyrics = getLyricsCache(songData.lyricsUrl) ?? "";

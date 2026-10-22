@@ -1,8 +1,10 @@
-import { getSongDataByID, getSongTableDataByID, updateLyricUrlRecord, updateSongdataRecord, } from "../database/helpers.js";
+import { addPlaylistSongs, getSongDataByID, getSongTableDataByID, updateLyricUrlRecord, updateSongdataRecord, } from "../database/helpers.js";
 import { viewPage } from "./constants.js";
+import { toArray } from "../helpers.js";
 export const editSongData = async (req, res) => {
     const { songID } = req.params;
     const formData = req.body;
+    console.log("formData: ", formData);
     const uploadedFiles = req.files;
     const uploadedFile = uploadedFiles[0];
     //   console.log("uploadedFiles: ", uploadedFiles[0]);
@@ -42,6 +44,18 @@ export const editSongData = async (req, res) => {
         lyricsUrl: songTableData.lyrics_url,
         lyrics: formData.lyrics,
     });
+    const playlistName = formData.playlistAdd.trim();
+    if (playlistName.length > 0) {
+        addPlaylistSongs(playlistName, songID);
+    }
+    // if there is one element in playlists and currentPlaylistBuffer then instead of string array only string will be returned so convertint those single striung to its array too
+    const playlists = toArray(formData.playlists);
+    //   currentPlaylistBuffer can be undefined if there are no current playlists
+    const currentPlaylistBuffer = formData.currentPlaylistBuffer
+        ? toArray(formData.currentPlaylistBuffer)
+        : [];
+    const playlistsToBeDeleted = currentPlaylistBuffer.filter((ele) => !playlists.includes(ele));
+    console.log("playlistsToBeDeleted: ", playlistsToBeDeleted);
     //   if (songData != null) {
     //     lyrics = getLyricsCache(songData.lyricsUrl) ?? "";
     //   }

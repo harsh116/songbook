@@ -22,6 +22,13 @@ export function generateBase64OfImage(filePath, isImgSrcAttachable = true) {
     }
     return base64;
 }
+export const toArray = (element) => {
+    let elementCopy = element;
+    if (typeof element === "string") {
+        elementCopy = [element];
+    }
+    return elementCopy;
+};
 export async function fetchMoreSongData(keyword) {
     try {
         const searchURLEncode = encodeURIComponent(keyword);

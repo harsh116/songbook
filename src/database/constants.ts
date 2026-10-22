@@ -32,3 +32,11 @@ export const lyricsurlTableEnums = {
     lyrics: "lyrics",
   },
 };
+
+export const playlists_songsTableEnums = {
+  tablename: "playlists_songs",
+  columns: {
+    name: "name",
+    song_id: "song_id",
+  },
+};

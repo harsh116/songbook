@@ -42,6 +42,11 @@ export interface LyricsUrlTableData {
   lyrics: string;
 }
 
+export interface Playlists_songsTableData {
+  name: string;
+  song_id: string;
+}
+
 export interface ErrorPageObject {
   title: string;
   errorHttpCode: string;
