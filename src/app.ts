@@ -13,6 +13,7 @@ import { getAllKeywords } from "./database/helpers.js";
 import { editSongData } from "./controllers/edit.js";
 import { addNewSong } from "./controllers/add.js";
 import { deleteSongData } from "./controllers/delete.js";
+import { playlists, playlistSongs } from "./controllers/playlists.js";
 
 const PORT = process.env.PORT || 8089;
 // const express = require('express')
@@ -63,6 +64,9 @@ app.post("/edit/:songID", upload.any(), editSongData);
 app.post("/add", upload.any(), addNewSong);
 
 app.get("/delete/:songID", deleteSongData);
+
+app.get("/playlists", playlists);
+app.get("/playlist/:playlistName", playlistSongs);
 
 // app.get("/getlyrics", getLyrics);
 

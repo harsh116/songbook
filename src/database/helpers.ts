@@ -323,7 +323,7 @@ export const getPlaylistsBySongID = (songID: string) => {
   const row: { name: string }[] = db.prepare(selectQuery).all(songID) as {
     name: string;
   }[];
-  console.log("playliusts: ", row);
+  // console.log("playliusts: ", row);
 
   return row;
 };
@@ -333,7 +333,22 @@ export const getAllPlaylistNames = () => {
   const row: { name: string }[] = db.prepare(selectQuery).all() as {
     name: string;
   }[];
-  console.log("playliusts total: ", row);
+  // console.log("playliusts total: ", row);
+
+  return row;
+};
+
+export const getAllPlaylistNamesByKeyword = (keyword: string) => {
+  const selectQuery = `select ${playlists_songsTableEnums.columns.name} from ${playlists_songsTableEnums.tablename} 
+  where ${playlists_songsTableEnums.columns.name} like  ? || '%' or ${playlists_songsTableEnums.columns.name} like  '% '|| ? || '%'
+  group by  ${playlists_songsTableEnums.columns.name} 
+   `;
+  const row: { name: string }[] = db
+    .prepare(selectQuery)
+    .all(keyword, keyword) as {
+    name: string;
+  }[];
+  // console.log("playliusts total: ", row);
 
   return row;
 };
@@ -346,11 +361,42 @@ export const getSongRecordsByPlaylistname = (playlistName: string) => {
 
   const selectQuery = `select ${columnNames} from ${playlists_songsTableEnums.tablename}
    as p join ${songDataTableEnums.tablename} as s on p.${playlists_songsTableEnums.columns.song_id}=s.${songDataTableEnums.columns.id}
-  where p.${playlists_songsTableEnums.columns.name}=?`;
+  where p.${playlists_songsTableEnums.columns.name}=? `;
 
   // console.log("selectQuery: ", selectQuery);
 
   const row = db.prepare(selectQuery).all(playlistName) as ({
+    id: string;
+  } & SongDataTableData)[];
+
+  // console.log("songs from playliust: ", row);
+
+  return row;
+};
+
+export const getSongRecordsByPlaylistnameAndKeyword = (
+  playlistName: string,
+  keyword: string
+) => {
+  // having all column names of songdata table with alaias s and all seperated by comma
+  const columnNames = Object.values(songDataTableEnums.columns)
+    .map((ele) => `s.${ele}`)
+    .join(",");
+
+  const selectQuery = `select ${columnNames} from ${playlists_songsTableEnums.tablename}
+   as p join ${songDataTableEnums.tablename} as s on p.${playlists_songsTableEnums.columns.song_id}=s.${songDataTableEnums.columns.id}
+  where p.${playlists_songsTableEnums.columns.name}=?
+  and 
+  (s.${songDataTableEnums.columns.songname} like  ? || '%' or s.${songDataTableEnums.columns.songname} like  '% '|| ? || '%'
+    or s.${songDataTableEnums.columns.artist_name} like  ? || '%' or s.${songDataTableEnums.columns.artist_name} like  '% '|| ? || '%' 
+    )
+  `;
+
+  // console.log("selectQuery: ", selectQuery);
+
+  const row = db
+    .prepare(selectQuery)
+    .all(playlistName, keyword, keyword, keyword, keyword) as ({
     id: string;
   } & SongDataTableData)[];
 

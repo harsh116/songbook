@@ -51,14 +51,14 @@ export const editSongData = async (req, res) => {
     // if there is one element in playlists and currentPlaylistBuffer then instead of string array only string will be returned so convertint those single striung to its array too
     const playlists = formData.playlists ? toArray(formData.playlists) : [];
     // const playlists: string[] = toArray(formData.playlists);
-    console.log("playlists: ", playlists);
+    // console.log("playlists: ", playlists);
     //   currentPlaylistBuffer can be undefined if there are no current playlists
     const currentPlaylistBuffer = formData.currentPlaylistBuffer
         ? toArray(formData.currentPlaylistBuffer)
         : [];
-    console.log("currentPlaylistBuffer: ", currentPlaylistBuffer);
+    // console.log("currentPlaylistBuffer: ", currentPlaylistBuffer);
     const playlistsToBeDeleted = currentPlaylistBuffer.filter((ele) => !playlists.includes(ele));
-    console.log("playlistsToBeDeleted: ", playlistsToBeDeleted);
+    // console.log("playlistsToBeDeleted: ", playlistsToBeDeleted);
     playlistsToBeDeleted.forEach((playlist) => {
         deletePlaylist_songsRecord(playlist, songID);
     });

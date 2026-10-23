@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<% theme = isLightTheme?'light':'dark' %>
+<html lang="en" data-mode="<%=theme %>">
+  <%- include('../partials/head', {title: "Playlists"}); %>
+  <body class="bg-gray-100 dark:bg-gray-800">
+    <%- include('../partials/header', {actionLink: '/playlists',pagename: 'playlists', baseURLPath: baseURLPath, searchPlaceHolder: "Search Playlists"}); %>
+
+    <div class="h-12"></div>
+
+    <%- include('../partials/songList', {pageDatas: playlistPageData, pagename: "playlists"}); %>
+  </body>
+</html>
