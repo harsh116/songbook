@@ -1,8 +1,9 @@
-import { deleteKeywordsTableRecordBySongID, deleteLyricsTableRecordByLyricsUrl, deleteSongDataTableRecordBySongID, getSongDataByID, getSongTableDataByID, updateLyricUrlRecord, updateSongdataRecord, } from "../database/helpers.js";
+import { deleteKeywordsTableRecordBySongID, deleteLyricsTableRecordByLyricsUrl, deletePlaylist_songsRecordBySongID, deleteSongDataTableRecordBySongID, getSongDataByID, getSongTableDataByID, updateLyricUrlRecord, updateSongdataRecord, } from "../database/helpers.js";
 import { viewPage } from "./constants.js";
 const deleteSongDataByID = (songID, lyricsUrl) => {
     try {
         deleteKeywordsTableRecordBySongID(songID);
+        deletePlaylist_songsRecordBySongID(songID);
         deleteSongDataTableRecordBySongID(songID);
         deleteLyricsTableRecordByLyricsUrl(lyricsUrl);
         console.log("done\n");

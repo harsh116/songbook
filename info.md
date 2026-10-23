@@ -8,6 +8,10 @@ also song cover
 history
 editing
 
+playlist delete: through edit page, by deleting song : done
+current playlist label not to be shown on empty : done
+add page, addplaylist option support : done
+
 download song cover and have that local link : done
 home page button and 3 dot button to right of search bar for refreshing cache and edit : done
 database changes like keyword table consist of keyword and songID. another table song which containns all columns of keyword except keyword ofc : done

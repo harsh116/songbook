@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import {
   addPlaylistSongs,
+  deletePlaylist_songsRecord,
   getSongDataByID,
   getSongTableDataByID,
   updateLyricUrlRecord,
@@ -86,18 +87,28 @@ export const editSongData = async (req: Request, res: Response) => {
   }
 
   // if there is one element in playlists and currentPlaylistBuffer then instead of string array only string will be returned so convertint those single striung to its array too
-  const playlists: string[] = toArray(formData.playlists);
+  const playlists = formData.playlists ? toArray(formData.playlists) : [];
+
+  // const playlists: string[] = toArray(formData.playlists);
+
+  console.log("playlists: ", playlists);
 
   //   currentPlaylistBuffer can be undefined if there are no current playlists
   const currentPlaylistBuffer = formData.currentPlaylistBuffer
     ? toArray(formData.currentPlaylistBuffer)
     : [];
 
+  console.log("currentPlaylistBuffer: ", currentPlaylistBuffer);
+
   const playlistsToBeDeleted = currentPlaylistBuffer.filter(
     (ele) => !playlists.includes(ele)
   );
 
   console.log("playlistsToBeDeleted: ", playlistsToBeDeleted);
+
+  playlistsToBeDeleted.forEach((playlist) => {
+    deletePlaylist_songsRecord(playlist, songID);
+  });
 
   //   if (songData != null) {
   //     lyrics = getLyricsCache(songData.lyricsUrl) ?? "";

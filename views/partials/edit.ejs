@@ -272,6 +272,7 @@
               Playlists
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-1 gap-4">
+              <% if (currentPlaylists && currentPlaylists.length>0 ) {%>
               <div>
                 <label
                   for="description"
@@ -313,6 +314,7 @@
                 </div>
           
               </div>
+              <% } %>
 
                      <div>
                 <label

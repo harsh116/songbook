@@ -358,3 +358,24 @@ export const getSongRecordsByPlaylistname = (playlistName: string) => {
 
   return row;
 };
+
+export const deletePlaylist_songsRecord = (
+  playlistName: string,
+  song_id: string
+) => {
+  try {
+    const deleteQuery = `delete from ${playlists_songsTableEnums.tablename} where ${playlists_songsTableEnums.columns.name}=? and ${playlists_songsTableEnums.columns.song_id}=?`;
+    db.prepare(deleteQuery).run(playlistName, song_id);
+  } catch (err) {
+    console.log("err: ", err);
+  }
+};
+
+export const deletePlaylist_songsRecordBySongID = (song_id: string) => {
+  try {
+    const deleteQuery = `delete from ${playlists_songsTableEnums.tablename} where  ${playlists_songsTableEnums.columns.song_id}=?`;
+    db.prepare(deleteQuery).run(song_id);
+  } catch (err) {
+    console.log("err: ", err);
+  }
+};

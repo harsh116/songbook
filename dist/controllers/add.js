@@ -1,4 +1,4 @@
-import { getSongDataByID, getSongTableDataByID, updateLyricUrlRecord, updateSongdataRecord, } from "../database/helpers.js";
+import { addPlaylistSongs, getSongDataByID, getSongTableDataByID, updateLyricUrlRecord, updateSongdataRecord, } from "../database/helpers.js";
 import { viewPage } from "./constants.js";
 import { setLyricsCache, setSongDataCache } from "../database/cache.js";
 import { defaultAlbumCoverPath } from "../constants.js";
@@ -24,6 +24,10 @@ export const addNewSong = async (req, res) => {
     if (songID.length === 0) {
         res.status(500).render("pages/error", viewPage.error500PageOptions);
         return;
+    }
+    const playlistName = formData.playlistAdd.trim();
+    if (playlistName.length > 0) {
+        addPlaylistSongs(playlistName, songID);
     }
     const queryObj = req.query;
     const { theme } = queryObj;

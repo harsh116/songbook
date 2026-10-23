@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import {
   deleteKeywordsTableRecordBySongID,
   deleteLyricsTableRecordByLyricsUrl,
+  deletePlaylist_songsRecordBySongID,
   deleteSongDataTableRecordBySongID,
   getSongDataByID,
   getSongTableDataByID,
@@ -23,8 +24,10 @@ interface ReqBody {
 const deleteSongDataByID = (songID: string, lyricsUrl: string) => {
   try {
     deleteKeywordsTableRecordBySongID(songID);
+    deletePlaylist_songsRecordBySongID(songID);
     deleteSongDataTableRecordBySongID(songID);
     deleteLyricsTableRecordByLyricsUrl(lyricsUrl);
+
     console.log("done\n");
   } catch (err) {
     console.log("err: ", err);
