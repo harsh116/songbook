@@ -46,6 +46,7 @@ export const playlists = (req, res) => {
         res.render("pages/playlists", {
             // bookmarkPageData,
             playlistPageData,
+            keyword,
             isLightTheme: theme === "light",
             baseURLPath,
         });
@@ -93,6 +94,7 @@ export const playlistSongs = (req, res) => {
     }
     res.render("pages/playlist-songs", {
         playlistSongsData,
+        keyword,
         isLightTheme: theme === "light",
         baseURLPath,
         playlistName,

@@ -39,6 +39,11 @@ export const history = (req, res) => {
     if (keyword) {
         baseURLPath += `?keyword=${keyword}`;
     }
-    res.render("pages/history", { historyPageData, isLightTheme: theme === 'light', baseURLPath });
+    res.render("pages/history", {
+        historyPageData,
+        keyword,
+        isLightTheme: theme === "light",
+        baseURLPath,
+    });
 };
 //# sourceMappingURL=history.js.map

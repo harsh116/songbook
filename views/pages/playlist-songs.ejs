@@ -3,7 +3,7 @@
 <html lang="en" data-mode="<%=theme %>">
   <%- include('../partials/head', {title: playlistName}); %>
   <body class="bg-gray-100 dark:bg-gray-800">
-    <%- include('../partials/header', {actionLink: '/playlist/'+playlistName,pagename: 'playlist_songs', baseURLPath: baseURLPath, searchPlaceHolder: "Search Songs in this playlist"}); %>
+    <%- include('../partials/header', {actionLink: '/playlist/'+playlistName,pagename: 'playlist_songs', baseURLPath: baseURLPath, searchPlaceHolder: "Search Songs in this playlist", keyword: keyword}); %>
 
     <div class="h-12"></div>
 

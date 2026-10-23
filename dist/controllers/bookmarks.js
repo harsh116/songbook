@@ -8,13 +8,13 @@ export const bookmarks = (req, res) => {
     if (!keyword || keyword.length === 0) {
         songs = getAllSongs({
             isSortByFetchedData: true,
-            onlyBookmarks: true
+            onlyBookmarks: true,
         });
     }
     else {
         songs = getSongsByKeyword(keyword, {
             isSortByFetchedData: true,
-            onlyBookmarks: true
+            onlyBookmarks: true,
         });
     }
     if (songs === null) {
@@ -41,6 +41,11 @@ export const bookmarks = (req, res) => {
     if (keyword) {
         baseURLPath += `?keyword=${keyword}`;
     }
-    res.render("pages/bookmarks", { bookmarkPageData, isLightTheme: theme === 'light', baseURLPath });
+    res.render("pages/bookmarks", {
+        bookmarkPageData,
+        keyword,
+        isLightTheme: theme === "light",
+        baseURLPath,
+    });
 };
 //# sourceMappingURL=bookmarks.js.map

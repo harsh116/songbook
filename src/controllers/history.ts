@@ -7,59 +7,56 @@ import { historyPage } from "./constants.js";
 export const history = (req: Request, res: Response) => {
   const queryObj: ReqQuery = req.query as ReqQuery;
 
-  const { keyword,theme } = queryObj;
+  const { keyword, theme } = queryObj;
 
-  let songs : any[] | null = []
+  let songs: any[] | null = [];
   if (!keyword || keyword.length === 0) {
     songs = getAllSongs({
       isSortByFetchedData: true,
     }) as (SongDataTableData & { id: string; fetch_timestamp: number })[];
-  }
-  else{
-   songs = getSongsByKeyword(keyword, {
+  } else {
+    songs = getSongsByKeyword(keyword, {
       isSortByFetchedData: true,
     }) as (SongDataTableData & { id: string; fetch_timestamp: number })[];
   }
 
-    if (songs === null) {
-      // res.render("pages/error");
-      res.status(500).render("pages/error", historyPage.error500PageOptions);
-      return;
-    }
+  if (songs === null) {
+    // res.render("pages/error");
+    res.status(500).render("pages/error", historyPage.error500PageOptions);
+    return;
+  }
 
-    const historyPageData = songs.map((songData) => {
-      
-      const songPageTitle = `${songData?.songname ?? "Untitled"} - ${
-        songData?.artist_name ?? "Untitled"
-      } Lyrics`;
+  const historyPageData = songs.map((songData) => {
+    const songPageTitle = `${songData?.songname ?? "Untitled"} - ${
+      songData?.artist_name ?? "Untitled"
+    } Lyrics`;
 
-      const artist_image_base64 = generateBase64OfImage(
-        songData.album_art_image
-      );
+    const artist_image_base64 = generateBase64OfImage(songData.album_art_image);
 
-      const fetchTimeStamp = songData.fetch_timestamp;
-      const date = new Date(fetchTimeStamp);
-      const timestampDisplayString = date.toLocaleString("en-GB");
+    const fetchTimeStamp = songData.fetch_timestamp;
+    const date = new Date(fetchTimeStamp);
+    const timestampDisplayString = date.toLocaleString("en-GB");
 
-      const description = `Fetched on  ${timestampDisplayString}`;
+    const description = `Fetched on  ${timestampDisplayString}`;
 
-     
+    return {
+      ...songData,
+      songPageTitle,
+      artist_image_base64,
+      description,
+      songDataViewLink: `/view/${songData.id}`,
+    };
+  });
 
-      return {
-        ...songData,
-        songPageTitle,
-        artist_image_base64,
-        description,
-        songDataViewLink: `/view/${songData.id}`,
-       
-      };
-    });
+  let baseURLPath = `/history`;
+  if (keyword) {
+    baseURLPath += `?keyword=${keyword}`;
+  }
 
-     let baseURLPath = `/history`
-     if(keyword){
-      baseURLPath+=`?keyword=${keyword}`
-     }
-
-    res.render("pages/history", { historyPageData ,     isLightTheme: theme==='light',  baseURLPath});
-  
+  res.render("pages/history", {
+    historyPageData,
+    keyword,
+    isLightTheme: theme === "light",
+    baseURLPath,
+  });
 };

@@ -106,6 +106,9 @@
             <% } %>
             type="text"
             placeholder="<%= searchPlaceHolder %>"
+            <% if( typeof keyword!=='undefined' && keyword ){ %>
+              value="<%=keyword%>"
+            <% } %>
             
               autofocus
             
