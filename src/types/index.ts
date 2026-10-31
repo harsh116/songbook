@@ -55,7 +55,8 @@ export interface ErrorPageObject {
 }
 
 // database
-// export interface tableEnum {
-//   tablename: string;
-//   columns: Object;
-// }
+export interface TableEnum {
+  tablename: string;
+  columns: Record<string, string>;
+  primaryKey: string[];
+}

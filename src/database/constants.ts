@@ -6,6 +6,7 @@ export const keywordTableEnums = {
     keywords: "keywords",
     song_id: "song_id",
   },
+  primaryKey: ["keywords"],
 };
 
 export const songDataTableEnums = {
@@ -23,6 +24,7 @@ export const songDataTableEnums = {
     is_bookmarked: "is_bookmarked",
     description: "description",
   },
+  primaryKey: ["id"],
 };
 
 export const lyricsurlTableEnums = {
@@ -31,6 +33,7 @@ export const lyricsurlTableEnums = {
     lyrics_url: "lyrics_url",
     lyrics: "lyrics",
   },
+  primaryKey: ["lyrics_url"],
 };
 
 export const playlists_songsTableEnums = {
@@ -39,4 +42,5 @@ export const playlists_songsTableEnums = {
     name: "name",
     song_id: "song_id",
   },
+  primaryKey: ["name", "song_id"],
 };

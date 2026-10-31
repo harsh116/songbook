@@ -46,4 +46,9 @@ export interface ErrorPageObject {
     errorHeading: string;
     errorMessage: string;
 }
+export interface TableEnum {
+    tablename: string;
+    columns: Record<string, string>;
+    primaryKey: string[];
+}
 //# sourceMappingURL=index.d.ts.map

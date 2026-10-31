@@ -1,9 +1,11 @@
 import Database from "better-sqlite3";
 import {
   albumArtDirectoryPath,
+  customAlbumArtDirectoryPath,
   databaseDirectoryPath,
   databaseFilepath,
   lyricsDirectoryPath,
+  syncFolderPath,
 } from "../constants.js";
 import fs from "fs";
 import {
@@ -18,6 +20,8 @@ const createDirectories = () => {
   fs.mkdirSync(databaseDirectoryPath, { recursive: true });
   fs.mkdirSync(lyricsDirectoryPath, { recursive: true });
   fs.mkdirSync(albumArtDirectoryPath, { recursive: true });
+  fs.mkdirSync(customAlbumArtDirectoryPath, { recursive: true });
+  fs.mkdirSync(syncFolderPath, { recursive: true });
 };
 
 createDirectories();
