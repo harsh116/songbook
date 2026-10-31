@@ -33,9 +33,14 @@ export async function fetchMoreSongData(keyword) {
     try {
         const searchURLEncode = encodeURIComponent(keyword);
         const res = await fetch(`${lrcBaseUrl}/api/search?q=${searchURLEncode}`);
-        const data = await res.json();
-        const moreSongData = data?.[0] ?? null;
-        return { album_name: moreSongData?.albumName ?? "", description: "" };
+        if (res.headers.get("application/json")) {
+            const data = await res.json();
+            const moreSongData = data?.[0] ?? null;
+            return { album_name: moreSongData?.albumName ?? "", description: "" };
+        }
+        else {
+            throw new Error("some error with getting json");
+        }
     }
     catch (err) {
         console.log("err: ", err);

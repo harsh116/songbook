@@ -8,6 +8,7 @@
 // }
 
 import { generateBase64OfImage, generateRandomString } from "../helpers.js";
+import { upsertChangelogMain } from "../merge/function.js";
 import type {
   KeywordTableData,
   LyricsUrlTableData,
@@ -91,13 +92,14 @@ export const setSongDataCache = (
 
     if (!songID) {
       finalSongID = generateRandomString(10);
-      const songdataInsertQuery = createInsertQuery(
-        songDataTableEnums.tablename,
-        songDataTableEnums.columns
-      );
+      const songdataInsertQuery =
+        createInsertQuery(
+          songDataTableEnums.tablename,
+          songDataTableEnums.columns
+        ) + "returning *";
       const songdataInsert = db.prepare(songdataInsertQuery);
 
-      songdataInsert.run(
+      const affectedRow = songdataInsert.get(
         finalSongID,
         songname,
         artist_name,
@@ -109,7 +111,9 @@ export const setSongDataCache = (
         currentUnixTimestamp,
         defaultBookmarkStatus,
         description
-      );
+      ) as Record<string, any>;
+
+      upsertChangelogMain(songDataTableEnums, affectedRow);
     }
 
     if (replaceMode) {
@@ -132,14 +136,20 @@ export const setSongDataCache = (
 
     // const insertQuery = `insert into keyword (keywords, songname, artist_name, release_date,album_name,lyrics_url,album_art_image,album_art_image_link, fetch_timestamp) values (?,?,?,?,?,?,?,?,?)`;
 
-    const keywordInsertQuery = createInsertQuery(
-      keywordTableEnums.tablename,
-      keywordTableEnums.columns
-    );
+    const keywordInsertQuery =
+      createInsertQuery(
+        keywordTableEnums.tablename,
+        keywordTableEnums.columns
+      ) + "returning *";
 
     const keywordInsert = db.prepare(keywordInsertQuery);
 
-    keywordInsert.run(keyword, finalSongID);
+    const affectedRow = keywordInsert.get(keyword, finalSongID) as Record<
+      string,
+      any
+    >;
+
+    upsertChangelogMain(keywordTableEnums, affectedRow);
 
     return finalSongID;
   } catch (err) {
@@ -182,12 +192,15 @@ export const setLyricsCache = (
     return;
   }
 
-  const insertQuery = createInsertQuery(
-    lyricsurlTableEnums.tablename,
-    lyricsurlTableEnums.columns
-  );
+  const insertQuery =
+    createInsertQuery(
+      lyricsurlTableEnums.tablename,
+      lyricsurlTableEnums.columns
+    ) + "returning *";
 
   const insert = db.prepare(insertQuery);
 
-  insert.run(lyricsUrl, lyrics);
+  const affectedRow = insert.get(lyricsUrl, lyrics) as Record<string, any>;
+
+  upsertChangelogMain(lyricsurlTableEnums, affectedRow);
 };

@@ -8,7 +8,7 @@ import {
 } from "./constants.js";
 import { generateRandomString } from "../helpers.js";
 
-const deviceIDFilePath = `${syncFolderPath}/deviceID.txt`;
+const deviceIDFilePath = `${databaseDirectoryPath}/deviceID.txt`;
 
 if (!fs.existsSync(deviceIDFilePath)) {
   device.id = generateRandomString(10);
@@ -47,17 +47,8 @@ const createTableSynclogdb = () => {
 createTableChangelogdb();
 createTableSynclogdb();
 
-function shutdown() {
-  console.log("Closing database connection...");
-
-  changeLogDb.close();
-  syncLogDb.close();
-
-  process.exit(0);
-}
-
 // Listen for termination signals
-process.on("SIGINT", shutdown); // Standard Ctrl+C
-process.on("SIGTERM", shutdown);
+// process.on("SIGINT", shutdown); // Standard Ctrl+C
+// process.on("SIGTERM", shutdown);
 
 export { changeLogDb, syncLogDb };

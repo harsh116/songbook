@@ -1,3 +1,4 @@
+import { upsertChangelogMain } from "../merge/function.js";
 import type {
   KeywordTableData,
   MoreSongData,
@@ -124,11 +125,12 @@ export const getSongTableDataByID = (
 // };
 
 export const updateSongdataRecord = (values: any) => {
-  const songdataUpdateQuery = createUpdateQuery(
-    songDataTableEnums.tablename,
-    songDataTableEnums.columns,
-    songDataTableEnums.columns.id
-  );
+  const songdataUpdateQuery =
+    createUpdateQuery(
+      songDataTableEnums.tablename,
+      songDataTableEnums.columns,
+      songDataTableEnums.columns.id
+    ) + "returning *";
 
   const {
     songID,
@@ -148,7 +150,7 @@ export const updateSongdataRecord = (values: any) => {
 
   const songUpdate = db.prepare(songdataUpdateQuery);
 
-  songUpdate.run(
+  const affectedRow = songUpdate.get(
     songID,
     songname,
     artist_name,
@@ -161,21 +163,30 @@ export const updateSongdataRecord = (values: any) => {
     defaultBookmarkStatus,
     description,
     songID
-  );
+  ) as Record<string, any>;
+
+  upsertChangelogMain(songDataTableEnums, affectedRow);
 };
 
 export const updateLyricUrlRecord = (values: any) => {
   const { lyricsUrl, lyrics } = values;
 
-  const lyricUrlUpdateQuery = createUpdateQuery(
-    lyricsurlTableEnums.tablename,
-    lyricsurlTableEnums.columns,
-    lyricsurlTableEnums.columns.lyrics_url
-  );
+  const lyricUrlUpdateQuery =
+    createUpdateQuery(
+      lyricsurlTableEnums.tablename,
+      lyricsurlTableEnums.columns,
+      lyricsurlTableEnums.columns.lyrics_url
+    ) + "returning *";
 
   const lyricUrlUpdate = db.prepare(lyricUrlUpdateQuery);
 
-  lyricUrlUpdate.run(lyricsUrl, lyrics, lyricsUrl);
+  const affectedRow = lyricUrlUpdate.get(
+    lyricsUrl,
+    lyrics,
+    lyricsUrl
+  ) as Record<string, any>;
+
+  upsertChangelogMain(lyricsurlTableEnums, affectedRow);
 };
 
 export const getAllKeywords = () => {
@@ -254,10 +265,17 @@ export const updateBookmarkStatusofSong = (
   const bookmark_value = bookmarkStatus ? 1 : 0;
 
   if (options.songID) {
-    const updateQuery = `update ${songDataTableEnums.tablename} set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} where ${songDataTableEnums.columns.id}=?`;
+    const updateQuery =
+      `update ${songDataTableEnums.tablename} set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} where ${songDataTableEnums.columns.id}=?` +
+      "returning *";
     const bookmarkStatusUpdate = db.prepare(updateQuery);
 
-    bookmarkStatusUpdate.run(options.songID);
+    const affectedRow = bookmarkStatusUpdate.get(options.songID) as Record<
+      string,
+      any
+    >;
+
+    upsertChangelogMain(songDataTableEnums, affectedRow);
   }
 
   if (options.keyword) {
@@ -273,46 +291,69 @@ export const updateBookmarkStatusofSong = (
     //  on sd.${songDataTableEnums.columns.id} = k.${keywordTableEnums.columns.song_id}
     //  where k.${keywordTableEnums.columns.keywords}=?`
 
-    const updateQuery = `update ${songDataTableEnums.tablename} as sd 
+    const updateQuery =
+      `update ${songDataTableEnums.tablename} as sd 
      set ${songDataTableEnums.columns.is_bookmarked}=${bookmark_value} 
      where exists (
      select 1 
       from  ${keywordTableEnums.tablename} as k
       where sd.${songDataTableEnums.columns.id} = k.${keywordTableEnums.columns.song_id}
       and k.${keywordTableEnums.columns.keywords}=?
-     )`;
+     )` + "returning *";
 
     const bookmarkStatusUpdate = db.prepare(updateQuery);
 
-    bookmarkStatusUpdate.run(options.keyword);
+    const affectedRow = bookmarkStatusUpdate.get(options.keyword) as Record<
+      string,
+      any
+    >;
+
+    upsertChangelogMain(songDataTableEnums, affectedRow);
   }
 };
 
 export const deleteKeywordsTableRecordBySongID = (songID: string) => {
-  const deleteQuery = `delete from ${keywordTableEnums.tablename} where ${keywordTableEnums.columns.song_id}=?`;
+  const deleteQuery =
+    `delete from ${keywordTableEnums.tablename} where ${keywordTableEnums.columns.song_id}=?` +
+    "returning *";
   const keywordsDelete = db.prepare(deleteQuery);
-  keywordsDelete.run(songID);
+  const affectedRow = keywordsDelete.get(songID) as Record<string, any>;
+
+  upsertChangelogMain(keywordTableEnums, affectedRow, true);
 };
 
 export const deleteSongDataTableRecordBySongID = (songID: string) => {
-  const deleteQuery = `delete from ${songDataTableEnums.tablename} where ${songDataTableEnums.columns.id}=?`;
+  const deleteQuery =
+    `delete from ${songDataTableEnums.tablename} where ${songDataTableEnums.columns.id}=?` +
+    "returning *";
   const songDataDelete = db.prepare(deleteQuery);
-  songDataDelete.run(songID);
+  const affectedRow = songDataDelete.get(songID) as Record<string, any>;
+
+  upsertChangelogMain(songDataTableEnums, affectedRow, true);
 };
 
 export const deleteLyricsTableRecordByLyricsUrl = (lyricsUrl: string) => {
-  const deleteQuery = `delete from ${lyricsurlTableEnums.tablename} where ${lyricsurlTableEnums.columns.lyrics_url}=?`;
+  const deleteQuery =
+    `delete from ${lyricsurlTableEnums.tablename} where ${lyricsurlTableEnums.columns.lyrics_url}=?` +
+    "returning *";
   const lyricsDelete = db.prepare(deleteQuery);
-  lyricsDelete.run(lyricsUrl);
+  const affectedRow = lyricsDelete.get(lyricsUrl) as Record<string, any>;
+
+  upsertChangelogMain(lyricsurlTableEnums, affectedRow, true);
 };
 
 export const addPlaylistSongs = (playlistName: string, song_id: string) => {
   try {
-    const insertQuery = createInsertQuery(
-      playlists_songsTableEnums.tablename,
-      playlists_songsTableEnums.columns
-    );
-    const res = db.prepare(insertQuery).run(playlistName, song_id);
+    const insertQuery =
+      createInsertQuery(
+        playlists_songsTableEnums.tablename,
+        playlists_songsTableEnums.columns
+      ) + "returning *";
+    const affectedRow = db
+      .prepare(insertQuery)
+      .get(playlistName, song_id) as Record<string, any>;
+
+    upsertChangelogMain(playlists_songsTableEnums, affectedRow);
   } catch (err) {
     console.log("err: ", err);
   }
@@ -410,8 +451,13 @@ export const deletePlaylist_songsRecord = (
   song_id: string
 ) => {
   try {
-    const deleteQuery = `delete from ${playlists_songsTableEnums.tablename} where ${playlists_songsTableEnums.columns.name}=? and ${playlists_songsTableEnums.columns.song_id}=?`;
-    db.prepare(deleteQuery).run(playlistName, song_id);
+    const deleteQuery =
+      `delete from ${playlists_songsTableEnums.tablename} where ${playlists_songsTableEnums.columns.name}=? and ${playlists_songsTableEnums.columns.song_id}=?` +
+      "returning *";
+    const affectedRow = db
+      .prepare(deleteQuery)
+      .run(playlistName, song_id) as Record<string, any>;
+    upsertChangelogMain(playlists_songsTableEnums, affectedRow, true);
   } catch (err) {
     console.log("err: ", err);
   }
@@ -419,8 +465,17 @@ export const deletePlaylist_songsRecord = (
 
 export const deletePlaylist_songsRecordBySongID = (song_id: string) => {
   try {
-    const deleteQuery = `delete from ${playlists_songsTableEnums.tablename} where  ${playlists_songsTableEnums.columns.song_id}=?`;
-    db.prepare(deleteQuery).run(song_id);
+    const deleteQuery =
+      `delete from ${playlists_songsTableEnums.tablename} where  ${playlists_songsTableEnums.columns.song_id}=?` +
+      "returning *";
+    const affectedRows = db.prepare(deleteQuery).all(song_id) as Record<
+      string,
+      any
+    >[];
+
+    affectedRows.forEach((affectedRow) => {
+      upsertChangelogMain(playlists_songsTableEnums, affectedRow, true);
+    });
   } catch (err) {
     console.log("err: ", err);
   }

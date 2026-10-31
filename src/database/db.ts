@@ -14,6 +14,7 @@ import {
   playlists_songsTableEnums,
   songDataTableEnums,
 } from "./constants.js";
+import { changeLogDb, syncLogDb } from "../merge/db.js";
 // import type {Database} from "better-sqlite3";
 
 const createDirectories = () => {
@@ -79,12 +80,28 @@ createTablesIfNotExist();
 // Function to safely close the database
 function shutdown() {
   console.log("Closing database connection...");
+
+  // try {
+  // 1. Force a checkpoint to merge all pending WAL frames into the main .db file
+  // const status = db.pragma("wal_checkpoint(TRUNCATE)");
+
   db.close();
+  changeLogDb.close();
+  syncLogDb.close();
+
   process.exit(0);
+
+  // } catch (err) {
+  //   console.error("Failed to merge WAL files on exit:", err);
+  // } finally {
+  //   process.exit(0);
+  // }
 }
 
 // Listen for termination signals
 process.on("SIGINT", shutdown); // Standard Ctrl+C
 process.on("SIGTERM", shutdown);
+
+// const keepAlive = setInterval(() => {}, 1000 << 20);
 
 export { db };

@@ -20,7 +20,7 @@ const upsertChangelog = ({
   changeLogDb.prepare(upsertQuery).run(id, value, table_name, value);
 };
 
-const upsertChangelogMain = (
+export const upsertChangelogMain = (
   tableEnum: TableEnum,
   affectedRow: Record<string, any>,
   isDelete = false
@@ -29,9 +29,8 @@ const upsertChangelogMain = (
   const rowKeysArray = Object.values(tableEnum.primaryKey).map(
     (ele) => affectedRow[ele]
   );
-  const id = JSON.stringify(
-    rowKeysArray.length > 1 ? rowKeysArray : rowKeysArray[0]
-  );
+  const id =
+    rowKeysArray.length > 1 ? JSON.stringify(rowKeysArray) : rowKeysArray[0];
   const value = isDelete ? null : JSON.stringify(rowValuesArray);
   const table_name = tableEnum.tablename;
 

@@ -16,7 +16,7 @@
       <!--lyrics section-->
       <%- include('../partials/result/lyrics', {lyrics: lyrics}); %>
 
-      <% if (description.length>0){ %>
+      <% if ( typeof description==='string' && description && description.length>0){ %>
         <div class="h-12"></div>
 
         <!--description section-->

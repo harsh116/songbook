@@ -8,10 +8,10 @@ const upsertChangelog = ({ id, value, table_name, }) => {
     `;
     changeLogDb.prepare(upsertQuery).run(id, value, table_name, value);
 };
-const upsertChangelogMain = (tableEnum, affectedRow, isDelete = false) => {
+export const upsertChangelogMain = (tableEnum, affectedRow, isDelete = false) => {
     const rowValuesArray = Object.values(affectedRow);
     const rowKeysArray = Object.values(tableEnum.primaryKey).map((ele) => affectedRow[ele]);
-    const id = JSON.stringify(rowKeysArray.length > 1 ? rowKeysArray : rowKeysArray[0]);
+    const id = rowKeysArray.length > 1 ? JSON.stringify(rowKeysArray) : rowKeysArray[0];
     const value = isDelete ? null : JSON.stringify(rowValuesArray);
     const table_name = tableEnum.tablename;
     upsertChangelog({ id, value, table_name });
