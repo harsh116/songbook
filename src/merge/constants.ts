@@ -1,3 +1,10 @@
+import {
+  keywordTableEnums,
+  lyricsurlTableEnums,
+  playlists_songsTableEnums,
+  songDataTableEnums,
+} from "../database/constants.js";
+
 export const changelogDbFilenamePrefix = "changelog";
 export const synclogDbFilename = "synclog.db";
 
@@ -21,4 +28,11 @@ export const synclogEnums = {
     timestamp: "timestamp",
     deviceID: "deviceID",
   },
+};
+
+export const tablenameToEnumMap = {
+  [keywordTableEnums.tablename]: keywordTableEnums,
+  [songDataTableEnums.tablename]: songDataTableEnums,
+  [lyricsurlTableEnums.tablename]: lyricsurlTableEnums,
+  [playlists_songsTableEnums.tablename]: playlists_songsTableEnums,
 };

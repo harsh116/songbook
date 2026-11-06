@@ -317,9 +317,11 @@ export const deleteKeywordsTableRecordBySongID = (songID: string) => {
     `delete from ${keywordTableEnums.tablename} where ${keywordTableEnums.columns.song_id}=?` +
     "returning *";
   const keywordsDelete = db.prepare(deleteQuery);
-  const affectedRow = keywordsDelete.get(songID) as Record<string, any>;
+  const affectedRows = keywordsDelete.all(songID) as Record<string, any>[];
 
-  upsertChangelogMain(keywordTableEnums, affectedRow, true);
+  affectedRows.forEach((affectedRow) => {
+    upsertChangelogMain(keywordTableEnums, affectedRow, true);
+  });
 };
 
 export const deleteSongDataTableRecordBySongID = (songID: string) => {
@@ -456,7 +458,7 @@ export const deletePlaylist_songsRecord = (
       "returning *";
     const affectedRow = db
       .prepare(deleteQuery)
-      .run(playlistName, song_id) as Record<string, any>;
+      .get(playlistName, song_id) as Record<string, any>;
     upsertChangelogMain(playlists_songsTableEnums, affectedRow, true);
   } catch (err) {
     console.log("err: ", err);

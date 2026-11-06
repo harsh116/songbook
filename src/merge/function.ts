@@ -25,6 +25,9 @@ export const upsertChangelogMain = (
   affectedRow: Record<string, any>,
   isDelete = false
 ) => {
+  if (!affectedRow) {
+    return;
+  }
   const rowValuesArray = Object.values(affectedRow);
   const rowKeysArray = Object.values(tableEnum.primaryKey).map(
     (ele) => affectedRow[ele]

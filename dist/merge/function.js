@@ -9,6 +9,9 @@ const upsertChangelog = ({ id, value, table_name, }) => {
     changeLogDb.prepare(upsertQuery).run(id, value, table_name, value);
 };
 export const upsertChangelogMain = (tableEnum, affectedRow, isDelete = false) => {
+    if (!affectedRow) {
+        return;
+    }
     const rowValuesArray = Object.values(affectedRow);
     const rowKeysArray = Object.values(tableEnum.primaryKey).map((ele) => affectedRow[ele]);
     const id = rowKeysArray.length > 1 ? JSON.stringify(rowKeysArray) : rowKeysArray[0];
