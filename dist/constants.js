@@ -5,7 +5,8 @@ const __filename = fileURLToPath(import.meta.url);
 // Get the directory name from that file path
 export const __dirname = dirname(__filename);
 export const lrcBaseUrl = "https://lrclib.net";
-export const databaseDirectoryPath = "database";
+const dataBaseRootPath = process.env.DATA_ROOT || ".";
+export const databaseDirectoryPath = `${dataBaseRootPath}/database`;
 export const syncFolderPath = `${databaseDirectoryPath}/sync`;
 export const consoleLogFilepath = "logs/console_logs.txt";
 export const databaseFilepath = `${databaseDirectoryPath}/songs.db`;

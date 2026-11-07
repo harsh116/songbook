@@ -52,15 +52,24 @@ const mergechangelog = (fromDeviceID) => {
     }
     fromChangeLogDB.close();
 };
-const recordMergeTimestamps = (device_id) => {
+const getMaxTimeStampFromChangelog = () => {
+    const maxTimestampSelectQuery = `select max(timestamp) as maxtimestamp from changelog`;
+    const maxTimestampRecord = changeLogDb
+        .prepare(maxTimestampSelectQuery)
+        .get();
+    const maxTimestamp = maxTimestampRecord.maxtimestamp;
+    // console.log('maxTimestamp: ',maxTimestamp)
+    return maxTimestamp;
+};
+const recordMergeTimestamps = (device_id, lastUpdateTimestamp) => {
     // console.log('deviceid: ',device_id)
-    const upsertQuery = ` insert into synclog (deviceID)
-    values(?)
+    const upsertQuery = ` insert into synclog (deviceID,timestamp)
+    values($device_id,$lastUpdateTimestamp)
     on conflict(deviceID)
-    do update set timestamp=unixepoch()
+    do update set timestamp=$lastUpdateTimestamp
     
     `;
-    syncLogDb.prepare(upsertQuery).run(device_id);
+    syncLogDb.prepare(upsertQuery).run({ device_id, lastUpdateTimestamp });
 };
 const finalMerge = () => {
     // console.log(dbFile,changeLogFile)
@@ -138,12 +147,13 @@ const mergeDatabase = () => {
         mergechangelog(otherDeviceID);
     });
     finalMerge();
+    const maxTimestamp = getMaxTimeStampFromChangelog();
     otherDeviceIDs.forEach((otherDeviceID) => {
-        recordMergeTimestamps(otherDeviceID);
+        recordMergeTimestamps(otherDeviceID, maxTimestamp);
     });
     // finally our own deviceId adding at last
     if (device.id) {
-        recordMergeTimestamps(device.id);
+        recordMergeTimestamps(device.id, maxTimestamp);
     }
     else {
         throw new Error("Merge timestamp not recorded due to some error");
