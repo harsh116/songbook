@@ -76,7 +76,7 @@ export const playlistSongs = (req, res) => {
     }
     const playlistSongsData = songs.map((songData) => {
         const songPageTitle = `${songData?.songname ?? "Untitled"} - ${songData?.artist_name ?? "Untitled"} Lyrics`;
-        const artist_image_base64 = generateBase64OfImage(songData.album_art_image);
+        const artist_image_base64 = generateBase64OfImage(path.resolve(syncFolderPath, songData.album_art_image));
         const fetchTimeStamp = songData.fetch_timestamp;
         const date = new Date(fetchTimeStamp ?? 0);
         const timestampDisplayString = date.toLocaleString("en-GB");

@@ -113,7 +113,9 @@ export const playlistSongs = (req: Request, res: Response) => {
       songData?.artist_name ?? "Untitled"
     } Lyrics`;
 
-    const artist_image_base64 = generateBase64OfImage(songData.album_art_image);
+    const artist_image_base64 = generateBase64OfImage(
+      path.resolve(syncFolderPath, songData.album_art_image)
+    );
 
     const fetchTimeStamp = songData.fetch_timestamp;
     const date = new Date(fetchTimeStamp ?? 0);
