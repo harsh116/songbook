@@ -10,6 +10,7 @@
     "migrate": "tsc && node dist/migrate/migrate.js",
     "merge": "tsc && node dist/merge/merge.js",
     "start-build": "node dist/app.js",
+    "merge-build": "node dist/merge/merge.js",
     "build-css": "tailwindcss build src/frontend/input.css -o dist/public/styles.css",
     "watch-css": "tailwindcss build src/frontend/input.css -o dist/public/styles.css  --watch"
   },

@@ -35,6 +35,7 @@ const createTablesIfNotExist = () => {
     ${keywordTableEnums.columns.keywords} text primary key not null,
     ${keywordTableEnums.columns.song_id} text,
     FOREIGN KEY (${keywordTableEnums.columns.song_id}) REFERENCES ${songDataTableEnums.tablename} (${songDataTableEnums.columns.id})
+    on delete cascade
 
     )`;
 
@@ -50,8 +51,12 @@ const createTablesIfNotExist = () => {
     ${songDataTableEnums.columns.fetch_timestamp} integer,
     ${songDataTableEnums.columns.is_bookmarked} integer DEFAULT 0,
     ${songDataTableEnums.columns.description} text
+    
 
     )`;
+
+  // FOREIGN KEY (${lyricsurlTableEnums.columns.lyrics_url}) REFERENCES ${lyricsurlTableEnums.tablename} (${lyricsurlTableEnums.columns.lyrics_url})
+  // on delete cascade
 
   // FOREIGN KEY (lyrics_url) REFERENCES lyricsUrl(lyrics_url)
 
@@ -65,6 +70,7 @@ const createTablesIfNotExist = () => {
     ${playlists_songsTableEnums.columns.song_id} text not null,
     primary key (${playlists_songsTableEnums.columns.name},${playlists_songsTableEnums.columns.song_id}),
     FOREIGN KEY (${playlists_songsTableEnums.columns.song_id}) REFERENCES ${songDataTableEnums.tablename} (${songDataTableEnums.columns.id})
+    on delete cascade
   )`;
 
   db.exec(createKeyWordTableQuery);
