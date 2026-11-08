@@ -12,6 +12,8 @@ import { handleLyrics } from "./helpers.js";
 import type { ReqQuery } from "../types/index.js";
 import { generateBase64OfImage } from "../helpers.js";
 import { getLyricsCache } from "../database/cache.js";
+import { syncFolderPath } from "../constants.js";
+import path from "path";
 
 export const view = async (req: Request, res: Response) => {
   const { songID } = req.params as { songID: string };
@@ -62,7 +64,9 @@ export const view = async (req: Request, res: Response) => {
 
     // const responseData = { ...songData, lyrics };
 
-    songData.album_art_image = generateBase64OfImage(songData.album_art_image);
+    songData.album_art_image = generateBase64OfImage(
+      path.resolve(syncFolderPath, songData.album_art_image)
+    );
 
     const baseURLPath = `/view/${songID}`;
 

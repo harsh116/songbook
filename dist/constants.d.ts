@@ -8,4 +8,7 @@ export declare const lyricsDirectoryPath: string;
 export declare const albumArtDirectoryPath: string;
 export declare const customAlbumArtDirectoryPath: string;
 export declare const defaultAlbumCoverPath: string;
+export declare const albumArtrelativeDirectoryPath = "album-art";
+export declare const customAlbumArtRelativeDirectoryPath = "custom-album-art";
+export declare const defaultAlbumCoverRelativePath = "custom-album-art/image icon.png";
 //# sourceMappingURL=constants.d.ts.map

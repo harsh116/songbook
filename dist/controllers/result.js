@@ -2,6 +2,8 @@ import { handleLyrics, handleURL } from "./helpers.js";
 import { resultPage } from "./constants.js";
 import { downloadAlbumArt, generateBase64OfImage } from "../helpers.js";
 import { getAllKeywords, getSongID, updateBookmarkStatusofSong, } from "../database/helpers.js";
+import path from "path";
+import { syncFolderPath } from "../constants.js";
 export const result = async (req, res) => {
     const queryObj = req.query;
     const { keyword, refetch, theme, bookmark } = queryObj;
@@ -42,7 +44,7 @@ export const result = async (req, res) => {
         // const encoded_keyword= encodeURIC
         // fs.writeFileSync(`parsedLyrics_${keyword}.txt`,lyrics)
         // const responseData = { ...songData, lyrics };
-        songData.album_art_image = generateBase64OfImage(songData.album_art_image);
+        songData.album_art_image = generateBase64OfImage(path.resolve(syncFolderPath, songData.album_art_image));
         const baseURLPath = `/result?keyword=${encodeURIComponent(keyword)}`;
         const refetchURLPath = `${baseURLPath}&refetch=true&theme=${theme ?? "dark"}`;
         const songID = getSongID({ lyrics_url: songData.lyricsUrl });

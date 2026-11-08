@@ -9,8 +9,13 @@ import {
 import type { ReqQuery, SongDataTableData } from "../types/index.js";
 import { viewPage } from "./constants.js";
 import { setLyricsCache, setSongDataCache } from "../database/cache.js";
-import { defaultAlbumCoverPath } from "../constants.js";
+import {
+  defaultAlbumCoverPath,
+  defaultAlbumCoverRelativePath,
+  syncFolderPath,
+} from "../constants.js";
 import { generateRandomString } from "../helpers.js";
+import path from "path";
 
 interface ReqBody {
   title: string;
@@ -36,7 +41,9 @@ export const addNewSong = async (req: Request, res: Response) => {
     artist_name: formData.artist,
     release_date: formData.releaseDate,
     description: formData.description,
-    album_art_image: uploadedFile ? uploadedFile.path : defaultAlbumCoverPath,
+    album_art_image: uploadedFile
+      ? path.relative(syncFolderPath, uploadedFile.path)
+      : defaultAlbumCoverRelativePath,
     album_art_image_link: `https://example.com/${generateRandomString(10)}`,
     lyrics_url: randomLyrcisURL,
   };

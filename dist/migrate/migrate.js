@@ -1,7 +1,7 @@
 import path from "path";
 import { songDataTableEnums } from "../database/constants.js";
 import { db } from "../database/db.js";
-import { albumArtDirectoryPath, customAlbumArtDirectoryPath, } from "../constants.js";
+import { albumArtDirectoryPath, albumArtrelativeDirectoryPath, customAlbumArtDirectoryPath, customAlbumArtRelativeDirectoryPath, } from "../constants.js";
 // to change directory path in database when foldername or location is changed
 function migrateAlbumArt() {
     const selectQuery = `select ${songDataTableEnums.columns.album_art_image} from ${songDataTableEnums.tablename}`;
@@ -15,10 +15,10 @@ function migrateAlbumArt() {
             const parentDirectory = path.basename(path.dirname(album_art_image));
             console.log("parentDirectory: ", parentDirectory);
             if (parentDirectory == "custom-album-art") {
-                newPath = `${customAlbumArtDirectoryPath}/${albumID}`;
+                newPath = `${customAlbumArtRelativeDirectoryPath}/${albumID}`;
             }
             else {
-                newPath = `${albumArtDirectoryPath}/${albumID}`;
+                newPath = `${albumArtrelativeDirectoryPath}/${albumID}`;
             }
             //   console.log("newPath: ", newPath);
             const updateQuery = `update ${songDataTableEnums.tablename} set ${songDataTableEnums.columns.album_art_image}=? where ${songDataTableEnums.columns.album_art_image}=?`;

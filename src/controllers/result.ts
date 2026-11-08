@@ -9,6 +9,8 @@ import {
   getSongID,
   updateBookmarkStatusofSong,
 } from "../database/helpers.js";
+import path from "path";
+import { syncFolderPath } from "../constants.js";
 
 export const result = async (req: Request, res: Response) => {
   const queryObj: ReqQuery = req.query as ReqQuery;
@@ -73,7 +75,9 @@ export const result = async (req: Request, res: Response) => {
 
     // const responseData = { ...songData, lyrics };
 
-    songData.album_art_image = generateBase64OfImage(songData.album_art_image);
+    songData.album_art_image = generateBase64OfImage(
+      path.resolve(syncFolderPath, songData.album_art_image)
+    );
 
     const baseURLPath = `/result?keyword=${encodeURIComponent(keyword)}`;
 

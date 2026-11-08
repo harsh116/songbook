@@ -4,7 +4,9 @@ import { songDataTableEnums } from "../database/constants.js";
 import { db } from "../database/db.js";
 import {
   albumArtDirectoryPath,
+  albumArtrelativeDirectoryPath,
   customAlbumArtDirectoryPath,
+  customAlbumArtRelativeDirectoryPath,
 } from "../constants.js";
 
 // to change directory path in database when foldername or location is changed
@@ -28,9 +30,9 @@ function migrateAlbumArt() {
       console.log("parentDirectory: ", parentDirectory);
 
       if (parentDirectory == "custom-album-art") {
-        newPath = `${customAlbumArtDirectoryPath}/${albumID}`;
+        newPath = `${customAlbumArtRelativeDirectoryPath}/${albumID}`;
       } else {
-        newPath = `${albumArtDirectoryPath}/${albumID}`;
+        newPath = `${albumArtrelativeDirectoryPath}/${albumID}`;
       }
 
       //   console.log("newPath: ", newPath);

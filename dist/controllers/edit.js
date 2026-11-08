@@ -1,6 +1,8 @@
 import { addPlaylistSongs, deletePlaylist_songsRecord, getSongDataByID, getSongTableDataByID, updateLyricUrlRecord, updateSongdataRecord, } from "../database/helpers.js";
 import { viewPage } from "./constants.js";
 import { toArray } from "../helpers.js";
+import path from "path";
+import { syncFolderPath } from "../constants.js";
 export const editSongData = async (req, res) => {
     const { songID } = req.params;
     const formData = req.body;
@@ -33,7 +35,7 @@ export const editSongData = async (req, res) => {
         album_name: formData.album,
         lyrics_url: songTableData.lyrics_url,
         album_art_image: uploadedFile
-            ? uploadedFile.path
+            ? path.relative(syncFolderPath, uploadedFile.path)
             : songTableData.album_art_image,
         album_art_image_link: songTableData.album_art_image_link,
         currentUnixTimestamp: songTableData.fetch_timestamp,

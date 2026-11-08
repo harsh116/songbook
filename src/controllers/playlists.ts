@@ -8,7 +8,8 @@ import {
 } from "../database/helpers.js";
 import { generateBase64OfImage } from "../helpers.js";
 import { historyPage } from "./constants.js";
-import { defaultAlbumCoverPath } from "../constants.js";
+import { defaultAlbumCoverPath, syncFolderPath } from "../constants.js";
+import path from "path";
 
 interface PlaylistPageObject {
   songPageTitle: string;
@@ -41,7 +42,7 @@ export const playlists = (req: Request, res: Response) => {
         songDataRecords.length > 0 &&
         songDataRecords[0]!.album_art_image?.length > 0;
       const album_art_image = isAlbumArtAvailable
-        ? songDataRecords[0]!.album_art_image
+        ? path.resolve(syncFolderPath, songDataRecords[0]!.album_art_image)
         : placeHolderImage;
       let artist_image_base64 = album_art_image;
       if (isAlbumArtAvailable) {

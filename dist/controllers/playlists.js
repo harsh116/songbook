@@ -1,7 +1,8 @@
 import { getAllPlaylistNames, getAllPlaylistNamesByKeyword, getSongRecordsByPlaylistname, getSongRecordsByPlaylistnameAndKeyword, } from "../database/helpers.js";
 import { generateBase64OfImage } from "../helpers.js";
 import { historyPage } from "./constants.js";
-import { defaultAlbumCoverPath } from "../constants.js";
+import { defaultAlbumCoverPath, syncFolderPath } from "../constants.js";
+import path from "path";
 export const playlists = (req, res) => {
     try {
         const queryObj = req.query;
@@ -20,7 +21,7 @@ export const playlists = (req, res) => {
             const isAlbumArtAvailable = songDataRecords.length > 0 &&
                 songDataRecords[0].album_art_image?.length > 0;
             const album_art_image = isAlbumArtAvailable
-                ? songDataRecords[0].album_art_image
+                ? path.resolve(syncFolderPath, songDataRecords[0].album_art_image)
                 : placeHolderImage;
             let artist_image_base64 = album_art_image;
             if (isAlbumArtAvailable) {

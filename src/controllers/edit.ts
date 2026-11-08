@@ -10,6 +10,8 @@ import {
 import type { ReqQuery } from "../types/index.js";
 import { viewPage } from "./constants.js";
 import { toArray } from "../helpers.js";
+import path from "path";
+import { syncFolderPath } from "../constants.js";
 
 interface ReqBody {
   title: string;
@@ -67,7 +69,7 @@ export const editSongData = async (req: Request, res: Response) => {
     album_name: formData.album,
     lyrics_url: songTableData.lyrics_url,
     album_art_image: uploadedFile
-      ? uploadedFile.path
+      ? path.relative(syncFolderPath, uploadedFile.path)
       : songTableData.album_art_image,
     album_art_image_link: songTableData.album_art_image_link,
     currentUnixTimestamp: songTableData.fetch_timestamp,

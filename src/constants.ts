@@ -16,3 +16,7 @@ export const lyricsDirectoryPath = `${syncFolderPath}/lyrics`;
 export const albumArtDirectoryPath = `${syncFolderPath}/album-art`;
 export const customAlbumArtDirectoryPath = `${syncFolderPath}/custom-album-art`;
 export const defaultAlbumCoverPath = `${customAlbumArtDirectoryPath}/image icon.png`;
+
+export const albumArtrelativeDirectoryPath = `album-art`;
+export const customAlbumArtRelativeDirectoryPath = `custom-album-art`;
+export const defaultAlbumCoverRelativePath = `${customAlbumArtRelativeDirectoryPath}/image icon.png`;

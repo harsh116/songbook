@@ -3,6 +3,8 @@ import { viewPage } from "./constants.js";
 import { handleLyrics } from "./helpers.js";
 import { generateBase64OfImage } from "../helpers.js";
 import { getLyricsCache } from "../database/cache.js";
+import { syncFolderPath } from "../constants.js";
+import path from "path";
 export const view = async (req, res) => {
     const { songID } = req.params;
     const queryObj = req.query;
@@ -35,7 +37,7 @@ export const view = async (req, res) => {
         // const encoded_keyword= encodeURIC
         // fs.writeFileSync(`parsedLyrics_${keyword}.txt`,lyrics)
         // const responseData = { ...songData, lyrics };
-        songData.album_art_image = generateBase64OfImage(songData.album_art_image);
+        songData.album_art_image = generateBase64OfImage(path.resolve(syncFolderPath, songData.album_art_image));
         const baseURLPath = `/view/${songID}`;
         const refetchURLPath = `${baseURLPath}?refetch=true&theme=${theme ?? "dark"}`;
         const editURLPath = `/edit/${songID}?theme=${theme ?? "dark"}`;
