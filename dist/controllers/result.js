@@ -22,7 +22,8 @@ export const result = async (req, res) => {
         const resTitle = `${songData?.songname ?? "Untitled"} - ${songData?.artist ?? "Untitled"} Lyrics`;
         // const album_name = moreSongData?.album_name ?? "";
         console.log("songData: ", songData);
-        if (!songData) {
+        // in case songdata contains empty fields too especially lyricsUrl
+        if (!songData || !(songData?.lyricsUrl?.length > 0)) {
             // res.status(404).json({ message: "cant get lyrics url" });
             res.status(404).render("pages/error", resultPage.error404PageOptions);
             return;

@@ -40,7 +40,8 @@ export const result = async (req: Request, res: Response) => {
 
     console.log("songData: ", songData);
 
-    if (!songData) {
+    // in case songdata contains empty fields too especially lyricsUrl
+    if (!songData || ! (songData?.lyricsUrl?.length>0)) {
       // res.status(404).json({ message: "cant get lyrics url" });
       res.status(404).render("pages/error", resultPage.error404PageOptions);
       return;
